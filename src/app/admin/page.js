@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/format";
 
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Dashboard" };
 
 function Stat({ label, value, href }) {

@@ -5,6 +5,7 @@ import { formatPrice } from "@/lib/format";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 
 export const metadata = { title: "Orders" };
+export const dynamic = "force-dynamic";
 const STATUSES = ["new", "confirmed", "shipped", "delivered", "cancelled"];
 const PAY = { cod: "Cash on delivery", awaiting_verification: "Receipt to check", verified: "Paid (verified)", rejected: "Payment rejected" };
 const ZONES = { pickup: "Pick-up", local: "Same city", other: "Other city" };
@@ -40,7 +41,7 @@ export default async function OrdersPage({ searchParams }) {
   let query = supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(200);
   if (STATUSES.includes(status)) query = query.eq("status", status);
   if (PAY[pay]) query = query.eq("payment_status", pay);
-  const { data } = await query;
+  const { data, error } = await query;
 
   const term = String(q || "").trim().toLowerCase().replace(/^#/, "");
   const digits = term.replace(/\D/g, "");
@@ -89,7 +90,12 @@ export default async function OrdersPage({ searchParams }) {
       </nav>
 
       <div className="grid gap-3">
-        {!orders.length && <p className="text-ink/60">No orders.</p>}
+        {error && (
+          <p className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700" role="alert">
+            Could not load orders: {error.message}. Please log out and log in again.
+          </p>
+        )}
+        {!error && !orders.length && <p className="text-ink/60">No orders{status || pay || q ? " match these filters" : " yet"}.</p>}
         {orders.map((o) => {
           const no = o.id.slice(0, 8).toUpperCase();
           const items = Array.isArray(o.items) ? o.items : [];
@@ -133,6 +139,7 @@ export default async function OrdersPage({ searchParams }) {
                     </tbody>
                   </table>
                   <div className="flex flex-wrap gap-2">
+                    <a href={`/admin/orders/${o.id}/print`} target="_blank" rel="noopener" className="btn-gold px-4 py-2 text-sm">Print slip</a>
                     <a href={waLink(o.phone, no)} target="_blank" rel="noopener noreferrer" className="btn-green px-4 py-2 text-sm">WhatsApp customer</a>
                     <form action={deleteOrder}>
                       <input type="hidden" name="id" value={o.id} />
