@@ -41,6 +41,19 @@ export default async function AccountPage() {
           </form>
         </div>
 
+        {profile?.role === "admin" && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-leaf-800 p-5 text-white" dir="ltr">
+            <p>
+              <b>You are the admin.</b> Customers&apos; orders, receipts, reviews and messages are in the admin panel.
+              This page only lists orders you placed yourself.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/admin/orders" className="btn-gold">All orders</Link>
+              <Link href="/admin" className="btn-ghost text-gold-200">Admin panel</Link>
+            </div>
+          </div>
+        )}
+
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <div className="card p-6">
             <h2 className="mb-4 text-xl font-bold text-leaf-800">{t.account.profile}</h2>
