@@ -1,0 +1,63 @@
+import Link from "next/link";
+import Image from "next/image";
+import { requireAdmin } from "@/lib/auth";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
+import { logout } from "@/app/actions/auth";
+import Icon from "@/components/Icon";
+
+export const metadata = {
+  title: { default: "Admin", template: "%s | Asaaz Admin" },
+  manifest: "/admin-manifest.webmanifest",
+  robots: { index: false, follow: false },
+};
+
+const NAV = [
+  { href: "/admin", label: "Dashboard", icon: "star" },
+  { href: "/admin/products", label: "Products", icon: "box" },
+  { href: "/admin/codes", label: "QR Codes", icon: "qr" },
+  { href: "/admin/scan", label: "Scan Sale", icon: "check" },
+  { href: "/admin/orders", label: "Orders", icon: "cart" },
+  { href: "/admin/reviews", label: "Reviews", icon: "heart" },
+  { href: "/admin/messages", label: "Messages", icon: "phone" },
+  { href: "/admin/settings", label: "Settings", icon: "shield" },
+];
+
+export default async function AdminLayout({ children }) {
+  if (!isSupabaseConfigured()) {
+    return (
+      <main className="mx-auto max-w-xl p-10 text-center">
+        <h1 className="text-2xl font-bold">Admin needs Supabase</h1>
+        <p className="mt-3 text-ink/70">Add the Supabase keys to <code>.env.local</code> and run <code>supabase/schema.sql</code>. See SETUP.md.</p>
+      </main>
+    );
+  }
+  const { user } = await requireAdmin();
+
+  return (
+    <div className="flex min-h-screen flex-col bg-kraft-100 lg:flex-row" dir="ltr" lang="en">
+      <aside className="print:hidden bg-leaf-900 text-white lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0">
+        <div className="flex items-center justify-between gap-2 p-4 lg:block">
+          <Link href="/" className="inline-block">
+            <Image src="/brand/logo.png" alt="Asaaz Herbal" width={120} height={55} unoptimized className="h-12 w-auto" />
+          </Link>
+          <p className="hidden truncate text-xs text-white/60 lg:mt-3 lg:block">{user.email}</p>
+        </div>
+        <nav className="overflow-x-auto px-2 pb-2 lg:pb-0" aria-label="Admin">
+          <ul className="flex gap-1 lg:flex-col">
+            {NAV.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 font-medium text-white/85 hover:bg-white/10 hover:text-gold-300">
+                  <Icon name={n.icon} className="h-5 w-5" /> {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <form action={logout} className="hidden p-4 lg:block">
+          <button className="w-full rounded-xl border border-white/20 px-3 py-2 text-sm text-white/80 hover:bg-white/10">Logout</button>
+        </form>
+      </aside>
+      <main className="min-w-0 flex-1 p-4 sm:p-8 print:p-0">{children}</main>
+    </div>
+  );
+}

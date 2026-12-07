@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Fast Smarting Capsules Plus Qahwa pouch">
+  <defs>
+    <linearGradient id="kraft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a56f"/>
+      <stop offset=".18" stop-color="#e2c393"/>
+      <stop offset=".5" stop-color="#ecd3a6"/>
+      <stop offset=".82" stop-color="#dcbb88"/>
+      <stop offset="1" stop-color="#b98f57"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1a8"/>
+      <stop offset=".35" stop-color="#f6c51b"/>
+      <stop offset=".7" stop-color="#e09b0c"/>
+      <stop offset="1" stop-color="#b86f05"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset="1" stop-color="#ffe17a"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbd34a"/>
+      <stop offset="1" stop-color="#d98d07"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".3" cy=".25" r=".7">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3b2405" flood-opacity=".35"/>
+    </filter>
+    <filter id="txt" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="2" flood-color="#7a3d00" flood-opacity=".8"/>
+    </filter>
+  </defs>
+
+  <!-- pouch body -->
+  <g filter="url(#shadow)">
+    <path d="M150 70 H650 Q672 70 675 92 L700 900 Q702 940 662 945 H138 Q98 940 100 900 L125 92 Q128 70 150 70Z" fill="url(#kraft)"/>
+    <!-- zip + tear notch -->
+    <path d="M128 160 H672" stroke="#a9824c" stroke-width="5" opacity=".55"/>
+    <path d="M128 168 H672" stroke="#f3dcb2" stroke-width="2" opacity=".8"/>
+    <path d="M124 120 l14 8 -14 8" fill="#b08953"/>
+    <path d="M676 120 l-14 8 14 8" fill="#b08953"/>
+    <!-- bottom gusset -->
+    <path d="M110 880 Q400 905 690 880" stroke="#a9824c" stroke-width="3" fill="none" opacity=".5"/>
+  </g>
+
+  <!-- gold label -->
+  <rect x="168" y="200" width="464" height="640" rx="26" fill="url(#gold)"/>
+  <rect x="168" y="200" width="464" height="640" rx="26" fill="url(#shine)"/>
+  <rect x="182" y="214" width="436" height="612" rx="18" fill="none" stroke="#fff3b8" stroke-width="2" opacity=".7"/>
+
+  <!-- swoosh -->
+  <path d="M470 236 q90 10 130 70 q-50 -35 -120 -30z" fill="#fff" opacity=".85"/>
+  <path d="M500 262 q70 8 98 48" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>
+
+  <!-- 100% natural badge -->
+  <g transform="translate(232 262)">
+    <circle r="44" fill="#1f6b33"/>
+    <circle r="38" fill="none" stroke="#f9d65a" stroke-width="2"/>
+    <text y="-4" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="22" fill="#fff">100%</text>
+    <text y="18" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#f9d65a">NATURAL</text>
+  </g>
+
+  <!-- title -->
+  <g filter="url(#txt)" font-family="Arial Black,Arial" font-weight="900" font-style="italic" text-anchor="middle">
+    <text x="420" y="300" font-size="66" fill="url(#goldText)" stroke="#9a4f00" stroke-width="3" paint-order="stroke">Fast</text>
+    <text x="400" y="378" font-size="84" fill="url(#goldText)" stroke="#9a4f00" stroke-width="3" paint-order="stroke">Smarting</text>
+    <text x="400" y="434" font-size="46" fill="#fff" stroke="#9a4f00" stroke-width="3" paint-order="stroke">Capsules</text>
+  </g>
+  <text x="400" y="468" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="26" fill="#6b3a00">Plus</text>
+  <text x="400" y="516" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="50" fill="#fff" stroke="#8a4400" stroke-width="3" paint-order="stroke">Qahwa</text>
+
+  <!-- benefits -->
+  <g font-family="Arial" font-weight="700" font-size="20" fill="#3d2200">
+    <g transform="translate(222 572)">
+      <rect x="-26" y="-26" width="52" height="52" rx="12" fill="#3a2000"/>
+      <path d="M-12 -8 h24 M-12 0 h24 M-12 8 h24" stroke="#f9d65a" stroke-width="4" stroke-linecap="round"/>
+      <text x="40" y="-4">Reduce</text><text x="40" y="18">Body Fat</text>
+    </g>
+    <g transform="translate(222 650)">
+      <rect x="-26" y="-26" width="52" height="52" rx="12" fill="#3a2000"/>
+      <circle r="14" fill="none" stroke="#f9d65a" stroke-width="4"/><path d="M0 0 l6 -8" stroke="#f9d65a" stroke-width="4" stroke-linecap="round"/>
+      <text x="40" y="-4">Weight</text><text x="40" y="18">Loss</text>
+    </g>
+    <g transform="translate(222 728)">
+      <rect x="-26" y="-26" width="52" height="52" rx="12" fill="#3a2000"/>
+      <circle cy="-8" r="6" fill="#f9d65a"/><path d="M0 -2 v16 M-10 4 h20 M0 14 l-8 10 M0 14 l8 10" stroke="#f9d65a" stroke-width="4" stroke-linecap="round"/>
+      <text x="40" y="-4">Keep You</text><text x="40" y="18">Slim &amp; Fit</text>
+    </g>
+  </g>
+
+  <!-- silhouette + measuring tape -->
+  <g transform="translate(520 640)">
+    <path d="M-40 -120 q40 -20 80 0 q-10 60 -8 120 q-32 10 -64 0 q2 -60 -8 -120z" fill="#fff" opacity=".92"/>
+    <path d="M-52 -40 q52 22 104 0" stroke="#2e8b57" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M-44 -38 v8 M-30 -33 v8 M-16 -30 v8 M-2 -29 v8 M12 -30 v8 M26 -33 v8 M40 -38 v8" stroke="#fff" stroke-width="2"/>
+  </g>
+
+  <!-- premium seal -->
+  <g transform="translate(560 790)">
+    <circle r="46" fill="#2b1800"/>
+    <circle r="40" fill="none" stroke="#f9d65a" stroke-width="3"/>
+    <text y="-4" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#f9d65a">PREMIUM</text>
+    <text y="14" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#f9d65a">QUALITY</text>
+    <path d="M-20 24 l5 -4 5 4 5 -4 5 4 5 -4 5 4 5 -4 5 4" stroke="#f9d65a" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- leaves -->
+  <g fill="#2e8b3e">
+    <path d="M610 200 q40 -40 70 -10 q-30 40 -70 10z"/>
+    <path d="M640 230 q50 -10 60 30 q-45 10 -60 -30z" fill="#3fa34d"/>
+    <path d="M168 830 q-50 10 -55 50 q45 -5 55 -50z" fill="#3fa34d"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" role="img" aria-label="Asaaz Herbal">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8f3c"/>
+      <stop offset="1" stop-color="#14431f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(58 60)">
+    <circle r="50" fill="url(#g)"/>
+    <circle r="44" fill="none" stroke="#f2c230" stroke-width="2.5"/>
+    <path d="M-4 30 C-30 10 -26 -22 6 -36 C22 -10 20 18 -4 30Z" fill="#f2c230"/>
+    <path d="M-4 30 C2 6 4 -14 6 -36" stroke="#14431f" stroke-width="3" fill="none"/>
+    <path d="M10 26 C28 16 34 -2 26 -16 C12 -4 8 12 10 26Z" fill="#8fd16a"/>
+  </g>
+  <text x="124" y="66" font-family="Georgia,serif" font-weight="700" font-size="50" letter-spacing="3" fill="#14431f">ASAAZ</text>
+  <path d="M126 82 h38 M276 82 h38" stroke="#c9961a" stroke-width="2"/>
+  <text x="220" y="90" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="24" fill="#c9961a">Herbal</text>
+</svg>

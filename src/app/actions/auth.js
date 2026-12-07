@@ -1,0 +1,67 @@
+"use server";
+import { z } from "zod";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
+import { rateLimit } from "@/lib/ratelimit";
+import { siteUrl } from "@/lib/drive";
+
+const Login = z.object({ email: z.string().trim().email().max(200), password: z.string().min(8).max(200) });
+const Signup = Login.extend({ name: z.string().trim().min(2).max(120) });
+
+function safeNext(n) {
+  return typeof n === "string" && n.startsWith("/") && !n.startsWith("//") ? n : "/account";
+}
+
+export async function login(_prev, formData) {
+  if (!isSupabaseConfigured()) return { error: "not_ready" };
+  if (!(await rateLimit("login", 10, 10 * 60_000))) return { error: "too_many" };
+  const parsed = Login.safeParse({ email: formData.get("email"), password: formData.get("password") });
+  if (!parsed.success) return { error: "invalid" };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) return { error: "invalid" };
+  revalidatePath("/", "layout");
+  redirect(safeNext(formData.get("next")));
+}
+
+export async function signup(_prev, formData) {
+  if (!isSupabaseConfigured()) return { error: "not_ready" };
+  if (!(await rateLimit("signup", 5, 60 * 60_000))) return { error: "too_many" };
+  const parsed = Signup.safeParse({ email: formData.get("email"), password: formData.get("password"), name: formData.get("name") });
+  if (!parsed.success) return { error: "invalid" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email: parsed.data.email,
+    password: parsed.data.password,
+    options: { data: { full_name: parsed.data.name }, emailRedirectTo: `${siteUrl()}/auth/callback` },
+  });
+  if (error) return { error: "signup_failed" };
+  if (!data.session) return { checkEmail: true };
+  revalidatePath("/", "layout");
+  redirect("/account");
+}
+
+export async function logout() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  revalidatePath("/", "layout");
+  redirect("/");
+}
+
+const Profile = z.object({
+  full_name: z.string().trim().min(2).max(120),
+  phone: z.string().trim().max(30).regex(/^[+\d\s-]*$/),
+});
+
+export async function updateProfile(_prev, formData) {
+  const parsed = Profile.safeParse({ full_name: formData.get("full_name"), phone: formData.get("phone") || "" });
+  if (!parsed.success) return { error: "invalid" };
+  const supabase = await createClient();
+  const { data: u } = await supabase.auth.getUser();
+  if (!u?.user) return { error: "invalid" };
+  const { error } = await supabase.from("profiles").update(parsed.data).eq("id", u.user.id);
+  if (error) return { error: "invalid" };
+  revalidatePath("/account");
+  return { saved: true };
+}
