@@ -52,7 +52,7 @@ export const SEED_PRODUCTS = [
       ur: "کیپسول: صبح 1 کیپسول اور شام 1 کیپسول پانی کے ساتھ لیں۔\nقہوہ: 360 ملی لیٹر پانی میں 1 چائے کا چمچ قہوہ ڈالیں۔ 5 منٹ ابالیں یہاں تک کہ 240 ملی لیٹر رہ جائے۔ ذائقے کے مطابق شہد ملائیں۔ صبح اور شام استعمال کریں۔\nکمرے کے درجہ حرارت پر رکھیں۔",
       ar: "الكبسولة: تناول كبسولة واحدة صباحًا وكبسولة واحدة مساءً مع الماء.\nالقهوة: أضف ملعقة صغيرة من القهوة إلى 360 مل من الماء. اغلِها لمدة 5 دقائق حتى يتبقى 240 مل. أضف العسل حسب الرغبة. تُستخدم صباحًا ومساءً.\nيُحفظ في درجة حرارة الغرفة.",
     },
-    price: null,
+    price: 2500,
     compare_price: null,
     images: ["/photos/pack-heart.webp", "/photos/pack-lineup.webp", "/photos/tin-qahwa.webp", "/photos/pouch.webp", "/photos/capsules-closeup.webp", "/photos/qahwa-honey.webp", "/photos/parcel.webp"],
     video_url: null,
