@@ -15,7 +15,7 @@ export default async function LoginPage({ searchParams }) {
     <section className="leaf-pattern py-16">
       <div className="card mx-auto max-w-md p-8">
         <h1 className="mb-6 text-center font-display text-3xl font-black text-leaf-800">{t.auth.login}</h1>
-        <AuthForm mode="login" t={t.auth} next={safe} />
+        <AuthForm mode="login" t={{ ...t.auth, forgot: t.reset.forgot }} next={safe} />
       </div>
     </section>
   );

@@ -42,6 +42,9 @@ export default function AuthForm({ mode, t, next = "/account" }) {
           dir="ltr"
         />
       </label>
+      {mode === "login" && t.forgot && (
+        <Link href="/forgot-password" className="-mt-2 text-end text-sm font-semibold text-leaf-700 underline">{t.forgot}</Link>
+      )}
       {state?.error && (
         <p className="text-sm font-semibold text-red-700" role="alert">
           {state.error === "invalid" ? t.error : MESSAGES[state.error]}

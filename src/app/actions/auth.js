@@ -65,3 +65,33 @@ export async function updateProfile(_prev, formData) {
   revalidatePath("/account");
   return { saved: true };
 }
+
+const Email = z.string().trim().email().max(200);
+const NewPassword = z.string().min(8).max(200);
+
+/** Sends a password-reset email. Always answers "sent" so it never reveals which emails have accounts. */
+export async function requestPasswordReset(_prev, formData) {
+  if (!isSupabaseConfigured()) return { error: "error" };
+  if (!(await rateLimit("reset", 5, 60 * 60_000))) return { error: "tooMany" };
+  const parsed = Email.safeParse(formData.get("email"));
+  if (!parsed.success) return { sent: true };
+  const supabase = await createClient();
+  await supabase.auth.resetPasswordForEmail(parsed.data, { redirectTo: `${siteUrl()}/auth/callback?next=/reset-password` });
+  return { sent: true };
+}
+
+/** Saves a new password for the user signed in through the reset link. */
+export async function setNewPassword(_prev, formData) {
+  if (!(await rateLimit("newpass", 10, 10 * 60_000))) return { error: "tooMany" };
+  const password = formData.get("password");
+  if (password !== formData.get("confirm")) return { error: "mismatch" };
+  const parsed = NewPassword.safeParse(password);
+  if (!parsed.success) return { error: "error" };
+  const supabase = await createClient();
+  const { data: u } = await supabase.auth.getUser();
+  if (!u?.user) return { error: "expired" };
+  const { error } = await supabase.auth.updateUser({ password: parsed.data });
+  if (error) return { error: "error" };
+  revalidatePath("/", "layout");
+  redirect("/account");
+}
