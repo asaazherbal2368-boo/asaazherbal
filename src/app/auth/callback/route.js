@@ -13,6 +13,8 @@ export async function GET(request) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(`${siteUrl()}${next}`);
   }
-  // A used or expired reset link should say so, not drop the customer on a silent login page.
-  return NextResponse.redirect(`${siteUrl()}${next === "/reset-password" ? "/forgot-password?expired=1" : "/login"}`);
+  // A used or expired link should say so, not drop the customer on a silent login page.
+  if (next === "/reset-password") return NextResponse.redirect(`${siteUrl()}/forgot-password?expired=1`);
+  // A code means the email is confirmed; only the automatic login failed (link opened in another browser or app).
+  return NextResponse.redirect(`${siteUrl()}/login?${code ? "confirmed" : "expired"}=1`);
 }

@@ -34,7 +34,7 @@ export const HOME = {
         upload: "The upload stopped. Check your internet and try again.", error: "Please check your review and try again.",
       },
     },
-    authX: { unconfirmed: "Please confirm your email first. Open the link we sent to your inbox (check spam too).", tooMany: "Too many attempts. Please wait a few minutes.", signupFailed: "Could not create the account. This email may already be registered." },
+    authX: { typo: "The email address looked misspelled, so we corrected it. Check it, type your password again and continue.", wrongEmail: "Wrong email? Create the account again", sentTitle: "Check your email", sentTo: "Your account is created. We sent a verification link to", sentNext: "Open the link in that email to finish. Then you can log in.", sentHelp: "No email? Look in your spam folder. If you already have an account with this email, just log in.", resend: "Send the link again", resent: "Sent. Please check your inbox and spam folder.", resendWait: "Please wait a minute, then try again.", confirmed: "Your email is verified. Log in to continue.", linkExpired: "This link has expired or was already used. Try logging in. If your email is not verified yet, you can get a new link.", unconfirmed: "Please confirm your email first. Open the link we sent to your inbox (check spam too).", tooMany: "Too many attempts. Please wait a few minutes.", signupFailed: "Could not create the account. This email may already be registered." },
   },
   ur: {
     home: {
@@ -70,7 +70,7 @@ export const HOME = {
         upload: "اپ لوڈ رک گیا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔", error: "براہ کرم اپنی رائے چیک کر کے دوبارہ کوشش کریں۔",
       },
     },
-    authX: { unconfirmed: "پہلے اپنی ای میل کی تصدیق کریں۔ ہم نے جو لنک بھیجا ہے اسے کھولیں (اسپام بھی دیکھیں)۔", tooMany: "بہت زیادہ کوششیں ہو گئیں۔ چند منٹ انتظار کریں۔", signupFailed: "اکاؤنٹ نہیں بن سکا۔ شاید یہ ای میل پہلے سے رجسٹرڈ ہے۔" },
+    authX: { typo: "ای میل کے ہجے غلط لگ رہے تھے، ہم نے درست کر دیے ہیں۔ ای میل دیکھ لیں، پاس ورڈ دوبارہ لکھیں اور آگے بڑھیں۔", wrongEmail: "ای میل غلط ہے؟ دوبارہ اکاؤنٹ بنائیں", sentTitle: "اپنی ای میل دیکھیں", sentTo: "آپ کا اکاؤنٹ بن گیا ہے۔ ہم نے تصدیقی لنک اس ای میل پر بھیجا ہے", sentNext: "اس ای میل میں دیا گیا لنک کھولیں۔ اس کے بعد آپ لاگ اِن کر سکتے ہیں۔", sentHelp: "ای میل نہیں ملی؟ اسپام فولڈر دیکھیں۔ اگر اس ای میل سے پہلے سے اکاؤنٹ ہے تو لاگ اِن کریں۔", resend: "لنک دوبارہ بھیجیں", resent: "بھیج دیا گیا۔ اِن باکس اور اسپام فولڈر دیکھیں۔", resendWait: "ایک منٹ انتظار کریں، پھر دوبارہ کوشش کریں۔", confirmed: "آپ کی ای میل کی تصدیق ہو گئی ہے۔ جاری رکھنے کے لیے لاگ اِن کریں۔", linkExpired: "یہ لنک پرانا ہو چکا ہے یا استعمال ہو چکا ہے۔ لاگ اِن کر کے دیکھیں۔ اگر ای میل کی تصدیق نہیں ہوئی تو آپ نیا لنک منگوا سکتے ہیں۔", unconfirmed: "پہلے اپنی ای میل کی تصدیق کریں۔ ہم نے جو لنک بھیجا ہے اسے کھولیں (اسپام بھی دیکھیں)۔", tooMany: "بہت زیادہ کوششیں ہو گئیں۔ چند منٹ انتظار کریں۔", signupFailed: "اکاؤنٹ نہیں بن سکا۔ شاید یہ ای میل پہلے سے رجسٹرڈ ہے۔" },
   },
   ar: {
     home: {
@@ -106,6 +106,6 @@ export const HOME = {
         upload: "توقف الرفع. تحقق من الإنترنت وحاول مرة أخرى.", error: "يرجى مراجعة رأيك والمحاولة مرة أخرى.",
       },
     },
-    authX: { unconfirmed: "يرجى تأكيد بريدك الإلكتروني أولًا. افتح الرابط الذي أرسلناه إليك (وتحقق من الرسائل غير المرغوب فيها).", tooMany: "محاولات كثيرة جدًا. انتظر بضع دقائق.", signupFailed: "تعذر إنشاء الحساب. قد يكون هذا البريد مسجلًا بالفعل." },
+    authX: { typo: "يبدو أن في البريد الإلكتروني خطأ إملائيًا فصححناه. راجعه ثم أدخل كلمة المرور مرة أخرى وتابع.", wrongEmail: "البريد خاطئ؟ أنشئ الحساب من جديد", sentTitle: "تحقق من بريدك الإلكتروني", sentTo: "تم إنشاء حسابك. أرسلنا رابط التحقق إلى", sentNext: "افتح الرابط الموجود في الرسالة، ثم يمكنك تسجيل الدخول.", sentHelp: "لم تصلك الرسالة؟ ابحث في مجلد الرسائل غير المرغوب فيها. إذا كان لديك حساب بهذا البريد فسجّل الدخول.", resend: "إرسال الرابط مرة أخرى", resent: "تم الإرسال. تحقق من بريدك ومن الرسائل غير المرغوب فيها.", resendWait: "انتظر دقيقة ثم حاول مرة أخرى.", confirmed: "تم تأكيد بريدك الإلكتروني. سجّل الدخول للمتابعة.", linkExpired: "انتهت صلاحية هذا الرابط أو تم استخدامه. جرّب تسجيل الدخول. إذا لم يتم تأكيد بريدك بعد، يمكنك طلب رابط جديد.", unconfirmed: "يرجى تأكيد بريدك الإلكتروني أولًا. افتح الرابط الذي أرسلناه إليك (وتحقق من الرسائل غير المرغوب فيها).", tooMany: "محاولات كثيرة جدًا. انتظر بضع دقائق.", signupFailed: "تعذر إنشاء الحساب. قد يكون هذا البريد مسجلًا بالفعل." },
   },
 };

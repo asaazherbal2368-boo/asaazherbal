@@ -15,5 +15,5 @@ export async function GET(request) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash });
     if (!error) return NextResponse.redirect(`${siteUrl()}${type === "recovery" ? "/reset-password" : "/account"}`);
   }
-  return NextResponse.redirect(`${siteUrl()}/forgot-password?expired=1`);
+  return NextResponse.redirect(`${siteUrl()}${type === "signup" || type === "email" ? "/login?expired=1" : "/forgot-password?expired=1"}`);
 }

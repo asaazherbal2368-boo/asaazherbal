@@ -61,7 +61,7 @@ const en = {
   },
   auth: {
     login: "Login", signup: "Create Account", email: "Email", password: "Password", name: "Full name",
-    haveAccount: "Already have an account?", noAccount: "New here?", checkEmail: "Check your email to confirm your account, then log in.",
+    haveAccount: "Already have an account?", noAccount: "New here?",
     error: "Email or password is incorrect.",
   },
   footer: { tagline: "Healthy Life… Slimmer You…", nationwide: "Available nationwide", rights: "All rights reserved." },
@@ -117,7 +117,7 @@ const ur = {
   },
   auth: {
     login: "لاگ اِن", signup: "اکاؤنٹ بنائیں", email: "ای میل", password: "پاس ورڈ", name: "پورا نام",
-    haveAccount: "پہلے سے اکاؤنٹ ہے؟", noAccount: "نئے ہیں؟", checkEmail: "اکاؤنٹ کی تصدیق کے لیے اپنی ای میل دیکھیں، پھر لاگ اِن کریں۔",
+    haveAccount: "پہلے سے اکاؤنٹ ہے؟", noAccount: "نئے ہیں؟",
     error: "ای میل یا پاس ورڈ غلط ہے۔",
   },
   footer: { tagline: "صحت مند زندگی… سلم آپ…", nationwide: "پورے ملک میں دستیاب", rights: "جملہ حقوق محفوظ ہیں۔" },
@@ -173,7 +173,7 @@ const ar = {
   },
   auth: {
     login: "تسجيل الدخول", signup: "إنشاء حساب", email: "البريد الإلكتروني", password: "كلمة المرور", name: "الاسم الكامل",
-    haveAccount: "لديك حساب بالفعل؟", noAccount: "جديد هنا؟", checkEmail: "تحقق من بريدك الإلكتروني لتأكيد حسابك، ثم سجّل الدخول.",
+    haveAccount: "لديك حساب بالفعل؟", noAccount: "جديد هنا؟",
     error: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   },
   footer: { tagline: "حياة صحية… رشاقة أكثر…", nationwide: "متوفر في جميع أنحاء البلاد", rights: "جميع الحقوق محفوظة." },

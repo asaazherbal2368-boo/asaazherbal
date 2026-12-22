@@ -7,6 +7,7 @@ import { rateLimit } from "@/lib/ratelimit";
 import { siteUrl } from "@/lib/drive";
 
 const Login = z.object({ email: z.string().trim().email().max(200), password: z.string().min(8).max(200) });
+const Email = z.string().trim().email().max(200);
 const Signup = Login.extend({ name: z.string().trim().min(2).max(120) });
 
 function safeNext(n) {
@@ -21,7 +22,8 @@ export async function login(_prev, formData) {
   if (!parsed.success) return { error: "invalid" };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { error: error.code === "email_not_confirmed" ? "unconfirmed" : error.status === 429 ? "too_many" : "invalid" };
+  if (error?.code === "email_not_confirmed") return { error: "unconfirmed", email: parsed.data.email };
+  if (error) return { error: error.status === 429 ? "too_many" : "invalid" };
   // The store login is for buyers. The admin signs in at /admin.
   if ((await roleOf(supabase, data.user.id)) === "admin") {
     await supabase.auth.signOut({ scope: "local" });
@@ -53,21 +55,48 @@ export async function adminLogin(_prev, formData) {
   redirect(/^\/admin(\/[\w/-]*)?$/.test(next) ? next : "/admin");
 }
 
+// Common slips of the big mail providers. A link sent to them never reaches the buyer.
+const TYPOS = [
+  [/^(gmai|gmial|gmal|gamil|gnail|gmil|gmaill|gmaul|gimail|gemail)\.com$|^gmail\.(con|co|cm|om|comm|cmo|pk)$/i, "gmail.com"],
+  [/^(yaho|yahooo|yhoo|yaoo)\.com$|^yahoo\.(con|cm|om)$/i, "yahoo.com"],
+  [/^(hotmial|hotmai|hotmal|hotmil)\.com$|^hotmail\.(con|cm|om)$/i, "hotmail.com"],
+  [/^(outlok|outloo|outlock)\.com$|^outlook\.(con|cm|om)$/i, "outlook.com"],
+];
+function emailFix(email) {
+  const [user, domain] = email.split("@");
+  const hit = TYPOS.find(([re]) => re.test(domain));
+  return hit ? `${user}@${hit[1]}` : null;
+}
+
 export async function signup(_prev, formData) {
   if (!isSupabaseConfigured()) return { error: "not_ready" };
   if (!(await rateLimit("signup", 5, 60 * 60_000))) return { error: "too_many" };
   const parsed = Signup.safeParse({ email: formData.get("email"), password: formData.get("password"), name: formData.get("name") });
   if (!parsed.success) return { error: "invalid" };
+  const fix = emailFix(parsed.data.email);
+  if (fix) return { error: "typo", email: fix, name: parsed.data.name };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: { data: { full_name: parsed.data.name }, emailRedirectTo: `${siteUrl()}/auth/callback` },
   });
-  if (error) return { error: "signup_failed" };
-  if (!data.session) return { checkEmail: true };
+  if (error) return { error: error.status === 429 ? "too_many" : "signup_failed" };
+  if (!data.session) return { checkEmail: parsed.data.email };
   revalidatePath("/", "layout");
   redirect("/account");
+}
+
+/** Sends the confirmation link again. The answer never says whether the email has an account. */
+export async function resendConfirmation(_prev, formData) {
+  if (!isSupabaseConfigured()) return { error: true };
+  if (!(await rateLimit("resend", 5, 60 * 60_000))) return { error: true };
+  const parsed = Email.safeParse(formData.get("email"));
+  if (!parsed.success) return { error: true };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data, options: { emailRedirectTo: `${siteUrl()}/auth/callback` } });
+  if (error) console.error("resendConfirmation", error.status, error.code);
+  return error ? { error: true } : { sent: true };
 }
 
 export async function logout() {
@@ -94,7 +123,6 @@ export async function updateProfile(_prev, formData) {
   return { saved: true };
 }
 
-const Email = z.string().trim().email().max(200);
 const NewPassword = z.string().min(8).max(200);
 
 /** Sends a password-reset email. Always answers "sent" so it never reveals which emails have accounts. */
