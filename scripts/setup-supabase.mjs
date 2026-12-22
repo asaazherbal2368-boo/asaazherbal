@@ -111,6 +111,7 @@ console.log(`✓ Login redirect URLs set for ${site}`);
 const adminEmail = arg("admin");
 if (adminEmail) {
   if (!/^[^\s@'"]+@[^\s@'"]+\.[^\s@'"]+$/.test(adminEmail)) throw new Error("Bad email");
+  // Only one admin can exist: the database refuses this if there is already another one (profiles_only_one_admin).
   const rows = await sql(
     `update public.profiles set role = 'admin' where id = (select id from auth.users where lower(email) = lower('${adminEmail}')) returning id;`,
   );

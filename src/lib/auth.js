@@ -16,14 +16,14 @@ export async function getSession() {
 export async function requireUser(next = "/account") {
   const s = await getSession();
   if (!s.user) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (s.profile?.role === "admin") redirect("/admin"); // buyer pages are for buyers
   return s;
 }
 
 /** Every admin page and admin action calls this — the proxy check alone is not trusted. */
 export async function requireAdmin() {
   const s = await getSession();
-  if (!s.user) redirect("/login?next=/admin");
-  if (s.profile?.role !== "admin") redirect("/");
+  if (s.profile?.role !== "admin") redirect("/admin-login");
   return s;
 }
 

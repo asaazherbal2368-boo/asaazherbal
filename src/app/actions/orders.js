@@ -117,28 +117,6 @@ export async function placeOrder(_prev, formData) {
   return { ok: true, id: data.id.slice(0, 8).toUpperCase(), total: Number(data.total), payment_method: data.payment_method };
 }
 
-const ReviewSchema = z.object({
-  productId: UUID,
-  slug: z.string().regex(/^[a-z0-9-]{2,80}$/),
-  name: z.string().trim().min(2).max(60),
-  rating: z.coerce.number().int().min(1).max(5),
-  comment: z.string().trim().min(3).max(1000),
-  website: z.string().max(0).optional(),
-});
-
-export async function addReview(_prev, formData) {
-  const parsed = ReviewSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { ok: false };
-  if (!isSupabaseConfigured()) return { ok: false };
-  if (!(await rateLimit("review", 3, 10 * 60_000))) return { ok: false };
-  const d = parsed.data;
-  const { error } = await createAdminClient().from("reviews").insert({ product_id: d.productId, name: d.name, rating: d.rating, comment: d.comment });
-  if (error) return { ok: false };
-  revalidatePath(`/products/${d.slug}`);
-  revalidatePath("/");
-  return { ok: true };
-}
-
 const MessageSchema = z.object({
   name: z.string().trim().min(2).max(120),
   phone: z.union([z.literal(""), z.string().trim().regex(/^[+\d][\d\s-]{6,29}$/)]).optional().default(""),

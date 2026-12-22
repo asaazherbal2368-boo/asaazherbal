@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient, isSupabaseConfigured } from "./supabase/server";
+import { createAdminClient, createClient, isSupabaseConfigured } from "./supabase/server";
 import { DEFAULT_SETTINGS, SEED_PRODUCTS } from "./seed";
 
 const PRODUCT_FIELDS =
@@ -42,16 +42,25 @@ export async function getProductBySlug(slug) {
 
 export { formatPrice } from "./format";
 
+/** Reviews of one product. `ready` is false until the review columns exist in the database (supabase/reviews-media.sql). */
 export async function getReviews(productId) {
-  if (!isSupabaseConfigured() || !/^[0-9a-f-]{36}$/.test(productId)) return [];
+  if (!isSupabaseConfigured() || !/^[0-9a-f-]{36}$/.test(productId)) return { reviews: [], ready: false };
   const supabase = await createClient();
-  const { data } = await supabase.from("reviews").select("id, name, rating, comment, created_at").eq("product_id", productId).order("created_at", { ascending: false }).limit(50);
-  return data || [];
+  const { data, error } = await supabase.from("reviews").select("id, name, rating, comment, created_at, images, video").eq("product_id", productId).order("created_at", { ascending: false }).limit(50);
+  if (error) console.error("getReviews", error.message);
+  return { reviews: data || [], ready: !error };
 }
 
-export async function getLatestReviews(limit = 6) {
+/** Has this buyer already reviewed the product? (Which account wrote a review is not public.) */
+export async function hasReviewed(productId, userId) {
+  const { count } = await createAdminClient().from("reviews").select("id", { count: "exact", head: true }).eq("product_id", productId).eq("user_id", userId);
+  return Boolean(count);
+}
+
+/** Reviews the admin pinned: the testimonials on the home page. */
+export async function getPinnedReviews(limit = 9) {
   if (!isSupabaseConfigured()) return [];
   const supabase = await createClient();
-  const { data } = await supabase.from("reviews").select("id, name, rating, comment, created_at, products(slug, name)").gte("rating", 4).order("created_at", { ascending: false }).limit(limit);
+  const { data } = await supabase.from("reviews").select("id, name, rating, comment, images, video, products(slug, name)").eq("pinned", true).order("created_at", { ascending: false }).limit(limit);
   return data || [];
 }

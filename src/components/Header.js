@@ -17,8 +17,8 @@ export default async function Header({ settings }) {
     { href: "/about", label: t.nav.about },
     { href: "/contact", label: t.nav.contact },
   ];
-  const accountLink = user ? { href: "/account", label: t.nav.account } : { href: "/login", label: t.nav.login };
-  const end = [accountLink, ...(profile?.role === "admin" ? [{ href: "/admin", label: t.nav.admin }] : [])];
+  // The admin panel is never linked from the store; the admin types /admin.
+  const accountLink = user && profile?.role !== "admin" ? { href: "/account", label: t.nav.account } : { href: "/login", label: t.nav.login };
 
   return (
     <>
@@ -42,12 +42,10 @@ export default async function Header({ settings }) {
           </nav>
           <div className="flex items-center gap-2">
             <ul className="hidden items-center lg:flex">
-              {end.map((l) => (
-                <li key={l.href}><NavLink href={l.href}>{l.label}</NavLink></li>
-              ))}
+              <li><NavLink href={accountLink.href}>{accountLink.label}</NavLink></li>
             </ul>
             <CartButton label={t.cart.open} />
-            <MobileMenu links={[...links, ...end]} />
+            <MobileMenu links={[...links, accountLink]} />
           </div>
         </div>
       </header>

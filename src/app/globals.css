@@ -181,7 +181,7 @@ html[lang="ar"] .font-display {
   background: #1b1714;
 }
 .hero-photo {
-  mask-image: linear-gradient(to bottom, transparent, #000 14%);
+  mask-image: linear-gradient(to top, transparent, #000 16%);
 }
 @media (min-width: 64rem) {
   .hero-photo {

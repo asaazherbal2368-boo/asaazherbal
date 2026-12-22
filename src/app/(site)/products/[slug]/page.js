@@ -1,6 +1,9 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/lib/locale";
-import { formatPrice, getProductBySlug, getProducts, getReviews, getSettings } from "@/lib/data";
+import { formatPrice, getProductBySlug, getProducts, getReviews, getSettings, hasReviewed } from "@/lib/data";
+import { getSession } from "@/lib/auth";
+import ReviewMedia from "@/components/ReviewMedia";
 import { tr } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-shop";
 import ProductGallery from "@/components/ProductGallery";
@@ -56,7 +59,9 @@ export default async function ProductPage({ params }) {
   const { slug } = await params;
   const [{ t, locale }, product, settings, all] = await Promise.all([getI18n(), getProductBySlug(slug), getSettings(), getProducts()]);
   if (!product) notFound();
-  const reviews = await getReviews(product.id);
+  const [{ reviews, ready }, { user, profile }] = await Promise.all([getReviews(product.id), getSession()]);
+  const isBuyer = profile?.role === "customer";
+  const reviewed = ready && isBuyer ? await hasReviewed(product.id, user.id) : false;
 
   const name = tr(product.name, locale);
   const price = formatPrice(product.price);
@@ -183,15 +188,28 @@ export default async function ProductPage({ params }) {
                     <span className="text-xs text-ink/50">{new Date(r.created_at).toLocaleDateString("en-PK")}</span>
                   </p>
                   <p className="mt-1 whitespace-pre-line text-ink/80">{r.comment}</p>
+                  <ReviewMedia review={r} className="mt-3" />
                 </li>
               ))}
             </ul>
           )}
         </div>
-        {isReal && (
+        {ready && (
           <div className="card h-fit p-6">
             <h3 className="mb-3 text-lg font-bold text-leaf-800">{t.productX.writeReview}</h3>
-            <ReviewForm productId={product.id} slug={product.slug} t={t.productX} />
+            {reviewed ? (
+              <p className="text-ink/75">{t.reviewX.already}</p>
+            ) : isBuyer ? (
+              <ReviewForm productId={product.id} slug={product.slug} defaultName={profile.full_name || ""} t={{ ...t.productX, ...t.reviewX }} />
+            ) : (
+              <>
+                <p className="text-ink/75">{t.reviewX.loginFirst}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Link href={`/login?next=${encodeURIComponent(`/products/${product.slug}`)}`} className="btn-green">{t.auth.login}</Link>
+                  <Link href="/signup" className="btn-ghost text-leaf-800">{t.auth.signup}</Link>
+                </div>
+              </>
+            )}
           </div>
         )}
       </section>

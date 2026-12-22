@@ -20,10 +20,37 @@ export async function login(_prev, formData) {
   const parsed = Login.safeParse({ email: formData.get("email"), password: formData.get("password") });
   if (!parsed.success) return { error: "invalid" };
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: error.code === "email_not_confirmed" ? "unconfirmed" : error.status === 429 ? "too_many" : "invalid" };
+  // The store login is for buyers. The admin signs in at /admin.
+  if ((await roleOf(supabase, data.user.id)) === "admin") {
+    await supabase.auth.signOut({ scope: "local" });
+    return { error: "invalid" };
+  }
   revalidatePath("/", "layout");
   redirect(safeNext(formData.get("next")));
+}
+
+async function roleOf(supabase, id) {
+  const { data } = await supabase.from("profiles").select("role").eq("id", id).single();
+  return data?.role;
+}
+
+export async function adminLogin(_prev, formData) {
+  if (!isSupabaseConfigured()) return { error: "invalid" };
+  if (!(await rateLimit("admin-login", 8, 10 * 60_000))) return { error: "too_many" };
+  const parsed = Login.safeParse({ email: formData.get("email"), password: formData.get("password") });
+  if (!parsed.success) return { error: "invalid" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) return { error: error.status === 429 ? "too_many" : "invalid" };
+  if ((await roleOf(supabase, data.user.id)) !== "admin") {
+    await supabase.auth.signOut({ scope: "local" });
+    return { error: "invalid" };
+  }
+  revalidatePath("/", "layout");
+  const next = String(formData.get("next") || "");
+  redirect(/^\/admin(\/[\w/-]*)?$/.test(next) ? next : "/admin");
 }
 
 export async function signup(_prev, formData) {

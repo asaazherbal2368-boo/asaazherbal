@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import { getI18n } from "@/lib/locale";
-import { formatPrice, getLatestReviews, getProducts, getSettings } from "@/lib/data";
+import { formatPrice, getPinnedReviews, getProducts, getSettings } from "@/lib/data";
 import { tr } from "@/lib/i18n";
 import { splitIngredients, splitUsage } from "@/lib/product-text";
 import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/shop/AddToCart";
+import ReviewMedia from "@/components/ReviewMedia";
 import Icon from "@/components/Icon";
 import { FallingLeaves, GrowingVine, LeafShadows } from "@/components/Nature";
 
@@ -31,7 +32,7 @@ function HeroPhoto() {
 
 export default async function HomePage() {
   const { t, locale, dir } = await getI18n();
-  const [all, settings, reviews] = await Promise.all([getProducts(), getSettings(), getLatestReviews(6)]);
+  const [all, settings, reviews] = await Promise.all([getProducts(), getSettings(), getPinnedReviews()]);
   const products = [...all].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   const main = products[0];
   const others = products.slice(1, 7);
@@ -84,7 +85,7 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-          <div className="relative aspect-[992/711] md:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%] xl:w-[76%]">
+          <div className="relative order-first aspect-[992/711] md:aspect-video lg:order-none lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%] xl:w-[76%]">
             <HeroPhoto />
           </div>
           <LeafShadows />
@@ -178,7 +179,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* REVIEWS (only real ones; hidden when there are none) */}
+      {/* TESTIMONIALS: real buyer reviews the admin pinned; hidden when there are none */}
       {reviews.length > 0 && (
         <section className="border-t border-kraft-200 bg-white py-20">
           <div className={wrap}>
@@ -187,8 +188,10 @@ export default async function HomePage() {
               {reviews.map((r) => (
                 <li key={r.id}>
                   <p className="text-gold-600" dir="ltr" aria-label={`${r.rating} / 5`}>{"★".repeat(r.rating)}</p>
-                  <p className="mt-2 line-clamp-5 text-lg text-ink/85">{r.comment}</p>
-                  <p className="mt-3 font-bold text-leaf-800">{r.name}</p>
+                  <p className="mt-2 line-clamp-6 text-lg text-ink/85">{r.comment}</p>
+                  <ReviewMedia review={r} className="mt-4" />
+                  <p className="mt-4 font-bold text-leaf-800">{r.name}</p>
+                  {r.products?.slug && <Link href={`/products/${r.products.slug}#reviews`} className="text-sm text-leaf-700 hover:underline">{tr(r.products.name, locale)}</Link>}
                 </li>
               ))}
             </ul>

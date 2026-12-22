@@ -8,9 +8,9 @@ export const metadata = { title: "Login", robots: { index: false } };
 export default async function LoginPage({ searchParams }) {
   const { next } = await searchParams;
   const { t } = await getI18n();
-  const { user } = await getSession();
+  const { user, profile } = await getSession();
   const safe = typeof next === "string" && /^\/(?![\/\\])/.test(next) ? next : "/account";
-  if (user) redirect(safe);
+  if (user && profile?.role !== "admin") redirect(safe);
   return (
     <section className="px-4 py-16">
       <div className="card mx-auto max-w-md p-8">

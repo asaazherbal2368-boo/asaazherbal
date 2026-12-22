@@ -24,10 +24,10 @@ export async function proxy(request) {
 
   const { data } = await supabase.auth.getUser();
   const path = request.nextUrl.pathname;
-  const isPrivate = path.startsWith("/admin") || path.startsWith("/account");
+  const isPrivate = path === "/admin" || path.startsWith("/admin/") || path.startsWith("/account");
   if (isPrivate && !data?.user) {
     const login = request.nextUrl.clone();
-    login.pathname = "/login";
+    login.pathname = path.startsWith("/admin") ? "/admin-login" : "/login";
     login.search = `?next=${encodeURIComponent(path)}`;
     return NextResponse.redirect(login);
   }

@@ -7,6 +7,7 @@ import { assertAdmin } from "@/lib/auth";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { CODE_ALPHABET, extractCode } from "@/lib/codes";
 import { SEED_PRODUCTS } from "@/lib/seed";
+import { REVIEW_BUCKET } from "@/lib/review-media";
 
 // Every action here re-checks admin rights, and the database checks again with Row Level Security.
 
@@ -182,7 +183,17 @@ export async function deleteReview(formData) {
   await assertAdmin();
   const id = z.string().uuid().parse(formData.get("id"));
   const supabase = await createClient();
-  await supabase.from("reviews").delete().eq("id", id);
+  const { data } = await supabase.from("reviews").delete().eq("id", id).select("images, video");
+  const files = (data || []).flatMap((r) => [...r.images, r.video]).filter(Boolean);
+  if (files.length) await createAdminClient().storage.from(REVIEW_BUCKET).remove(files);
+  revalidatePath("/", "layout");
+}
+
+/** Pinned reviews are the testimonials on the home page. */
+export async function pinReview(formData) {
+  await assertAdmin();
+  const id = z.string().uuid().parse(formData.get("id"));
+  await createAdminClient().from("reviews").update({ pinned: formData.get("pinned") === "true" }).eq("id", id);
   revalidatePath("/", "layout");
 }
 

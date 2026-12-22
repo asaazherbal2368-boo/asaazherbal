@@ -10,7 +10,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob:${supabaseHost ? ` https://${supabaseHost}` : ""}`,
-  "media-src 'self' blob:",
+  `media-src 'self' blob:${supabaseHost ? ` https://${supabaseHost}` : ""}`,
   "font-src 'self' data:",
   // googleapis.com: admin uploads go straight from the browser to Google Drive.
   `connect-src 'self' https://www.googleapis.com${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}`,
