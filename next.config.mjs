@@ -52,6 +52,17 @@ const nextConfig = {
       },
     },
   },
+  // One address only: logins and carts are kept per address.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.asaazherbal.com" }],
+        destination: "https://asaazherbal.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
