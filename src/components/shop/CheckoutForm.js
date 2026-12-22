@@ -9,9 +9,10 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n-shop";
 import { placeOrder } from "@/app/actions/orders";
 import { useHydrated } from "./useHydrated";
+import { shrink } from "@/lib/shrink-image";
 import SubmitButton from "@/components/SubmitButton";
 
-const MAX = 5 * 1024 * 1024;
+const MAX = 4 * 1024 * 1024;
 
 function CopyButton({ value, t }) {
   const [done, setDone] = useState(false);
@@ -59,6 +60,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
   const [zone, setZone] = useState("other");
   const [method, setMethod] = useState("cod");
   const [preview, setPreview] = useState(null);
+  const [shrinking, setShrinking] = useState(false);
   const [fileError, setFileError] = useState("");
 
   const fees = { pickup: 0, local: Number(settings.delivery?.local ?? 200), other: Number(settings.delivery?.other ?? 300) };
@@ -79,19 +81,34 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
 
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview]);
 
-  function onFile(e) {
-    const f = e.target.files?.[0];
+  async function onFile(e) {
+    const input = e.target;
+    let f = input.files?.[0];
     setFileError("");
     setPreview(null);
     if (!f) return;
     if (!f.type.startsWith("image/")) {
       setFileError(tc.receiptType);
-      e.target.value = "";
+      input.value = "";
       return;
+    }
+    // The server accepts about 4 MB per order, so large photos are made smaller here first.
+    if (f.size > 1024 * 1024) {
+      setShrinking(true);
+      try {
+        f = new File([await shrink(f)], "receipt.jpg", { type: "image/jpeg" });
+        const box = new DataTransfer();
+        box.items.add(f);
+        input.files = box.files;
+      } catch {
+        // Keep the original file; the size check below still applies.
+      } finally {
+        setShrinking(false);
+      }
     }
     if (f.size > MAX) {
       setFileError(tc.receiptTooBig);
-      e.target.value = "";
+      input.value = "";
       return;
     }
     setPreview(URL.createObjectURL(f));
@@ -206,8 +223,10 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
                   {formatPrice(total)} <CopyButton value={String(total)} t={tc} />
                 </span>
               </p>
+              <Account title={tc.easypaisa} t={tc} rows={[{ label: tc.accountTitle, value: p.easypaisa?.title }, { label: tc.accountNumber, value: p.easypaisa?.number, copy: true }]} />
+              <Account title={tc.jazzcash} t={tc} rows={[{ label: tc.accountTitle, value: p.jazzcash?.title }, { label: tc.accountNumber, value: p.jazzcash?.number, copy: true }]} />
               <Account
-                title={p.bank?.name ? `${tc.bank} — ${p.bank.name}` : tc.bank}
+                title={p.bank?.name ? `${tc.bank}: ${p.bank.name}` : tc.bank}
                 t={tc}
                 rows={[
                   { label: tc.accountTitle, value: p.bank?.title },
@@ -215,8 +234,6 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
                   { label: tc.iban, value: p.bank?.iban, copy: true },
                 ]}
               />
-              <Account title={tc.jazzcash} t={tc} rows={[{ label: tc.accountTitle, value: p.jazzcash?.title }, { label: tc.accountNumber, value: p.jazzcash?.number, copy: true }]} />
-              <Account title={tc.easypaisa} t={tc} rows={[{ label: tc.accountTitle, value: p.easypaisa?.title }, { label: tc.accountNumber, value: p.easypaisa?.number, copy: true }]} />
               <label className="grid gap-1 text-sm font-semibold">
                 {tc.receipt} *
                 <input type="file" name="receipt" accept="image/jpeg,image/png,image/webp" required onChange={onFile} className="input file:me-3 file:rounded-full file:border-0 file:bg-gold-400 file:px-4 file:py-1 file:font-bold" />
@@ -239,7 +256,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
           <div className="flex justify-between text-xl font-bold text-leaf-800"><dt>{tc.total}</dt><dd dir="ltr">{formatPrice(total)}</dd></div>
         </dl>
         {state?.error && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm font-semibold text-red-700" role="alert">{tc.errors[state.error] || tc.errors.server}</p>}
-        <SubmitButton disabled={Boolean(fileError)} className="btn-gold mt-4 w-full justify-center text-lg">{tc.place}</SubmitButton>
+        <SubmitButton loading={shrinking} disabled={Boolean(fileError)} className="btn-gold mt-4 w-full justify-center text-lg">{tc.place}</SubmitButton>
       </aside>
     </form>
   );
