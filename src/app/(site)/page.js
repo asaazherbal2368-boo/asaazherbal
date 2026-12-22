@@ -5,6 +5,7 @@ import { formatPrice, getPinnedReviews, getProducts, getSettings } from "@/lib/d
 import { tr } from "@/lib/i18n";
 import { splitIngredients, splitUsage } from "@/lib/product-text";
 import ProductCard from "@/components/ProductCard";
+import ClipVideo from "@/components/ClipVideo";
 import AddToCart from "@/components/shop/AddToCart";
 import ReviewMedia from "@/components/ReviewMedia";
 import Icon from "@/components/Icon";
@@ -77,11 +78,11 @@ export default async function HomePage() {
               <span className="mt-5 block text-2xl font-semibold leading-snug xl:text-3xl rtl:mt-1 rtl:leading-[1.9]">{heroTitle}</span>
             </h1>
             <p className="mt-4 max-w-md text-lg text-white/80">{heroSubtitle}</p>
+            {main?.tagline?.ur && <p lang="ur" dir="rtl" className="font-urdu leading-loose mt-4 max-w-md text-2xl text-gold-300" style={{ textAlign: dir === "rtl" ? "right" : "left" }}>{main.tagline.ur}</p>}
             {main && (
               <div className="mt-7 max-w-md">
                 {price && <p className="mb-4 text-3xl font-bold" dir="ltr" style={{ textAlign: dir === "rtl" ? "right" : "left" }}>{price}</p>}
                 <AddToCart product={{ id: main.id, slug: main.slug, name: main.name, price: isReal ? main.price : null, images: main.images, options: main.options, sold_out: main.sold_out }} t={t.cart} />
-                <Link href={`/products/${main.slug}`} className="mt-4 inline-block py-2 font-semibold text-gold-200 underline underline-offset-4 hover:text-white">{t.home.details}</Link>
               </div>
             )}
           </div>
@@ -104,6 +105,27 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+
+      {/* THE PRODUCT: photos, video and full description, nothing to click */}
+      {main && (
+        <section className="pt-20 lg:pt-28">
+          <div className={`${wrap} grid items-start gap-12 ${main.video_url ? "lg:grid-cols-[1fr_auto] lg:gap-16" : ""}`}>
+            <div>
+              <h2 className={h2}>{tr(main.name, locale)}</h2>
+              <p className="mt-3 text-xl font-semibold text-leaf-600 rtl:leading-loose">{tr(main.tagline, locale)}</p>
+              <div className="mt-8 grid items-center gap-4 sm:grid-cols-2">
+                {(main.images || []).slice(0, 2).map((src, i) => (
+                  <Image key={src} src={src} alt={`${tr(main.name, locale)} ${i + 1}`} width={720} height={768} sizes="(max-width: 640px) 100vw, 40vw" className="h-auto w-full rounded-lg" />
+                ))}
+              </div>
+              <div className="mt-8 max-w-3xl space-y-3 text-lg text-ink/85">
+                {tr(main.description, locale).split("\n").filter(Boolean).map((line) => <p key={line}>{line}</p>)}
+              </div>
+            </div>
+            {main.video_url && <ClipVideo src={main.video_url} start={main.video_start} end={main.video_end} className="mx-auto max-h-[44rem] w-auto max-w-full rounded-lg bg-black" />}
+          </div>
+        </section>
+      )}
 
       {/* WHAT IT IS FOR */}
       <section className="py-20 lg:py-28">

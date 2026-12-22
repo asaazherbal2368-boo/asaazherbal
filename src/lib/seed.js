@@ -33,9 +33,9 @@ export const SEED_PRODUCTS = [
       ar: "كبسولات فاست سمارتنغ مع القهوة العشبية",
     },
     tagline: {
-      en: "Natural way to a healthier & slimmer you",
-      ur: "صحت مند اور سلم جسم کا قدرتی راستہ",
-      ar: "الطريق الطبيعي لجسم أكثر صحة ورشاقة",
+      en: "Your Wellness, Your Choice!",
+      ur: "صحت مند زندگی آپ کا انتخاب",
+      ar: "حياة صحية، اختيارك",
     },
     description: {
       en: "Your perfect weight loss partner — 100% natural, 100% herbal, by Hakeem Saleem (Asaaz Herbal).\n✔ Reduces body fat  ✔ Supports weight loss  ✔ Keeps you slim & fit\n✔ Boosts metabolism  ✔ Increases energy  ✔ Improves digestion\nFast Smarting Capsule is a powerful blend of natural herbs designed to support weight loss, boost metabolism and improve overall well-being.\nSlimming Qahwa is a natural herbal drink that helps in weight management and supports healthy digestion.\nThe pack includes the golden heart-shaped capsule tin and the kraft qahwa pouch. Premium quality.",
@@ -54,8 +54,8 @@ export const SEED_PRODUCTS = [
     },
     price: 4000,
     compare_price: null,
-    images: ["/photos/pack-heart.webp", "/photos/pack-lineup.webp", "/photos/tin-qahwa.webp", "/photos/pouch.webp", "/photos/capsules-closeup.webp", "/photos/qahwa-honey.webp", "/photos/parcel.webp"],
-    video_url: null,
+    images: ["/photos/poster-main.webp", "/photos/pack-trio.webp"],
+    video_url: "/photos/fast-smarting-video.mp4",
     video_start: null,
     video_end: null,
     net_weight: "320 g",

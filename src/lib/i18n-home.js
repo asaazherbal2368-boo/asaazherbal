@@ -4,7 +4,6 @@ export const HOME = {
     home: {
       brand: "Asaaz Herbal",
       bar: "Cash on delivery all over Pakistan",
-      details: "See full details",
       facts: [
         ["Pay on delivery", "Pay in cash when your parcel arrives."],
         ["Sent all over Pakistan", "Or pick it up free from our center."],
@@ -14,7 +13,7 @@ export const HOME = {
       howTo: "How to take it",
       questions: "Before you order",
       faq: [
-        ["How do I pay?", "Pay in cash on delivery, or in advance by bank transfer, JazzCash or Easypaisa."],
+        ["How do I pay?", "Pay in cash on delivery, or online by Easypaisa, JazzCash or bank transfer."],
         ["Do I need an account to order?", "No. Add the product to your cart, write your name, phone number and address, and place the order. We call you to confirm it."],
         ["How do I know my pack is original?", "Scan the QR code on the pack, or type the code printed under it on our Verify Product page."],
         ["I take medicine or have an illness. Can I use it?", "Please ask your doctor and speak to Hakeem Saleem before you order. Do the same if you are pregnant or breastfeeding."],
@@ -41,7 +40,6 @@ export const HOME = {
     home: {
       brand: "اساز ہربل",
       bar: "پورے پاکستان میں کیش آن ڈیلیوری",
-      details: "مکمل تفصیل دیکھیں",
       facts: [
         ["کیش آن ڈیلیوری", "پارسل ملنے پر نقد ادائیگی کریں۔"],
         ["پورے پاکستان میں ترسیل", "یا ہمارے سینٹر سے مفت حاصل کریں۔"],
@@ -78,7 +76,6 @@ export const HOME = {
     home: {
       brand: "أساز هيربل",
       bar: "الدفع عند الاستلام في جميع أنحاء باكستان",
-      details: "عرض كل التفاصيل",
       facts: [
         ["الدفع عند الاستلام", "ادفع نقدًا عند وصول طردك."],
         ["توصيل إلى كل باكستان", "أو استلم طلبك مجانًا من مركزنا."],

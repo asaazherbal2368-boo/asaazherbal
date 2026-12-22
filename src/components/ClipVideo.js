@@ -2,7 +2,9 @@
 import { useEffect, useRef } from "react";
 
 // Plays only the clipped part of a video (start → end seconds), set by the admin.
-export default function ClipVideo({ src, start, end, poster, className = "" }) {
+export default function ClipVideo({ src, start, end, className = "" }) {
+  // Videos kept in public/photos have a cover picture with the same name.
+  const poster = src.startsWith("/photos/") ? src.replace(/\.\w+$/, ".webp") : undefined;
   const ref = useRef(null);
   const s = Number(start) || 0;
   const e = end !== null && end !== undefined && end !== "" ? Number(end) : null;

@@ -119,6 +119,7 @@ export default async function ProductPage({ params }) {
           </div>
           <h1 className="mt-2 font-display text-4xl leading-tight text-leaf-800 sm:text-5xl">{name}</h1>
           <p className="mt-3 text-lg text-ink/70">{tr(product.tagline, locale)}</p>
+          {locale !== "ur" && product.tagline?.ur && <p lang="ur" dir="rtl" className="font-urdu leading-loose mt-1 text-xl text-leaf-700" style={{ textAlign: locale === "ar" ? "right" : "left" }}>{product.tagline.ur}</p>}
           {reviews.length > 0 && (
             <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm">
               <Stars value={Math.round(avg)} /> <span className="text-ink/60">({reviews.length})</span>
@@ -169,7 +170,7 @@ export default async function ProductPage({ params }) {
       {product.video_url && (
         <section className="mx-auto mt-6 max-w-7xl px-4 sm:px-6">
           <div className="card overflow-hidden p-2">
-            <ClipVideo src={product.video_url} start={product.video_start} end={product.video_end} className="aspect-video w-full rounded-lg bg-black" />
+            <ClipVideo src={product.video_url} start={product.video_start} end={product.video_end} className="mx-auto max-h-[44rem] w-auto max-w-full rounded-lg bg-black" />
           </div>
         </section>
       )}

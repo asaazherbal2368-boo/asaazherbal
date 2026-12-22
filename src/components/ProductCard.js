@@ -17,7 +17,7 @@ export default function ProductCard({ product, locale, t }) {
           src={product.images?.[0]}
           alt={tr(product.name, locale)}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className={`transition-transform duration-700 ease-out group-hover:scale-[1.03] ${product.images?.[0]?.endsWith(".svg") ? "object-contain p-8" : "object-cover"}`}
+          className={`transition-transform duration-700 ease-out group-hover:scale-[1.03] ${product.images?.[0]?.endsWith(".svg") ? "object-contain p-8" : "object-contain"}`}
         />
         <div className="absolute start-3 top-3 flex flex-wrap gap-2">
           {product.sold_out && <span className="rounded-full bg-red-700 px-3 py-1 text-xs font-bold text-white shadow">{t.cart.soldOut}</span>}
