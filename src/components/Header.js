@@ -29,10 +29,12 @@ export default async function Header({ settings }) {
         </div>
       </div>
       <header className="sticky top-0 z-30 bg-leaf-900 text-white">
-        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:gap-4">
           <Link href="/" className="flex shrink-0 items-center" aria-label={settings.brand}>
-            <Image src={settings.logo || "/brand/logo.png"} alt={settings.brand} width={140} height={64} loading="eager" unoptimized className="h-14 w-auto" />
+            <Image src={settings.logo || "/brand/logo.png"} alt={settings.brand} width={140} height={64} loading="eager" unoptimized className="h-12 w-auto sm:h-14" />
           </Link>
+          {/* Phones and tablets: brand name between the logo and the buttons */}
+          <Link href="/" className="min-w-0 flex-1 text-center font-display text-[clamp(1rem,4.7vw,1.75rem)] leading-tight text-gold-300 rtl:leading-loose lg:hidden">{t.home.brand}</Link>
           <nav className="hidden lg:block" aria-label="Main">
             <ul className="flex items-center gap-1">
               {links.map((l) => (
