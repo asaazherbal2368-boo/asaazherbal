@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import { getI18n } from "@/lib/locale";
 import { formatPrice, getPinnedReviews, getProducts, getSettings } from "@/lib/data";
 import { tr } from "@/lib/i18n";
@@ -17,18 +17,11 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-const HERO_ALT = "Fast Smarting Capsules Plus Qahwa by Asaaz Herbal: pouches, gold heart tins and capsules on a stone counter";
+const HERO_ALT = "Asaaz Herbal, inspired from nature: Fast Smarting pouches, gold heart tins, capsules and fresh herbs on a stone counter";
 
+// The brand name is part of this photo, so it is always shown whole, with no text on top.
 function HeroPhoto() {
-  const common = { alt: HERO_ALT, sizes: "(min-width: 1280px) 76vw, 100vw", quality: 75 };
-  const { props: { srcSet: wide } } = getImageProps({ ...common, src: "/photos/hero-range.webp", width: 1344, height: 756 });
-  const { props: { srcSet: small, ...img } } = getImageProps({ ...common, src: "/photos/hero-range-mobile.webp", width: 992, height: 711 });
-  return (
-    <picture>
-      <source media="(min-width: 1280px), (min-width: 768px) and (max-width: 1023px)" srcSet={wide} sizes={common.sizes} />
-      <img {...img} srcSet={small} alt={HERO_ALT} loading="eager" fetchPriority="high" className="hero-photo h-full w-full object-cover object-bottom lg:object-right-bottom" />
-    </picture>
-  );
+  return <Image src="/photos/hero-nature.webp" alt={HERO_ALT} width={1344} height={756} sizes="(min-width: 1024px) 64vw, 100vw" loading="eager" decoding="sync" fetchPriority="high" className="block h-auto w-full" />;
 }
 
 export default async function HomePage() {
@@ -69,13 +62,12 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      {/* HERO: the photo has its free space on the left, so the text stays on the left in every language */}
+      {/* HERO: photo first on phones; beside the text on computers */}
       <section className="hero relative isolate overflow-hidden text-white" dir="ltr">
-        <div className="relative flex flex-col xl:min-h-[clamp(35rem,44vw,46rem)] xl:justify-center">
-          <div className="hero-in relative z-10 px-4 pb-2 pt-10 sm:px-6 lg:w-[43.5%] lg:py-14 xl:pr-6 xl:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]" dir={dir}>
-            <h1>
-              <span className="block font-display text-[clamp(3rem,5.9vw,6rem)] leading-none text-gold-300 rtl:text-[clamp(2.6rem,4.6vw,4.75rem)] rtl:leading-[1.7]">{t.home.brand}</span>
-              <span className="mt-5 block text-2xl font-semibold leading-snug xl:text-3xl rtl:mt-1 rtl:leading-[1.9]">{heroTitle}</span>
+        <div className="relative flex flex-col lg:grid lg:grid-cols-[36fr_64fr] 2xl:grid-cols-[42fr_58fr] lg:items-center">
+          <div className="hero-in relative z-10 px-4 pb-10 pt-6 sm:px-6 lg:py-6 lg:pr-8 xl:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]" dir={dir}>
+            <h1 className="font-display text-[clamp(2.1rem,3.3vw,3.75rem)] leading-tight text-gold-300 rtl:text-[clamp(1.75rem,2.6vw,3rem)] rtl:leading-[1.9]">
+              <span className="sr-only">{t.home.brand}: </span>{heroTitle}
             </h1>
             <p className="mt-4 max-w-md text-lg text-white/80">{heroSubtitle}</p>
             {main?.tagline?.ur && <p lang="ur" dir="rtl" className="font-urdu leading-loose mt-4 max-w-md text-2xl text-gold-300" style={{ textAlign: dir === "rtl" ? "right" : "left" }}>{main.tagline.ur}</p>}
@@ -86,7 +78,7 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-          <div className="relative order-first aspect-[992/711] md:aspect-video lg:order-none lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%] xl:w-[76%]">
+          <div className="hero-photo relative order-first lg:order-none">
             <HeroPhoto />
           </div>
           <LeafShadows />

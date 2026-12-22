@@ -180,12 +180,20 @@ html[lang="ar"] .font-display {
 .hero {
   background: #1b1714;
 }
-.hero-photo {
-  mask-image: linear-gradient(to top, transparent, #000 16%);
+/* Soft edge where the photo meets the dark background. A cover, not a mask: masked photos were sometimes not painted. */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 9%;
+  background: linear-gradient(to top, #1b1714, transparent);
 }
 @media (min-width: 64rem) {
-  .hero-photo {
-    mask-image: linear-gradient(to right, transparent, #000 34%);
+  .hero-photo::after {
+    inset: 0 auto 0 0;
+    width: 5%;
+    height: auto;
+    background: linear-gradient(to right, #1b1714, transparent);
   }
 }
 
@@ -211,7 +219,7 @@ html[lang="ar"] .font-display {
   top: -4%;
   left: 24%;
   width: min(46rem, 85%);
-  opacity: 0.5;
+  opacity: 0.2;
   transform-origin: 0 0;
 }
 .shadow-b {
