@@ -4,7 +4,7 @@ const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").repla
 
 export default async function sitemap() {
   const products = await getProducts().catch(() => []);
-  const pages = ["", "/products", "/verify", "/about", "/contact"].map((p) => ({
+  const pages = ["", ...(products.length === 1 ? [] : ["/products"]), "/verify", "/about", "/contact"].map((p) => ({
     url: `${SITE}${p}`,
     changeFrequency: p === "" || p === "/products" ? "daily" : "monthly",
     priority: p === "" ? 1 : 0.7,

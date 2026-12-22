@@ -1,37 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import ProductCard from "../ProductCard";
-import MediaImage from "../MediaImage";
-import AddToCart from "./AddToCart";
-import { LinkPending } from "../SubmitButton";
-import { tr } from "@/lib/i18n";
-import { formatPrice } from "@/lib/format";
 
 const norm = (s) => String(s || "").toLowerCase();
-
-/** While the shop has one product it is shown large, not as a lonely card in a grid. */
-function SingleProduct({ product, t, locale }) {
-  const name = tr(product.name, locale);
-  const href = `/products/${product.slug}`;
-  const price = formatPrice(product.price);
-  return (
-    <div className="mt-8 grid overflow-hidden rounded-lg border border-kraft-200 bg-white lg:grid-cols-2">
-      <Link href={href} className="relative block aspect-square overflow-hidden" aria-label={name}>
-        <MediaImage src={product.images?.[0]} alt={name} priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]" />
-      </Link>
-      <div className="flex flex-col justify-center gap-5 p-6 sm:p-10 lg:p-14">
-        <div>
-          <h2 className="font-display text-3xl leading-tight text-leaf-800 sm:text-4xl">{name}</h2>
-          <p className="mt-3 text-lg text-ink/70">{tr(product.tagline, locale)}</p>
-        </div>
-        <p className="text-3xl font-bold rtl:text-right" dir="ltr">{price || t.products.contactPrice}</p>
-        <AddToCart product={{ ...product, price: /^[0-9a-f-]{36}$/.test(product.id) ? product.price : null }} t={t.cart} />
-        <Link href={href} className="relative self-start py-2 font-semibold text-leaf-700 underline underline-offset-4">{t.products.view}<LinkPending /></Link>
-      </div>
-    </div>
-  );
-}
 
 /** Search (all languages), sort and "hide sold out" for the shop page. */
 export default function ShopBrowser({ products, t, locale }) {
@@ -53,8 +24,6 @@ export default function ShopBrowser({ products, t, locale }) {
     else out = [...out].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
     return out;
   }, [products, q, sort, hideSold]);
-
-  if (products.length === 1) return <SingleProduct product={products[0]} t={t} locale={locale} />;
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { getI18n } from "@/lib/locale";
 import { getProducts } from "@/lib/data";
 import ShopBrowser from "@/components/shop/ShopBrowser";
@@ -7,6 +8,8 @@ export const metadata = { title: "Shop Herbal Capsules & Slimming Qahwa", descri
 export default async function ProductsPage() {
   const { t, locale } = await getI18n();
   const products = await getProducts();
+  // One product: open its full page straight away. The list comes back by itself with a second product.
+  if (products.length === 1) redirect(`/products/${products[0].slug}`);
   return (
     <section className="py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
