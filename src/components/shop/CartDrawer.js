@@ -60,7 +60,7 @@ export default function CartDrawer({ t, locale }) {
   return (
     <>
       {notice && (
-        <div className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-2xl bg-leaf-900 p-4 text-sm text-white shadow-xl" role="status">
+        <div className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-lg bg-leaf-900 p-4 text-sm text-white shadow-xl" role="status">
           <p>{notice === "removed" ? t.cart.removedNotice : t.cart.updatedNotice}</p>
           <button type="button" className="mt-2 font-bold text-gold-300" onClick={() => setNotice(null)}>OK</button>
         </div>
@@ -79,7 +79,7 @@ export default function CartDrawer({ t, locale }) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-kraft-200 p-4">
-          <h2 className="text-xl font-black text-leaf-800">{t.cart.title}</h2>
+          <h2 className="text-xl font-bold text-leaf-800">{t.cart.title}</h2>
           <button type="button" onClick={close} className="grid h-10 w-10 place-items-center rounded-full hover:bg-kraft-100" aria-label={t.cart.close}>✕</button>
         </div>
         <div className="flex-1 overflow-y-auto px-4">

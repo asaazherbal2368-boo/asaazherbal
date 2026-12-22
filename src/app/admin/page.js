@@ -10,7 +10,7 @@ function Stat({ label, value, href }) {
   const body = (
     <div className="card p-5">
       <p className="text-sm text-ink/60">{label}</p>
-      <p className="mt-1 text-3xl font-black text-leaf-800">{value ?? 0}</p>
+      <p className="mt-1 text-3xl font-bold text-leaf-800">{value ?? 0}</p>
     </div>
   );
   return href ? <Link href={href}>{body}</Link> : body;
@@ -39,7 +39,7 @@ export default async function AdminDashboard() {
 
   return (
     <div className="grid gap-8">
-      <h1 className="text-3xl font-black text-leaf-800">Dashboard</h1>
+      <h1 className="text-3xl font-bold text-leaf-800">Dashboard</h1>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <Stat label="Pending orders" value={newOrders} href="/admin/orders?status=new" />
         <Stat label="Receipts to check" value={receipts} href="/admin/orders?pay=awaiting_verification" />

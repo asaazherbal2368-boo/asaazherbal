@@ -2,18 +2,13 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { login, signup } from "@/app/actions/auth";
-
-const MESSAGES = {
-  not_ready: "Accounts open soon (database not connected yet).",
-  too_many: "Too many attempts. Please wait a few minutes.",
-  signup_failed: "Could not create the account. This email may already be registered.",
-};
+import SubmitButton from "@/components/SubmitButton";
 
 export default function AuthForm({ mode, t, next = "/account" }) {
-  const [state, action, pending] = useActionState(mode === "login" ? login : signup, null);
+  const [state, action] = useActionState(mode === "login" ? login : signup, null);
 
   if (state?.checkEmail) {
-    return <p className="rounded-2xl bg-leaf-50 p-5 font-semibold text-leaf-700" role="status">{t.checkEmail}</p>;
+    return <p className="rounded-lg bg-leaf-50 p-5 font-semibold text-leaf-700" role="status">{t.checkEmail}</p>;
   }
 
   return (
@@ -47,10 +42,10 @@ export default function AuthForm({ mode, t, next = "/account" }) {
       )}
       {state?.error && (
         <p className="text-sm font-semibold text-red-700" role="alert">
-          {state.error === "invalid" ? t.error : MESSAGES[state.error]}
+          {{ unconfirmed: t.unconfirmed, too_many: t.tooMany, signup_failed: t.signupFailed }[state.error] || t.error}
         </p>
       )}
-      <button className="btn-gold" disabled={pending}>{mode === "login" ? t.login : t.signup}</button>
+      <SubmitButton>{mode === "login" ? t.login : t.signup}</SubmitButton>
       <p className="text-center text-sm text-ink/70">
         {mode === "login" ? t.noAccount : t.haveAccount}{" "}
         <Link className="font-semibold text-leaf-700 underline" href={mode === "login" ? "/signup" : "/login"}>

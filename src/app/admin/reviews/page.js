@@ -17,7 +17,7 @@ export default async function ReviewsPage({ searchParams }) {
 
   return (
     <div className="grid gap-6">
-      <h1 className="text-3xl font-black text-leaf-800">Reviews <span className="text-lg text-ink/50">({reviews.length})</span></h1>
+      <h1 className="text-3xl font-bold text-leaf-800">Reviews <span className="text-lg text-ink/50">({reviews.length})</span></h1>
       <form className="flex flex-wrap gap-2" action="/admin/reviews">
         <select name="stars" defaultValue={stars || ""} className="input w-auto">
           <option value="">All stars</option>

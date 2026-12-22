@@ -30,7 +30,7 @@ export default async function PrintBatch({ params }) {
     <div className="bg-white p-4">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div>
-          <h1 className="text-2xl font-black text-leaf-800">{batch.products?.name?.en}</h1>
+          <h1 className="text-2xl font-bold text-leaf-800">{batch.products?.name?.en}</h1>
           <p className="text-sm text-ink/60">{items.length} codes · {batch.note} · Print on A4 sticker paper (5 per row).</p>
         </div>
         <PrintButton />

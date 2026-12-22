@@ -20,12 +20,16 @@ export async function generateMetadata({ params }) {
   const product = await getProductBySlug(slug);
   if (!product) return {};
   const image = product.images?.find((i) => !i.endsWith(".svg")) || product.images?.[0];
+  const name = product.name?.en;
+  const price = formatPrice(product.price);
+  const title = price ? `${name} Price in Pakistan: ${price}` : name;
+  const description = `${name} by Hakeem Saleem, Asaaz Herbal. ${price ? `${price}, cash` : "Cash"} on delivery all over Pakistan. See the ingredients and how to use it.`;
   return {
-    title: product.name?.en,
-    description: product.tagline?.en,
+    title,
+    description,
     alternates: { canonical: `/products/${slug}` },
-    openGraph: { title: product.name?.en, description: product.tagline?.en, images: image ? [abs(image)] : [] },
-    twitter: { card: "summary_large_image", images: image ? [abs(image)] : [] },
+    openGraph: { type: "website", siteName: "Asaaz Herbal", url: `/products/${slug}`, title, description, images: image ? [abs(image)] : [] },
+    twitter: { card: "summary_large_image", title, description, images: image ? [abs(image)] : [] },
   };
 }
 
@@ -97,28 +101,25 @@ export default async function ProductPage({ params }) {
   ];
 
   return (
-    <article className="leaf-pattern py-12">
+    <article className="py-10 lg:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
-        <ProductGallery images={product.images} alt={name} />
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[6fr_5fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start"><ProductGallery images={product.images} alt={name} /></div>
 
         <div>
           <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-leaf-600 px-3 py-1 text-xs font-bold text-white">
-              <Icon name="leaf" className="h-4 w-4" /> {t.hero.badge}
-            </span>
-            <span className={`rounded-full px-3 py-1 text-xs font-bold ${product.sold_out ? "bg-red-700 text-white" : "bg-gold-100 text-gold-800"}`}>
+            <span className={`text-sm font-bold ${product.sold_out ? "text-red-700" : "text-leaf-600"}`}>
               {product.sold_out ? t.cart.soldOut : t.shop.inStock}
             </span>
           </div>
-          <h1 className="mt-4 font-display text-3xl font-black text-leaf-800 sm:text-5xl">{name}</h1>
+          <h1 className="mt-2 font-display text-4xl leading-tight text-leaf-800 sm:text-5xl">{name}</h1>
           <p className="mt-3 text-lg text-ink/70">{tr(product.tagline, locale)}</p>
           {reviews.length > 0 && (
             <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm">
               <Stars value={Math.round(avg)} /> <span className="text-ink/60">({reviews.length})</span>
             </a>
           )}
-          <p className="mt-5 text-3xl font-black text-gold-700" dir="ltr">
+          <p className="mt-5 text-3xl font-bold text-ink rtl:text-right" dir="ltr">
             {price || t.products.contactPrice}
             {price && compare && <s className="ms-3 text-lg font-normal text-ink/40">{compare}</s>}
           </p>
@@ -138,7 +139,7 @@ export default async function ProductPage({ params }) {
             <Icon name="whatsapp" className="h-5 w-5" /> {t.product.whatsapp}
           </a>
 
-          <ul className="mt-6 grid gap-2 rounded-2xl bg-white/70 p-4 text-sm text-ink/80">
+          <ul className="mt-6 grid gap-3 border-y border-kraft-200 py-5 text-ink/80">
             <li className="flex gap-2"><Icon name="box" className="h-5 w-5 shrink-0 text-leaf-600" /> {t.productX.delivery}</li>
             <li className="flex gap-2"><Icon name="shield" className="h-5 w-5 shrink-0 text-leaf-600" /> {t.productX.paymentInfo}</li>
           </ul>
@@ -163,7 +164,7 @@ export default async function ProductPage({ params }) {
       {product.video_url && (
         <section className="mx-auto mt-6 max-w-7xl px-4 sm:px-6">
           <div className="card overflow-hidden p-2">
-            <ClipVideo src={product.video_url} start={product.video_start} end={product.video_end} className="aspect-video w-full rounded-2xl bg-black" />
+            <ClipVideo src={product.video_url} start={product.video_start} end={product.video_end} className="aspect-video w-full rounded-lg bg-black" />
           </div>
         </section>
       )}
@@ -197,7 +198,7 @@ export default async function ProductPage({ params }) {
 
       {related.length > 0 && (
         <section className="mx-auto mt-12 max-w-7xl px-4 sm:px-6">
-          <h2 className="font-display text-3xl font-black text-leaf-800">{t.productX.related}</h2>
+          <h2 className="font-display text-3xl text-leaf-800">{t.productX.related}</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} locale={locale} t={t} />

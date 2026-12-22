@@ -9,13 +9,13 @@ export default async function LoginPage({ searchParams }) {
   const { next } = await searchParams;
   const { t } = await getI18n();
   const { user } = await getSession();
-  const safe = typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  const safe = typeof next === "string" && /^\/(?![\/\\])/.test(next) ? next : "/account";
   if (user) redirect(safe);
   return (
-    <section className="leaf-pattern py-16">
+    <section className="px-4 py-16">
       <div className="card mx-auto max-w-md p-8">
-        <h1 className="mb-6 text-center font-display text-3xl font-black text-leaf-800">{t.auth.login}</h1>
-        <AuthForm mode="login" t={{ ...t.auth, forgot: t.reset.forgot }} next={safe} />
+        <h1 className="mb-6 text-center font-display text-3xl text-leaf-800">{t.auth.login}</h1>
+        <AuthForm mode="login" t={{ ...t.auth, ...t.authX, forgot: t.reset.forgot }} next={safe} />
       </div>
     </section>
   );

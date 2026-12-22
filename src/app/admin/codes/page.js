@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { extractCode } from "@/lib/codes";
 import { setCodeStatus } from "@/app/actions/admin";
 import GenerateCodesForm from "@/components/admin/GenerateCodesForm";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "QR Codes" };
 
@@ -22,7 +23,7 @@ export default async function CodesPage({ searchParams }) {
 
   return (
     <div className="grid gap-6">
-      <h1 className="text-3xl font-black text-leaf-800">QR Codes</h1>
+      <h1 className="text-3xl font-bold text-leaf-800">QR Codes</h1>
       <p className="max-w-3xl text-ink/70">
         Each pack gets its own code. Print the sheet and stick one QR on each pack. When a pack is sold, scan it on the
         <Link href="/admin/scan" className="mx-1 font-semibold text-leaf-700 underline">Scan Sale</Link>
@@ -41,7 +42,7 @@ export default async function CodesPage({ searchParams }) {
         </form>
         {q && !found && <p className="mt-3 text-red-700">Code not found.</p>}
         {found && (
-          <div className="mt-4 flex flex-wrap items-center gap-4 rounded-2xl bg-kraft-100 p-4">
+          <div className="mt-4 flex flex-wrap items-center gap-4 rounded-lg bg-kraft-100 p-4">
             <span className="font-mono font-bold">{found.code}</span>
             <span>{found.products?.name?.en}</span>
             <span className="rounded-full bg-white px-3 py-1 text-sm font-semibold">{found.status}</span>
@@ -50,7 +51,7 @@ export default async function CodesPage({ searchParams }) {
               <form key={s} action={setCodeStatus}>
                 <input type="hidden" name="code" value={found.code} />
                 <input type="hidden" name="status" value={s} />
-                <button className="rounded-full border border-leaf-600 px-3 py-1 text-sm font-semibold text-leaf-700">Mark {s}</button>
+                <SubmitButton className="rounded-full border border-leaf-600 px-3 py-1 text-sm font-semibold text-leaf-700">Mark {s}</SubmitButton>
               </form>
             ))}
           </div>

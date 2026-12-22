@@ -1,4 +1,5 @@
 import { SHOP } from "./i18n-shop";
+import { HOME } from "./i18n-home";
 
 export const LOCALES = ["en", "ur", "ar"];
 export const DEFAULT_LOCALE = "en";
@@ -184,7 +185,7 @@ const ar = {
   status: { new: "جديد", confirmed: "مؤكد", shipped: "تم الشحن", delivered: "تم التسليم", cancelled: "ملغي" },
 };
 
-export const DICTS = { en: { ...en, ...SHOP.en }, ur: { ...ur, ...SHOP.ur }, ar: { ...ar, ...SHOP.ar } };
+export const DICTS = { en: { ...en, ...SHOP.en, ...HOME.en }, ur: { ...ur, ...SHOP.ur, ...HOME.ur }, ar: { ...ar, ...SHOP.ar, ...HOME.ar } };
 
 export function getDict(locale) {
   return DICTS[locale] || en;

@@ -1,11 +1,12 @@
 "use client";
 import { useActionState, useState } from "react";
 import { addReview } from "@/app/actions/orders";
+import SubmitButton from "@/components/SubmitButton";
 
 export default function ReviewForm({ productId, slug, t }) {
-  const [state, action, pending] = useActionState(addReview, null);
+  const [state, action] = useActionState(addReview, null);
   const [rating, setRating] = useState(5);
-  if (state?.ok) return <p className="rounded-2xl bg-leaf-50 p-4 font-semibold text-leaf-700" role="status">{t.thanks}</p>;
+  if (state?.ok) return <p className="rounded-lg bg-leaf-50 p-4 font-semibold text-leaf-700" role="status">{t.thanks}</p>;
   return (
     <form action={action} className="grid gap-3">
       <input type="hidden" name="productId" value={productId} />
@@ -31,7 +32,7 @@ export default function ReviewForm({ productId, slug, t }) {
         <textarea className="input min-h-24" name="comment" required minLength={3} maxLength={1000} />
       </label>
       {state && !state.ok && <p className="text-sm font-semibold text-red-700" role="alert">{t.reviewError}</p>}
-      <button className="btn-green justify-self-start" disabled={pending}>{t.send}</button>
+      <SubmitButton className="btn-green justify-self-start">{t.send}</SubmitButton>
     </form>
   );
 }

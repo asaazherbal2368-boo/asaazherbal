@@ -1,6 +1,6 @@
 // Asaaz Herbal service worker: makes the site installable and fast, and shows a page when offline.
 // Private pages (/admin, /account) and all API calls always go to the network and are never cached.
-const VERSION = "asaaz-v2";
+const VERSION = "asaaz-v3";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRECACHE = ["/offline.html", "/brand/logo.png", "/brand/pouch.svg", "/brand/tin.svg", "/icons/icon-192.png"];

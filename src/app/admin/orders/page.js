@@ -3,6 +3,7 @@ import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { deleteOrder, setOrderStatus, setPaymentStatus } from "@/app/actions/admin";
 import { formatPrice } from "@/lib/format";
 import ConfirmButton from "@/components/admin/ConfirmButton";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Orders" };
 export const dynamic = "force-dynamic";
@@ -67,7 +68,7 @@ export default async function OrdersPage({ searchParams }) {
 
   return (
     <div className="grid gap-6">
-      <h1 className="text-3xl font-black text-leaf-800">Orders</h1>
+      <h1 className="text-3xl font-bold text-leaf-800">Orders</h1>
       <form className="flex flex-wrap gap-2" action="/admin/orders">
         {status && <input type="hidden" name="status" value={status} />}
         {pay && <input type="hidden" name="pay" value={pay} />}
@@ -91,7 +92,7 @@ export default async function OrdersPage({ searchParams }) {
 
       <div className="grid gap-3">
         {error && (
-          <p className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700" role="alert">
+          <p className="rounded-md bg-red-50 p-4 text-sm font-semibold text-red-700" role="alert">
             Could not load orders: {error.message}. Please log out and log in again.
           </p>
         )}
@@ -109,7 +110,7 @@ export default async function OrdersPage({ searchParams }) {
                 <span className="ms-auto flex flex-wrap items-center gap-2">
                   <span className={`rounded-full px-3 py-1 text-xs font-bold ${badge[o.payment_status]}`}>{PAY[o.payment_status]}</span>
                   <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${badge[o.status]}`}>{o.status}</span>
-                  <span className="font-black text-leaf-800">{o.total !== null ? formatPrice(o.total) : `× ${o.quantity}`}</span>
+                  <span className="font-bold text-leaf-800">{o.total !== null ? formatPrice(o.total) : `× ${o.quantity}`}</span>
                 </span>
               </summary>
               <div className="grid gap-5 border-t border-kraft-200 p-4 lg:grid-cols-2">
@@ -133,7 +134,7 @@ export default async function OrdersPage({ searchParams }) {
                         <>
                           <tr className="border-t border-kraft-200"><td colSpan={2}>Subtotal</td><td className="text-end">{formatPrice(o.subtotal)}</td></tr>
                           <tr><td colSpan={2}>Delivery</td><td className="text-end">{formatPrice(o.shipping)}</td></tr>
-                          <tr className="font-black"><td colSpan={2}>Total</td><td className="text-end">{formatPrice(o.total)}</td></tr>
+                          <tr className="font-bold"><td colSpan={2}>Total</td><td className="text-end">{formatPrice(o.total)}</td></tr>
                         </>
                       )}
                     </tbody>
@@ -157,16 +158,16 @@ export default async function OrdersPage({ searchParams }) {
                     <select id={`st-${o.id}`} name="status" defaultValue={o.status} className="input w-auto py-2">
                       {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                     </select>
-                    <button className="btn-green px-4 py-2 text-sm">Save</button>
+                    <SubmitButton className="btn-green px-4 py-2 text-sm">Save</SubmitButton>
                   </form>
 
                   {o.payment_method === "transfer" && (
-                    <div className="grid gap-3 rounded-2xl bg-kraft-100 p-4">
+                    <div className="grid gap-3 rounded-lg bg-kraft-100 p-4">
                       <p className="font-bold">Payment receipt</p>
                       {urlOf[o.payment_proof_path] ? (
                         <a href={urlOf[o.payment_proof_path]} target="_blank" rel="noopener noreferrer" className="block w-fit">
                           {/* eslint-disable-next-line @next/next/no-img-element -- short-lived private link */}
-                          <img src={urlOf[o.payment_proof_path]} alt={`Receipt for order ${no}`} className="max-h-64 rounded-xl border border-kraft-300 bg-white object-contain" />
+                          <img src={urlOf[o.payment_proof_path]} alt={`Receipt for order ${no}`} className="max-h-64 rounded-md border border-kraft-300 bg-white object-contain" />
                           <span className="text-sm font-semibold text-leaf-700 underline">Open full size</span>
                         </a>
                       ) : (
@@ -176,12 +177,12 @@ export default async function OrdersPage({ searchParams }) {
                         <form action={setPaymentStatus}>
                           <input type="hidden" name="id" value={o.id} />
                           <input type="hidden" name="payment_status" value="verified" />
-                          <button className="btn-green px-4 py-2 text-sm" disabled={o.payment_status === "verified"}>Approve payment</button>
+                          <SubmitButton className="btn-green px-4 py-2 text-sm" disabled={o.payment_status === "verified"}>Approve payment</SubmitButton>
                         </form>
                         <form action={setPaymentStatus}>
                           <input type="hidden" name="id" value={o.id} />
                           <input type="hidden" name="payment_status" value="rejected" />
-                          <button className="rounded-full bg-red-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" disabled={o.payment_status === "rejected"}>Reject payment</button>
+                          <SubmitButton className="rounded-full bg-red-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" disabled={o.payment_status === "rejected"}>Reject payment</SubmitButton>
                         </form>
                       </div>
                       {daysLeft !== null && <p className="text-xs text-ink/60">This order and its receipt are deleted automatically in {daysLeft} day{daysLeft === 1 ? "" : "s"}.</p>}

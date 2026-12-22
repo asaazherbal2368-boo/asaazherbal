@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/i18n-shop";
 import { placeOrder } from "@/app/actions/orders";
 import { useHydrated } from "./useHydrated";
+import SubmitButton from "@/components/SubmitButton";
 
 const MAX = 5 * 1024 * 1024;
 
@@ -29,7 +30,7 @@ function Account({ title, rows, t }) {
   const shown = rows.filter((r) => r.value);
   if (!shown.length) return null;
   return (
-    <div className="rounded-2xl border border-kraft-200 bg-white p-4">
+    <div className="rounded-lg border border-kraft-200 bg-white p-4">
       <p className="font-bold text-leaf-800">{title}</p>
       <dl className="mt-2 grid gap-1 text-sm">
         {shown.map((r) => (
@@ -102,7 +103,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
     return (
       <div className="card mx-auto max-w-xl p-8 text-center" role="status">
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-leaf-600 text-white"><Icon name="check" className="h-8 w-8" /></span>
-        <h2 className="mt-4 text-2xl font-black text-leaf-800">{tc.successTitle}</h2>
+        <h2 className="mt-4 text-2xl font-bold text-leaf-800">{tc.successTitle}</h2>
         <p className="mt-4 text-lg">
           {tc.orderNo}: <strong dir="ltr">#{success.id}</strong>
         </p>
@@ -152,7 +153,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
           <legend className="sr-only">{tc.zone}</legend>
           <h2 className="text-xl font-bold text-leaf-800">{tc.zone} *</h2>
           {["pickup", "local", "other"].map((z) => (
-            <label key={z} className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-4 ${zone === z ? "border-gold-500 bg-gold-50" : "border-kraft-200 bg-white"}`}>
+            <label key={z} className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg border p-4 ${zone === z ? "border-gold-500 bg-gold-50" : "border-kraft-200 bg-white"}`}>
               <span className="flex items-center gap-3">
                 <input type="radio" name="zone" value={z} checked={zone === z} onChange={() => setZone(z)} className="h-5 w-5 accent-leaf-600" />
                 <span className="font-semibold">{tc.zones[z]}</span>
@@ -181,7 +182,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
         <fieldset className="card grid gap-3 p-6">
           <legend className="sr-only">{tc.payment}</legend>
           <h2 className="text-xl font-bold text-leaf-800">{tc.payment} *</h2>
-          <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${method === "cod" ? "border-gold-500 bg-gold-50" : "border-kraft-200 bg-white"}`}>
+          <label className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 ${method === "cod" ? "border-gold-500 bg-gold-50" : "border-kraft-200 bg-white"}`}>
             <input type="radio" name="payment_method" value="cod" checked={method === "cod"} onChange={() => setMethod("cod")} className="mt-1 h-5 w-5 accent-leaf-600" />
             <span>
               <span className="block font-semibold">{tc.cod}</span>
@@ -189,7 +190,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
             </span>
           </label>
           {canTransfer && (
-            <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${method === "transfer" ? "border-gold-500 bg-gold-50" : "border-kraft-200 bg-white"}`}>
+            <label className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 ${method === "transfer" ? "border-gold-500 bg-gold-50" : "border-kraft-200 bg-white"}`}>
               <input type="radio" name="payment_method" value="transfer" checked={method === "transfer"} onChange={() => setMethod("transfer")} className="mt-1 h-5 w-5 accent-leaf-600" />
               <span>
                 <span className="block font-semibold">{tc.transfer}</span>
@@ -199,9 +200,9 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
           )}
           {method === "transfer" && canTransfer && (
             <div className="grid gap-3">
-              <p className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-leaf-900 p-4 text-white">
+              <p className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-leaf-900 p-4 text-white">
                 <span>{tc.amountToSend}</span>
-                <span className="flex items-center gap-2 text-xl font-black text-gold-300" dir="ltr">
+                <span className="flex items-center gap-2 text-xl font-bold text-gold-300" dir="ltr">
                   {formatPrice(total)} <CopyButton value={String(total)} t={tc} />
                 </span>
               </p>
@@ -223,7 +224,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
               </label>
               {fileError && <p className="text-sm font-semibold text-red-700" role="alert">{fileError}</p>}
               {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
-              {preview && <img src={preview} alt="" className="max-h-72 w-auto rounded-2xl border border-kraft-200 object-contain" />}
+              {preview && <img src={preview} alt="" className="max-h-72 w-auto rounded-lg border border-kraft-200 object-contain" />}
             </div>
           )}
         </fieldset>
@@ -235,12 +236,10 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
         <dl className="mt-3 grid gap-1 border-t border-kraft-200 pt-3">
           <div className="flex justify-between"><dt>{t.cart.subtotal}</dt><dd dir="ltr">{formatPrice(subtotal)}</dd></div>
           <div className="flex justify-between"><dt>{tc.shipping}</dt><dd dir="ltr">{fees[zone] ? formatPrice(fees[zone]) : tc.free}</dd></div>
-          <div className="flex justify-between text-xl font-black text-leaf-800"><dt>{tc.total}</dt><dd dir="ltr">{formatPrice(total)}</dd></div>
+          <div className="flex justify-between text-xl font-bold text-leaf-800"><dt>{tc.total}</dt><dd dir="ltr">{formatPrice(total)}</dd></div>
         </dl>
-        {state?.error && <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700" role="alert">{tc.errors[state.error] || tc.errors.server}</p>}
-        <button type="submit" disabled={pending || Boolean(fileError)} className="btn-gold mt-4 w-full justify-center text-lg">
-          {pending ? tc.placing : tc.place}
-        </button>
+        {state?.error && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm font-semibold text-red-700" role="alert">{tc.errors[state.error] || tc.errors.server}</p>}
+        <SubmitButton disabled={Boolean(fileError)} className="btn-gold mt-4 w-full justify-center text-lg">{tc.place}</SubmitButton>
       </aside>
     </form>
   );

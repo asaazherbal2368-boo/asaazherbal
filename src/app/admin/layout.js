@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { logout } from "@/app/actions/auth";
 import Icon from "@/components/Icon";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = {
   title: { default: "Admin", template: "%s | Asaaz Admin" },
@@ -46,7 +47,7 @@ export default async function AdminLayout({ children }) {
           <ul className="flex gap-1 lg:flex-col">
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 font-medium text-white/85 hover:bg-white/10 hover:text-gold-300">
+                <Link href={n.href} className="flex items-center gap-3 whitespace-nowrap rounded-md px-3 py-2.5 font-medium text-white/85 hover:bg-white/10 hover:text-gold-300">
                   <Icon name={n.icon} className="h-5 w-5" /> {n.label}
                 </Link>
               </li>
@@ -54,7 +55,7 @@ export default async function AdminLayout({ children }) {
           </ul>
         </nav>
         <form action={logout} className="hidden p-4 lg:block">
-          <button className="w-full rounded-xl border border-white/20 px-3 py-2 text-sm text-white/80 hover:bg-white/10">Logout</button>
+          <SubmitButton className="w-full rounded-md border border-white/20 px-3 py-2 text-sm text-white/80 hover:bg-white/10">Logout</SubmitButton>
         </form>
       </aside>
       <main className="min-w-0 flex-1 p-4 sm:p-8 print:p-0">{children}</main>

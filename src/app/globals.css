@@ -23,16 +23,16 @@
   --color-leaf-800: #14431f;
   --color-leaf-900: #0c2a13;
 
-  --color-kraft-100: #f8efde;
-  --color-kraft-200: #ecd3a6;
-  --color-kraft-300: #dcbb88;
-  --color-kraft-500: #b98f57;
+  --color-kraft-100: #eef1e8;
+  --color-kraft-200: #dde2d3;
+  --color-kraft-300: #bcc4ae;
+  --color-kraft-500: #7f8a6c;
 
   --color-plum-500: #6a2fa0;
   --color-plum-700: #4b1f74;
 
-  --color-cream: #fbf6ea;
-  --color-ink: #1f1608;
+  --color-cream: #f8f9f5;
+  --color-ink: #18211a;
 
   --font-sans: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--nf-display), Georgia, serif;
@@ -63,62 +63,290 @@ html[lang="ar"] body {
   line-height: 1.9;
 }
 
-/* Gold foil text like the pack title */
-@utility text-foil {
-  background: linear-gradient(180deg, #fffbe6 0%, #ffe17a 45%, #f6c51b 70%, #c08406 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Prices, phone numbers and emails keep the Latin font inside Urdu and Arabic pages. */
+html:not([lang="en"]) [dir="ltr"] {
+  font-family: var(--font-sans);
+}
+html[lang="ur"] [dir="ltr"] [dir="rtl"] {
+  font-family: var(--font-urdu);
+}
+html[lang="ar"] [dir="ltr"] [dir="rtl"] {
+  font-family: var(--font-arabic);
 }
 
-@utility bg-gold-sheen {
-  background:
-    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.45), transparent 40%),
-    linear-gradient(135deg, #fff1a8 0%, #f6c51b 35%, #e09b0c 70%, #b86f05 100%);
+/* Marcellus has one weight; never let the browser fake a bold one. */
+.font-display {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-@utility bg-luxe {
-  background:
-    radial-gradient(ellipse at 70% 30%, rgba(246, 197, 27, 0.35), transparent 55%),
-    radial-gradient(ellipse at 10% 90%, rgba(47, 143, 60, 0.35), transparent 50%),
-    linear-gradient(160deg, #2a1a04 0%, #3d2600 45%, #14431f 100%);
-}
-
-@utility leaf-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M20 60 q10-30 40-40 q-10 30-40 40z' fill='%232f8f3c' fill-opacity='0.06'/%3E%3C/svg%3E");
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 3px;
 }
 
 .input {
-  @apply w-full rounded-xl border border-kraft-300 bg-white px-4 py-3 text-ink outline-none transition focus:border-gold-500 focus:ring-4 focus:ring-gold-200;
+  @apply w-full rounded-md border border-kraft-300 bg-white px-4 py-3 text-ink outline-none transition focus:border-leaf-600 focus:ring-3 focus:ring-leaf-100;
+}
+.btn-gold,
+.btn-green,
+.btn-ghost {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-6 py-3 font-bold transition-colors duration-200 active:translate-y-px disabled:cursor-wait disabled:opacity-70;
 }
 .btn-gold {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-sheen px-6 py-3 font-bold text-gold-900 shadow-lg shadow-gold-700/25 transition hover:brightness-105 active:scale-[.98] disabled:opacity-60;
+  @apply bg-gold-400 text-gold-900 hover:bg-gold-300;
 }
 .btn-green {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-leaf-600 px-6 py-3 font-bold text-white shadow-lg shadow-leaf-900/25 transition hover:bg-leaf-700 active:scale-[.98] disabled:opacity-60;
+  @apply bg-leaf-700 text-white hover:bg-leaf-800;
 }
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-current px-6 py-3 font-semibold transition hover:bg-white/10;
+  @apply border border-current font-semibold hover:bg-leaf-500/10;
 }
 .card {
-  @apply rounded-3xl border border-kraft-200 bg-white shadow-sm;
+  @apply rounded-lg border border-kraft-200 bg-white;
+}
+
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+/* Header links: underline for the current page, moving line while the next page loads */
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.85);
+  transition: color 0.2s;
+}
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--color-gold-300);
+}
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.75rem 0.15rem;
+  height: 2px;
+  background: currentColor;
+}
+.link-pending {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+}
+.link-pending.is-pending {
+  opacity: 1;
+  transition: opacity 0.1s 0.12s;
+}
+.link-pending::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--color-gold-400);
+  animation: slide 0.9s ease-in-out infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: #1b1714;
+}
+.hero-photo {
+  mask-image: linear-gradient(to bottom, transparent, #000 14%);
+}
+@media (min-width: 64rem) {
+  .hero-photo {
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+}
+
+/* ---------- Nature layer ---------- */
+.leaf-shadows,
+.falling-leaves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.leaf-shadows {
+  color: #000;
+  mix-blend-mode: multiply;
+}
+.leaf-shadows svg {
+  position: absolute;
+  overflow: visible;
+  filter: blur(7px);
+  will-change: transform;
+}
+.shadow-a {
+  top: -4%;
+  left: 24%;
+  width: min(46rem, 85%);
+  opacity: 0.5;
+  transform-origin: 0 0;
+}
+.shadow-b {
+  top: -10%;
+  left: -6%;
+  width: min(38rem, 80%);
+  opacity: 0.38;
+  transform-origin: 0 0;
+}
+.falling-leaves span {
+  position: absolute;
+  top: -3rem;
+  opacity: 0;
+}
+.vine-leaf {
+  transform-origin: 0 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .float-slow {
-    animation: float 6s ease-in-out infinite;
+  .shadow-a {
+    animation: sway 9s ease-in-out infinite alternate;
   }
-  .float-slower {
-    animation: float 8s ease-in-out infinite;
-    animation-delay: -2s;
+  .shadow-b {
+    animation: sway 12s -4s ease-in-out infinite alternate-reverse;
+  }
+  .falling-leaves span {
+    animation: fall var(--dur) var(--delay) linear infinite;
+  }
+  .falling-leaves svg {
+    display: block;
+    animation: flutter calc(var(--dur) / 4) ease-in-out infinite alternate;
+  }
+  .hero-in > * {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-in > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .hero-in > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .hero-in > :nth-child(n + 4) {
+    animation-delay: 0.3s;
+  }
+
+  .gallery-photo {
+    animation: appear 0.35s ease-out;
+  }
+
+  /* Scroll-linked motion. Browsers without it simply show everything in place. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
+    .drift-photo {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .vine {
+      view-timeline: --vine block;
+    }
+    .vine-stem {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: --vine;
+      animation-range: cover 12% cover 72%;
+    }
+    .vine-leaf {
+      animation: unfurl ease-out both;
+      animation-timeline: --vine;
+      animation-range: cover calc(19% + var(--i) * 6%) cover calc(29% + var(--i) * 6%);
+    }
   }
 }
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes appear {
+  from {
+    opacity: 0;
   }
-  50% {
-    transform: translateY(-14px);
+}
+@keyframes sway {
+  from {
+    transform: rotate(-3deg) translateX(-8px);
+  }
+  to {
+    transform: rotate(4deg) translateX(14px);
+  }
+}
+@keyframes fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8%,
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift), 54rem, 0);
+    opacity: 0;
+  }
+}
+@keyframes flutter {
+  from {
+    transform: translateX(-26px) rotate(-35deg) rotateX(20deg);
+  }
+  to {
+    transform: translateX(26px) rotate(60deg) rotateX(65deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.12) translateY(-3%);
+  }
+  to {
+    transform: scale(1.12) translateY(3%);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes unfurl {
+  from {
+    transform: scale(0) rotate(-50deg);
   }
 }

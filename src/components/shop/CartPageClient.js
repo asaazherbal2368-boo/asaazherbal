@@ -20,7 +20,7 @@ export default function CartPageClient({ t, locale }) {
   return (
     <div className="card mt-6 p-6">
       <CartLines t={t.cart} locale={locale} />
-      <p className="mt-4 flex justify-between border-t border-kraft-200 pt-4 text-xl font-black text-leaf-800">
+      <p className="mt-4 flex justify-between border-t border-kraft-200 pt-4 text-xl font-bold text-leaf-800">
         <span>{t.cart.subtotal}</span>
         <span dir="ltr">{formatPrice(cartSubtotal(items))}</span>
       </p>

@@ -85,9 +85,9 @@ export default function QrScanner({ onResult, labels }) {
 
   return (
     <div className="grid gap-3">
-      <div className={`relative overflow-hidden rounded-3xl bg-leaf-900 ${on ? "aspect-square sm:aspect-video" : "hidden"}`}>
+      <div className={`relative overflow-hidden rounded-lg bg-leaf-900 ${on ? "aspect-square sm:aspect-video" : "hidden"}`}>
         <video ref={videoRef} muted playsInline className="h-full w-full object-cover" />
-        <div className="pointer-events-none absolute inset-[18%] rounded-3xl border-4 border-gold-300/90 shadow-[0_0_0_9999px_rgba(0,0,0,.35)]" />
+        <div className="pointer-events-none absolute inset-[18%] rounded-lg border-4 border-gold-300/90 shadow-[0_0_0_9999px_rgba(0,0,0,.35)]" />
       </div>
       <canvas ref={canvasRef} className="hidden" />
       <button type="button" onClick={on ? stop : start} className={on ? "btn-ghost text-leaf-800" : "btn-green"}>

@@ -15,7 +15,7 @@ export default function CartLines({ t, locale, compact = false, onNavigate }) {
     <ul className="divide-y divide-kraft-200">
       {items.map((i) => (
         <li key={i.key} className="flex gap-3 py-3">
-          <Link href={`/products/${i.slug}`} onClick={onNavigate} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-kraft-100">
+          <Link href={`/products/${i.slug}`} onClick={onNavigate} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md bg-kraft-100">
             <MediaImage src={i.image} alt={tr(i.name, locale)} sizes="80px" className="object-cover" />
           </Link>
           <div className="min-w-0 flex-1">

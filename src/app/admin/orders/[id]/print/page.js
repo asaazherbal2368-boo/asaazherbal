@@ -38,7 +38,7 @@ export default async function OrderSlip({ params }) {
         {/* eslint-disable-next-line @next/next/no-img-element -- printed slip */}
         <img src={settings.logo || "/brand/logo.png"} alt="Asaaz Herbal" className="h-16 w-auto" />
         <div className="text-end">
-          <p className="text-xl font-black">ORDER #{no}</p>
+          <p className="text-xl font-bold">ORDER #{no}</p>
           <p>{new Date(o.created_at).toLocaleString("en-PK", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "short" })}</p>
           <p className="text-sm">{(settings.phones || []).join(" · ")}</p>
         </div>
@@ -80,7 +80,7 @@ export default async function OrderSlip({ params }) {
           <tfoot>
             <tr><td colSpan={3} className="pt-2 text-end">Subtotal</td><td className="pt-2 text-end">{formatPrice(o.subtotal)}</td></tr>
             <tr><td colSpan={3} className="text-end">Delivery</td><td className="text-end">{Number(o.shipping) ? formatPrice(o.shipping) : "Free"}</td></tr>
-            <tr className="text-lg font-black"><td colSpan={3} className="text-end">Total</td><td className="text-end">{formatPrice(o.total)}</td></tr>
+            <tr className="text-lg font-bold"><td colSpan={3} className="text-end">Total</td><td className="text-end">{formatPrice(o.total)}</td></tr>
           </tfoot>
         )}
       </table>
@@ -88,7 +88,7 @@ export default async function OrderSlip({ params }) {
       <section className="flex flex-wrap items-center justify-between gap-3 border-y-2 border-black py-3">
         <p><span className="text-xs font-bold uppercase">Payment: </span>{PAY[o.payment_status] || o.payment_method}</p>
         {o.total !== null && (
-          <p className="text-xl font-black">{toPay ? `COLLECT: ${formatPrice(toPay)}` : "PAID — collect nothing"}</p>
+          <p className="text-xl font-bold">{toPay ? `COLLECT: ${formatPrice(toPay)}` : "PAID — collect nothing"}</p>
         )}
       </section>
 

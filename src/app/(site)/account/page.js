@@ -7,6 +7,7 @@ import { tr } from "@/lib/i18n";
 import { logout } from "@/app/actions/auth";
 import ProfileForm from "@/components/ProfileForm";
 import Icon from "@/components/Icon";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "My Account", robots: { index: false } };
 
@@ -29,20 +30,20 @@ export default async function AccountPage() {
   const fmt = (d) => new Date(d).toLocaleDateString(locale === "en" ? "en-PK" : locale === "ur" ? "ur-PK" : "ar");
 
   return (
-    <section className="leaf-pattern py-12">
+    <section className="py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-4xl font-black text-leaf-800">{t.account.title}</h1>
+            <h1 className="font-display text-4xl sm:text-5xl text-leaf-800">{t.account.title}</h1>
             <p className="text-ink/60" dir="ltr">{user.email}</p>
           </div>
           <form action={logout}>
-            <button className="btn-ghost text-leaf-800">{t.account.logout}</button>
+            <SubmitButton className="btn-ghost text-leaf-800">{t.account.logout}</SubmitButton>
           </form>
         </div>
 
         {profile?.role === "admin" && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-leaf-800 p-5 text-white" dir="ltr">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-leaf-800 p-5 text-white" dir="ltr">
             <p>
               <b>You are the admin.</b> Customers&apos; orders, receipts, reviews and messages are in the admin panel.
               This page only lists orders you placed yourself.
@@ -88,9 +89,9 @@ export default async function AccountPage() {
                 {verifs.map((v) => {
                   const p = v.product_codes?.products;
                   return (
-                    <li key={v.id} className="flex items-center gap-3 rounded-2xl border border-kraft-200 p-3">
+                    <li key={v.id} className="flex items-center gap-3 rounded-lg border border-kraft-200 p-3">
                       {p?.images?.[0] && (
-                        <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-kraft-100">
+                        <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-kraft-100">
                           <Image src={p.images[0]} alt="" fill sizes="56px" unoptimized={p.images[0].endsWith(".svg")} className="object-contain p-1" />
                         </span>
                       )}

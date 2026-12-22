@@ -10,9 +10,9 @@ export default async function SignupPage() {
   const { user } = await getSession();
   if (user) redirect("/account");
   return (
-    <section className="leaf-pattern py-16">
+    <section className="px-4 py-16">
       <div className="card mx-auto max-w-md p-8">
-        <h1 className="mb-6 text-center font-display text-3xl font-black text-leaf-800">{t.auth.signup}</h1>
+        <h1 className="mb-6 text-center font-display text-3xl text-leaf-800">{t.auth.signup}</h1>
         <AuthForm mode="signup" t={t.auth} />
       </div>
     </section>

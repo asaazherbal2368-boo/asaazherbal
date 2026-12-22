@@ -1,147 +1,194 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { getI18n } from "@/lib/locale";
-import { getLatestReviews, getProducts, getSettings } from "@/lib/data";
+import { formatPrice, getLatestReviews, getProducts, getSettings } from "@/lib/data";
 import { tr } from "@/lib/i18n";
+import { splitIngredients, splitUsage } from "@/lib/product-text";
 import ProductCard from "@/components/ProductCard";
+import AddToCart from "@/components/shop/AddToCart";
 import Icon from "@/components/Icon";
+import { FallingLeaves, GrowingVine, LeafShadows } from "@/components/Nature";
 
-const BENEFIT_ICONS = ["fat", "scale", "flame", "bolt", "gut", "fit"];
-const TRUST_ICONS = ["leaf", "shield", "heart", "star"];
+export const metadata = {
+  title: { absolute: "Asaaz Herbal | Herbal Capsules & Slimming Qahwa in Pakistan" },
+  description: "Fast Smarting Capsules Plus Qahwa by Hakeem Saleem. A herbal formula made to support weight loss and digestion. Order online, cash on delivery all over Pakistan.",
+  alternates: { canonical: "/" },
+};
+
+const HERO_ALT = "Fast Smarting Capsules Plus Qahwa by Asaaz Herbal: pouches, gold heart tins and capsules on a stone counter";
+
+function HeroPhoto() {
+  const common = { alt: HERO_ALT, sizes: "(min-width: 1280px) 76vw, 100vw", quality: 75 };
+  const { props: { srcSet: wide } } = getImageProps({ ...common, src: "/photos/hero-range.webp", width: 1344, height: 756 });
+  const { props: { srcSet: small, ...img } } = getImageProps({ ...common, src: "/photos/hero-range-mobile.webp", width: 992, height: 711 });
+  return (
+    <picture>
+      <source media="(min-width: 1280px), (min-width: 768px) and (max-width: 1023px)" srcSet={wide} sizes={common.sizes} />
+      <img {...img} srcSet={small} alt={HERO_ALT} loading="eager" fetchPriority="high" className="hero-photo h-full w-full object-cover object-bottom lg:object-right-bottom" />
+    </picture>
+  );
+}
 
 export default async function HomePage() {
-  const { t, locale } = await getI18n();
+  const { t, locale, dir } = await getI18n();
   const [all, settings, reviews] = await Promise.all([getProducts(), getSettings(), getLatestReviews(6)]);
   const products = [...all].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+  const main = products[0];
+  const others = products.slice(1, 7);
   const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": ["Store", "HealthAndBeautyBusiness"],
-    name: "Hakeem Saleem Asaaz Herbal — Weight Loss Center",
-    url: SITE,
-    logo: `${SITE}/icons/icon-512.png`,
-    image: `${SITE}/icons/og.png`,
-    telephone: settings.phones?.[0],
-    email: settings.email || undefined,
-    ...(settings.address ? { address: { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "PK" } } : { areaServed: "PK" }),
-    priceRange: "Rs",
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": ["Store", "HealthAndBeautyBusiness"],
+      "@id": `${SITE}/#store`,
+      name: "Asaaz Herbal",
+      alternateName: "Hakeem Saleem Asaaz Herbal Weight Loss Center",
+      url: SITE,
+      logo: `${SITE}/icons/icon-512.png`,
+      image: `${SITE}/icons/og.jpg`,
+      telephone: settings.phones?.[0],
+      email: settings.email || undefined,
+      areaServed: "PK",
+      paymentAccepted: "Cash on delivery",
+      ...(settings.address ? { address: { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "PK" } } : {}),
+    },
+    { "@context": "https://schema.org", "@type": "WebSite", name: "Asaaz Herbal", url: SITE, publisher: { "@id": `${SITE}/#store` } },
+  ];
   const heroTitle = tr(settings.heroTitle, locale) || t.hero.title;
   const heroSubtitle = tr(settings.heroSubtitle, locale) || t.hero.subtitle;
+  const isReal = /^[0-9a-f-]{36}$/.test(main?.id || "");
+  const ingredients = splitIngredients(tr(main?.ingredients, locale));
+  const usage = splitUsage(tr(main?.usage, locale));
+  const price = formatPrice(main?.price);
+  const wrap = "mx-auto max-w-7xl px-4 sm:px-6";
+  const h2 = "font-display text-4xl leading-tight text-leaf-800 sm:text-5xl";
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#2a1a0c] text-white">
-        <Image src="/photos/hero.webp" alt="Fast Smarting Capsules Plus Qahwa pouch, heart tin and qahwa on a gold stand" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_50%]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/55 to-black/30 md:bg-gradient-to-r md:from-black/80 md:via-black/50 md:to-transparent rtl:md:bg-gradient-to-l" />
-        <div className="mx-auto flex min-h-[560px] max-w-7xl items-center px-4 py-16 sm:px-6 md:min-h-[640px]">
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-leaf-600 px-4 py-1.5 text-sm font-bold text-white ring-2 ring-gold-300/60">
-              <Icon name="leaf" className="h-4 w-4" /> {t.hero.badge}
-            </span>
-            <h1 className={`mt-6 text-4xl font-black leading-tight sm:text-6xl ${locale === "en" ? "font-display italic" : ""}`}>
-              <span className="text-foil box-decoration-clone px-2 drop-shadow-[0_3px_0_rgba(122,61,0,.6)]">{heroTitle}</span>
+
+      {/* HERO: the photo has its free space on the left, so the text stays on the left in every language */}
+      <section className="hero relative isolate overflow-hidden text-white" dir="ltr">
+        <div className="relative flex flex-col xl:min-h-[clamp(35rem,44vw,46rem)] xl:justify-center">
+          <div className="hero-in relative z-10 px-4 pb-2 pt-10 sm:px-6 lg:w-[43.5%] lg:py-14 xl:pr-6 xl:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]" dir={dir}>
+            <h1>
+              <span className="block font-display text-[clamp(3rem,5.9vw,6rem)] leading-none text-gold-300 rtl:text-[clamp(2.6rem,4.6vw,4.75rem)] rtl:leading-[1.7]">{t.home.brand}</span>
+              <span className="mt-5 block text-2xl font-semibold leading-snug xl:text-3xl rtl:mt-1 rtl:leading-[1.9]">{heroTitle}</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/90">{heroSubtitle}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="btn-gold text-lg">
-                <Icon name="cart" className="h-5 w-5" /> {t.hero.shop}
-              </Link>
-              <Link href="/verify" className="btn-ghost text-gold-200">
-                <Icon name="qr" className="h-5 w-5" /> {t.hero.verify}
-              </Link>
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/85">
-              {t.trust.map((label, i) => (
-                <li key={label} className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-full bg-gold-400/25 text-gold-300">
-                    <Icon name={TRUST_ICONS[i]} className="h-4 w-4" />
-                  </span>
-                  {label}
-                </li>
+            <p className="mt-4 max-w-md text-lg text-white/80">{heroSubtitle}</p>
+            {main && (
+              <div className="mt-7 max-w-md">
+                {price && <p className="mb-4 text-3xl font-bold" dir="ltr" style={{ textAlign: dir === "rtl" ? "right" : "left" }}>{price}</p>}
+                <AddToCart product={{ id: main.id, slug: main.slug, name: main.name, price: isReal ? main.price : null, images: main.images, options: main.options, sold_out: main.sold_out }} t={t.cart} />
+                <Link href={`/products/${main.slug}`} className="mt-4 inline-block py-2 font-semibold text-gold-200 underline underline-offset-4 hover:text-white">{t.home.details}</Link>
+              </div>
+            )}
+          </div>
+          <div className="relative aspect-[992/711] md:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[58%] xl:w-[76%]">
+            <HeroPhoto />
+          </div>
+          <LeafShadows />
+        </div>
+        <FallingLeaves />
+      </section>
+
+      {/* HOW THE STORE WORKS */}
+      <section className="border-b border-kraft-200 bg-white">
+        <ul className={`${wrap} grid divide-y divide-kraft-200 md:grid-cols-3 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse`}>
+          {t.home.facts.map(([title, body]) => (
+            <li key={title} className="py-5 md:px-8 md:py-7 md:first:ps-0 md:last:pe-0">
+              <p className="font-bold text-leaf-800">{title}</p>
+              <p className="mt-0.5 text-ink/70">{body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* WHAT IT IS FOR */}
+      <section className="py-20 lg:py-28">
+        <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20`}>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg sm:aspect-square lg:aspect-[4/5]">
+            <Image src="/photos/capsules-closeup.webp" alt="Golden herbal capsules in an open heart tin" fill sizes="(max-width: 1024px) 100vw, 45vw" className="drift-photo object-cover" />
+          </div>
+          <div>
+            <h2 className={h2}>{t.benefits.title}</h2>
+            <ul className="mt-8 border-t border-kraft-200">
+              {t.benefits.items.map((label) => (
+                <li key={label} className="reveal border-b border-kraft-200 py-4 text-xl font-medium text-leaf-800 sm:text-2xl">{label}</li>
               ))}
             </ul>
           </div>
         </div>
       </section>
 
-      {/* BENEFITS */}
-      <section className="leaf-pattern py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="text-center font-display text-3xl font-black text-leaf-800 sm:text-4xl">{t.benefits.title}</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {t.benefits.items.map((label, i) => (
-              <li key={label} className="card flex flex-col items-center gap-3 p-5 text-center">
-                <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gold-sheen text-gold-900 shadow-md">
-                  <Icon name={BENEFIT_ICONS[i]} className="h-8 w-8" />
-                </span>
-                <span className="font-semibold text-leaf-800">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* PRODUCTS */}
-      <section className="bg-kraft-100 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="font-display text-3xl font-black text-leaf-800 sm:text-4xl">{t.products.title}</h2>
-            <Link href="/products" className="font-semibold text-leaf-600 hover:underline">{t.products.view} →</Link>
-          </div>
-          {products.length === 0 ? (
-            <p className="mt-8 text-ink/70">{t.products.none}</p>
-          ) : (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {products.slice(0, 6).map((p) => (
-                <ProductCard key={p.id} product={p} locale={locale} t={t} />
-              ))}
+      {/* INGREDIENTS */}
+      {ingredients.length > 0 && (
+        <section className="bg-leaf-800 text-white">
+          <div className="grid lg:grid-cols-2">
+            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[38rem]">
+              <Image src="/photos/ingredients.webp" alt="Herbs, seeds, cinnamon and honey in small bowls on marble" fill sizes="(max-width: 1024px) 100vw, 50vw" className="drift-photo object-cover" />
             </div>
-          )}
-        </div>
-      </section>
-
-      {/* CAPSULES + QAHWA STORY */}
-      <section className="py-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
-          <div className="relative mx-auto grid w-full max-w-lg grid-cols-2 gap-4">
-            <div className="card relative aspect-square overflow-hidden">
-              <Image src="/photos/capsules-closeup.webp" alt="Golden herbal capsules in the heart tin" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
-            </div>
-            <div className="card relative mt-10 aspect-square overflow-hidden">
-              <Image src="/photos/qahwa-honey.webp" alt="Slimming qahwa with honey and herbs" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
-            </div>
-          </div>
-          <div>
-            <h2 className="font-display text-3xl font-black text-leaf-800 sm:text-4xl">{t.about.title}</h2>
-            <p className="mt-4 text-lg text-ink/80">{t.about.body}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {settings.phones?.map((p) => (
-                <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`} className="btn-green" dir="ltr">
-                  <Icon name="phone" className="h-5 w-5" /> {p}
-                </a>
+            <div className="px-4 py-16 sm:px-6 lg:px-16 lg:py-24">
+              <h2 className="font-display text-4xl leading-tight sm:text-5xl">{t.home.inside}</h2>
+              {ingredients.map((g) => (
+                <div key={g.label || "all"} className="reveal mt-9 max-w-xl">
+                  {g.label && <h3 className="text-lg font-bold text-gold-300">{g.label}</h3>}
+                  <p className="mt-2 text-xl leading-relaxed text-white/90 rtl:leading-loose">{g.items.join(locale === "en" ? ", " : "، ")}</p>
+                </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* HOW TO TAKE IT, with the vine that grows on scroll */}
+      {usage.length > 0 && (
+        <section className="py-20 lg:py-28">
+          <div className={`${wrap} grid gap-12 lg:grid-cols-[6fr_5fr] lg:gap-20`}>
+            <div className="grid grid-cols-[3.5rem_1fr] gap-5 sm:grid-cols-[6rem_1fr] sm:gap-8">
+              <GrowingVine className="h-full max-h-[40rem] w-full" />
+              <div>
+                <h2 className={h2}>{t.home.howTo}</h2>
+                {usage.map((u, i) => (
+                  <div key={i} className="reveal mt-10">
+                    {u.label && <h3 className="text-xl font-bold text-leaf-800">{u.label}</h3>}
+                    <ol className="mt-2 space-y-2 text-lg text-ink/80">
+                      {u.steps.map((s) => <li key={s}>{s}</li>)}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative aspect-square overflow-hidden rounded-lg lg:aspect-auto lg:min-h-[36rem]">
+              <Image src="/photos/qahwa-honey.webp" alt="A glass of herbal qahwa with honey" fill sizes="(max-width: 1024px) 100vw, 45vw" className="drift-photo object-cover" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* OTHER PRODUCTS: appears by itself once the shop has more than one */}
+      {others.length > 0 && (
+        <section className="border-t border-kraft-200 py-20">
+          <div className={wrap}>
+            <h2 className={h2}>{t.products.title}</h2>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {others.map((p) => <ProductCard key={p.id} product={p} locale={locale} t={t} />)}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* REVIEWS (only real ones; hidden when there are none) */}
       {reviews.length > 0 && (
-        <section className="bg-kraft-100 py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 className="text-center font-display text-3xl font-black text-leaf-800 sm:text-4xl">{t.productX.reviews}</h2>
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="border-t border-kraft-200 bg-white py-20">
+          <div className={wrap}>
+            <h2 className={h2}>{t.productX.reviews}</h2>
+            <ul className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {reviews.map((r) => (
-                <li key={r.id} className="card p-6">
-                  <p className="text-xl text-gold-500" dir="ltr" aria-label={`${r.rating} / 5`}>{"★".repeat(r.rating)}</p>
-                  <p className="mt-2 line-clamp-5 text-ink/80">“{r.comment}”</p>
+                <li key={r.id}>
+                  <p className="text-gold-600" dir="ltr" aria-label={`${r.rating} / 5`}>{"★".repeat(r.rating)}</p>
+                  <p className="mt-2 line-clamp-5 text-lg text-ink/85">{r.comment}</p>
                   <p className="mt-3 font-bold text-leaf-800">{r.name}</p>
-                  {r.products?.slug && (
-                    <Link href={`/products/${r.products.slug}`} className="text-sm text-leaf-600 hover:underline">{tr(r.products.name, locale)}</Link>
-                  )}
                 </li>
               ))}
             </ul>
@@ -149,17 +196,40 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* VERIFY CTA */}
-      <section className="px-4 py-16 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 rounded-3xl bg-gold-sheen p-10 text-center shadow-xl md:flex-row md:text-start">
-          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-gold-900 text-gold-300">
-            <Icon name="qr" className="h-10 w-10" />
-          </span>
-          <div className="flex-1">
-            <h2 className="text-2xl font-black text-gold-900">{t.verify.title}</h2>
-            <p className="mt-1 text-gold-900/80">{t.verify.intro}</p>
+      {/* QUESTIONS */}
+      <section className="border-t border-kraft-200 bg-white py-20 lg:py-24">
+        <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
+          <div>
+            <h2 className={h2}>{t.home.questions}</h2>
+            <p className="mt-6 font-semibold text-leaf-800">{t.home.talk}</p>
+            <ul className="mt-1">
+              {settings.phones?.map((p) => (
+                <li key={p}><a href={`tel:${p.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2 py-1.5 text-xl font-semibold text-leaf-700 hover:underline" dir="ltr"><Icon name="phone" className="h-5 w-5" /> {p}</a></li>
+              ))}
+            </ul>
           </div>
-          <Link href="/verify" className="rounded-full bg-leaf-800 px-8 py-4 font-bold text-white hover:bg-leaf-900">{t.verify.scan}</Link>
+          <div className="border-t border-kraft-200">
+            {t.home.faq.map(([q, a]) => (
+              <details key={q} className="faq group border-b border-kraft-200">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-leaf-800 [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span aria-hidden="true" className="text-2xl font-normal text-leaf-600 transition-transform duration-200 group-open:rotate-45">+</span>
+                </summary>
+                <p className="max-w-2xl pb-6 text-ink/80">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* VERIFY */}
+      <section className="bg-gold-400 text-gold-900">
+        <div className={`${wrap} flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center`}>
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl">{t.verify.title}</h2>
+            <p className="mt-2 max-w-xl text-gold-900/85">{t.verify.intro}</p>
+          </div>
+          <Link href="/verify" className="btn-green shrink-0"><Icon name="qr" className="h-5 w-5" /> {t.verify.scan}</Link>
         </div>
       </section>
     </>

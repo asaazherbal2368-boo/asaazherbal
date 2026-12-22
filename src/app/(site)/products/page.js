@@ -2,15 +2,15 @@ import { getI18n } from "@/lib/locale";
 import { getProducts } from "@/lib/data";
 import ShopBrowser from "@/components/shop/ShopBrowser";
 
-export const metadata = { title: "Shop", description: "Herbal weight loss products by Hakeem Saleem — Asaaz Herbal.", alternates: { canonical: "/products" } };
+export const metadata = { title: "Shop Herbal Capsules & Slimming Qahwa", description: "Buy herbal weight loss capsules and slimming qahwa by Hakeem Saleem. Cash on delivery all over Pakistan.", alternates: { canonical: "/products" } };
 
 export default async function ProductsPage() {
   const { t, locale } = await getI18n();
   const products = await getProducts();
   return (
-    <section className="leaf-pattern py-14">
+    <section className="py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h1 className="font-display text-4xl font-black text-leaf-800">{t.products.title}</h1>
+        <h1 className="font-display text-4xl sm:text-5xl text-leaf-800">{t.products.title}</h1>
         {products.length === 0 ? (
           <p className="mt-8 text-ink/70">{t.products.none}</p>
         ) : (

@@ -11,21 +11,21 @@ export default function MobileMenu({ links }) {
         aria-label="Menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white"
+        className="grid h-11 w-11 place-items-center rounded-md text-white hover:bg-white/10"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
         </svg>
       </button>
       {open && (
-        <nav className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-leaf-900/98 px-5 py-4 shadow-2xl backdrop-blur">
+        <nav className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-leaf-900 px-4 pb-6 pt-2 shadow-xl">
           <ul className="grid gap-1">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-lg font-semibold text-white hover:bg-white/10"
+                  className="relative block border-b border-white/10 px-1 py-3.5 text-lg text-white hover:text-gold-300"
                 >
                   {l.label}
                 </Link>

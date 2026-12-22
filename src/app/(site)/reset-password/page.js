@@ -10,9 +10,9 @@ export default async function ResetPasswordPage() {
   const { t } = await getI18n();
   const { user } = await getSession();
   return (
-    <section className="leaf-pattern py-16">
+    <section className="px-4 py-16">
       <div className="card mx-auto max-w-md p-8">
-        <h1 className="mb-6 text-center font-display text-3xl font-black text-leaf-800">{t.reset.newTitle}</h1>
+        <h1 className="mb-6 text-center font-display text-3xl text-leaf-800">{t.reset.newTitle}</h1>
         {user ? (
           <>
             <p className="mb-4 text-center text-sm text-ink/60" dir="ltr">{user.email}</p>

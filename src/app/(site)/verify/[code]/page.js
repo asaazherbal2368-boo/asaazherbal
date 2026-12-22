@@ -12,9 +12,9 @@ export default async function VerifyCodePage({ params }) {
   const clean = extractCode(code) || "";
   const result = await verifyCode(code);
   return (
-    <section className="leaf-pattern py-14">
+    <section className="py-14">
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
-        <h1 className="text-center font-display text-4xl font-black text-leaf-800">{t.verify.title}</h1>
+        <h1 className="text-center font-display text-4xl sm:text-5xl text-leaf-800">{t.verify.title}</h1>
         <div className="card mt-8 p-6">
           <VerifyPanel locale={locale} initialCode={clean} initialResult={result} />
         </div>

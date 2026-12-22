@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { deleteProduct, loadStarterProduct, toggleProductFlag } from "@/app/actions/admin";
 import { formatPrice } from "@/lib/format";
 import ConfirmButton from "@/components/admin/ConfirmButton";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Products" };
 
@@ -17,11 +18,11 @@ export default async function AdminProducts({ searchParams }) {
   return (
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-black text-leaf-800">Products <span className="text-lg text-ink/50">({products?.length || 0}/15)</span></h1>
+        <h1 className="text-3xl font-bold text-leaf-800">Products <span className="text-lg text-ink/50">({products?.length || 0}/15)</span></h1>
         <div className="flex gap-2">
           {!products?.length && (
             <form action={loadStarterProduct}>
-              <button className="btn-ghost text-leaf-800">Load starter product</button>
+              <SubmitButton className="btn-ghost text-leaf-800">Load starter product</SubmitButton>
             </form>
           )}
           <Link href="/admin/products/new" className="btn-gold">+ Add product</Link>
@@ -34,7 +35,7 @@ export default async function AdminProducts({ searchParams }) {
       <div className="grid gap-3">
         {(products || []).filter((p) => !q || `${p.name?.en} ${p.name?.ur} ${p.slug}`.toLowerCase().includes(String(q).toLowerCase())).map((p) => (
           <div key={p.id} className="card flex flex-wrap items-center gap-4 p-4">
-            <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-kraft-100">
+            <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-kraft-100">
               {p.images?.[0] && <Image src={p.images[0]} alt="" fill sizes="64px" unoptimized={p.images[0].endsWith(".svg")} className={p.images[0].endsWith(".svg") ? "object-contain p-1" : "object-cover"} />}
             </span>
             <div className="min-w-0 flex-1">
@@ -49,7 +50,7 @@ export default async function AdminProducts({ searchParams }) {
                 <input type="hidden" name="id" value={p.id} />
                 <input type="hidden" name="flag" value={flag} />
                 <input type="hidden" name="value" value={String(!on)} />
-                <button className={`rounded-full px-4 py-2 text-sm font-bold ${cls}`} title="Click to switch">{label}</button>
+                <SubmitButton className={`rounded-full px-4 py-2 text-sm font-bold ${cls}`} title="Click to switch">{label}</SubmitButton>
               </form>
             ))}
             <Link href={`/products/${p.slug}`} className="text-sm font-semibold text-leaf-700 underline">View</Link>

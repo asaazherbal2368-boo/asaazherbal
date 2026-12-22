@@ -14,7 +14,7 @@ export default async function EditProduct({ params }) {
   if (!product) notFound();
   return (
     <div className="grid gap-6">
-      <h1 className="text-3xl font-black text-leaf-800">Edit: {product.name?.en}</h1>
+      <h1 className="text-3xl font-bold text-leaf-800">Edit: {product.name?.en}</h1>
       <ProductForm product={product} />
     </div>
   );

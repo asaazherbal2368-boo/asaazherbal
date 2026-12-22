@@ -1,15 +1,5 @@
-"use client";
+import SubmitButton from "@/components/SubmitButton";
 
 export default function ConfirmButton({ message, children, className }) {
-  return (
-    <button
-      type="submit"
-      className={className}
-      onClick={(e) => {
-        if (!window.confirm(message)) e.preventDefault();
-      }}
-    >
-      {children}
-    </button>
-  );
+  return <SubmitButton className={className} confirmMessage={message}>{children}</SubmitButton>;
 }

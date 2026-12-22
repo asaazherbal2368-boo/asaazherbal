@@ -4,6 +4,7 @@ import { getI18n } from "@/lib/locale";
 import { getSession } from "@/lib/auth";
 import LangToggle from "./LangToggle";
 import MobileMenu from "./MobileMenu";
+import NavLink from "./NavLink";
 import CartButton from "./shop/CartButton";
 
 export default async function Header({ settings }) {
@@ -17,42 +18,39 @@ export default async function Header({ settings }) {
     { href: "/contact", label: t.nav.contact },
   ];
   const accountLink = user ? { href: "/account", label: t.nav.account } : { href: "/login", label: t.nav.login };
-  const all = [...links, accountLink, ...(profile?.role === "admin" ? [{ href: "/admin", label: t.nav.admin }] : [])];
+  const end = [accountLink, ...(profile?.role === "admin" ? [{ href: "/admin", label: t.nav.admin }] : [])];
 
   return (
-    <header className="sticky top-0 z-30 bg-leaf-900/95 text-white shadow-lg backdrop-blur">
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center" aria-label={settings.brand}>
-          <Image src={settings.logo || "/brand/logo.png"} alt={settings.brand} width={160} height={73} priority unoptimized className="h-14 w-auto drop-shadow sm:h-16" />
-        </Link>
-        <nav className="hidden lg:block" aria-label="Main">
-          <ul className="flex items-center gap-1">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="whitespace-nowrap rounded-full px-3 py-2 font-medium text-white/90 transition hover:bg-white/10 hover:text-gold-300">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:block"><LangToggle locale={locale} /></span>
-          <Link href={accountLink.href} className="hidden rounded-full bg-gold-400 px-4 py-2 font-bold text-gold-900 lg:inline-block">
-            {accountLink.label}
-          </Link>
-          {profile?.role === "admin" && (
-            <Link href="/admin" className="hidden rounded-full border border-gold-300 px-4 py-2 font-semibold text-gold-200 lg:inline-block">
-              {t.nav.admin}
-            </Link>
-          )}
-          <CartButton label={t.cart.open} />
-          <MobileMenu links={all} />
+    <>
+      <div className="bg-leaf-800 text-sm text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
+          <p className="min-w-0 text-white/90 rtl:leading-loose">{t.home.bar}</p>
+          <LangToggle locale={locale} />
         </div>
       </div>
-      <div className="flex justify-center pb-2 sm:hidden">
-        <LangToggle locale={locale} />
-      </div>
-    </header>
+      <header className="sticky top-0 z-30 bg-leaf-900 text-white">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+          <Link href="/" className="flex shrink-0 items-center" aria-label={settings.brand}>
+            <Image src={settings.logo || "/brand/logo.png"} alt={settings.brand} width={140} height={64} loading="eager" unoptimized className="h-14 w-auto" />
+          </Link>
+          <nav className="hidden lg:block" aria-label="Main">
+            <ul className="flex items-center gap-1">
+              {links.map((l) => (
+                <li key={l.href}><NavLink href={l.href}>{l.label}</NavLink></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex items-center gap-2">
+            <ul className="hidden items-center lg:flex">
+              {end.map((l) => (
+                <li key={l.href}><NavLink href={l.href}>{l.label}</NavLink></li>
+              ))}
+            </ul>
+            <CartButton label={t.cart.open} />
+            <MobileMenu links={[...links, ...end]} />
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

@@ -10,7 +10,8 @@ const Login = z.object({ email: z.string().trim().email().max(200), password: z.
 const Signup = Login.extend({ name: z.string().trim().min(2).max(120) });
 
 function safeNext(n) {
-  return typeof n === "string" && n.startsWith("/") && !n.startsWith("//") ? n : "/account";
+  // "/\\evil.com" is read by browsers as another site, so only plain local paths are allowed.
+  return typeof n === "string" && /^\/(?![\/\\])/.test(n) ? n : "/account";
 }
 
 export async function login(_prev, formData) {
@@ -20,7 +21,7 @@ export async function login(_prev, formData) {
   if (!parsed.success) return { error: "invalid" };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { error: "invalid" };
+  if (error) return { error: error.code === "email_not_confirmed" ? "unconfirmed" : error.status === 429 ? "too_many" : "invalid" };
   revalidatePath("/", "layout");
   redirect(safeNext(formData.get("next")));
 }

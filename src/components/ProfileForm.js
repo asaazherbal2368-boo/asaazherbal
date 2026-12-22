@@ -1,9 +1,10 @@
 "use client";
 import { useActionState } from "react";
 import { updateProfile } from "@/app/actions/auth";
+import SubmitButton from "@/components/SubmitButton";
 
 export default function ProfileForm({ profile, t, labels }) {
-  const [state, action, pending] = useActionState(updateProfile, null);
+  const [state, action] = useActionState(updateProfile, null);
   return (
     <form action={action} className="grid gap-3">
       <label className="grid gap-1 text-sm font-semibold">
@@ -16,7 +17,7 @@ export default function ProfileForm({ profile, t, labels }) {
       </label>
       {state?.saved && <p className="text-sm font-semibold text-leaf-700">{t.saved}</p>}
       {state?.error && <p className="text-sm font-semibold text-red-700">!</p>}
-      <button className="btn-green" disabled={pending}>{t.save}</button>
+      <SubmitButton className="btn-green">{t.save}</SubmitButton>
     </form>
   );
 }

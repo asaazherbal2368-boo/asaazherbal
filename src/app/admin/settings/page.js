@@ -24,7 +24,7 @@ export default async function SettingsPage({ searchParams }) {
 
   return (
     <div className="grid max-w-4xl gap-6">
-      <h1 className="text-3xl font-black text-leaf-800">Settings</h1>
+      <h1 className="text-3xl font-bold text-leaf-800">Settings</h1>
 
       <section className="card grid gap-3 p-5">
         <h2 className="text-xl font-bold text-leaf-800">Google Drive storage</h2>

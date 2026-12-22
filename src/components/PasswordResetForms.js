@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { requestPasswordReset, setNewPassword } from "@/app/actions/auth";
+import SubmitButton from "@/components/SubmitButton";
 
 export function ForgotForm({ t, emailLabel }) {
-  const [state, action, pending] = useActionState(requestPasswordReset, null);
-  if (state?.sent) return <p className="rounded-2xl bg-leaf-50 p-5 font-semibold text-leaf-700" role="status">{t.sent}</p>;
+  const [state, action] = useActionState(requestPasswordReset, null);
+  if (state?.sent) return <p className="rounded-lg bg-leaf-50 p-5 font-semibold text-leaf-700" role="status">{t.sent}</p>;
   return (
     <form action={action} className="grid gap-4">
       <label className="grid gap-1 text-sm font-semibold">
@@ -15,14 +16,14 @@ export function ForgotForm({ t, emailLabel }) {
         <input className="input" type="email" name="email" required maxLength={200} autoComplete="email" dir="ltr" />
       </label>
       {state?.error && <p className="text-sm font-semibold text-red-700" role="alert">{t[state.error] || t.error}</p>}
-      <button className="btn-gold" disabled={pending}>{t.send}</button>
+      <SubmitButton>{t.send}</SubmitButton>
       <Link href="/login" className="text-center text-sm font-semibold text-leaf-700 underline">{t.back}</Link>
     </form>
   );
 }
 
 export function NewPasswordForm({ t }) {
-  const [state, action, pending] = useActionState(setNewPassword, null);
+  const [state, action] = useActionState(setNewPassword, null);
   return (
     <form action={action} className="grid gap-4">
       <label className="grid gap-1 text-sm font-semibold">
@@ -39,7 +40,7 @@ export function NewPasswordForm({ t }) {
           {state.error === "expired" && <Link href="/forgot-password" className="underline">{t.send}</Link>}
         </p>
       )}
-      <button className="btn-gold" disabled={pending}>{t.save}</button>
+      <SubmitButton>{t.save}</SubmitButton>
     </form>
   );
 }
@@ -64,5 +65,5 @@ export function HashSession({ children }) {
         else router.refresh();
       });
   }, [router]);
-  return failed ? children : <div className="h-24 animate-pulse rounded-2xl bg-kraft-100" />;
+  return failed ? children : <div className="h-24 animate-pulse rounded-lg bg-kraft-100" />;
 }

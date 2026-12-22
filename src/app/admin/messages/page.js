@@ -18,7 +18,7 @@ export default async function MessagesPage() {
 
   return (
     <div className="grid gap-6">
-      <h1 className="text-3xl font-black text-leaf-800">Messages <span className="text-lg text-ink/50">({messages?.length || 0})</span></h1>
+      <h1 className="text-3xl font-bold text-leaf-800">Messages <span className="text-lg text-ink/50">({messages?.length || 0})</span></h1>
       <div className="grid gap-3">
         {!messages?.length && <p className="text-ink/60">No messages.</p>}
         {(messages || []).map((m) => (

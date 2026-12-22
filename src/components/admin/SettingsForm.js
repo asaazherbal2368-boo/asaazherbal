@@ -3,9 +3,10 @@ import Image from "next/image";
 import { useActionState, useState } from "react";
 import { saveSettings } from "@/app/actions/admin";
 import MediaUploader from "./MediaUploader";
+import SubmitButton from "@/components/SubmitButton";
 
 export default function SettingsForm({ settings, driveConnected }) {
-  const [state, action, pending] = useActionState(saveSettings, null);
+  const [state, action] = useActionState(saveSettings, null);
   const [logo, setLogo] = useState(settings.logo || "/brand/logo.png");
   const ml = (k, l) => (settings[k] && typeof settings[k] === "object" ? settings[k][l] || "" : "");
 
@@ -21,8 +22,8 @@ export default function SettingsForm({ settings, driveConnected }) {
           <input name="whatsapp" className="input" defaultValue={settings.whatsapp} pattern="\d{8,15}" required />
         </label>
       </div>
-      <div className="flex flex-wrap items-center gap-4 rounded-2xl bg-kraft-100 p-4">
-        <span className="rounded-xl bg-white p-2">
+      <div className="flex flex-wrap items-center gap-4 rounded-lg bg-kraft-100 p-4">
+        <span className="rounded-md bg-white p-2">
           <Image src={logo} alt="Logo" width={150} height={50} unoptimized className="h-12 w-auto" />
         </span>
         <input type="hidden" name="logo" value={logo} />
@@ -92,7 +93,7 @@ export default function SettingsForm({ settings, driveConnected }) {
       </fieldset>
       {state?.error && <p className="text-sm font-semibold text-red-700">{state.error}</p>}
       {state?.saved && <p className="text-sm font-semibold text-leaf-700">Saved.</p>}
-      <button className="btn-gold w-fit" disabled={pending}>{pending ? "Saving…" : "Save settings"}</button>
+      <SubmitButton className="btn-gold w-fit">Save settings</SubmitButton>
     </form>
   );
 }

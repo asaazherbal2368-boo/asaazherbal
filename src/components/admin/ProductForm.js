@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { saveProduct } from "@/app/actions/admin";
 import MediaUploader from "./MediaUploader";
 import ClipVideo from "../ClipVideo";
+import SubmitButton from "@/components/SubmitButton";
 
 const LANGS = [
   { k: "en", label: "English", dir: "ltr" },
@@ -162,7 +163,7 @@ export default function ProductForm({ product }) {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {p.images.map((src, i) => (
-            <div key={src + i} className="rounded-2xl border border-kraft-200 bg-white p-2">
+            <div key={src + i} className="rounded-lg border border-kraft-200 bg-white p-2">
               <div className="relative aspect-square">
                 <Image src={src} alt="" fill sizes="160px" unoptimized className="object-contain" />
               </div>
@@ -183,7 +184,7 @@ export default function ProductForm({ product }) {
         </div>
         {p.video_url ? (
           <>
-            <ClipVideo src={p.video_url} start={p.video_start} end={p.video_end} className="aspect-video w-full max-w-2xl rounded-2xl bg-black" />
+            <ClipVideo src={p.video_url} start={p.video_start} end={p.video_end} className="aspect-video w-full max-w-2xl rounded-lg bg-black" />
             <div className="grid gap-4 sm:grid-cols-3">
               <label className="grid gap-1 text-sm font-semibold">
                 Clip starts at (seconds)
@@ -203,9 +204,9 @@ export default function ProductForm({ product }) {
         )}
       </section>
 
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800" role="alert">{error}</p>}
+      {error && <p className="rounded-md bg-red-50 p-3 text-sm font-semibold text-red-800" role="alert">{error}</p>}
       <div className="flex gap-3">
-        <button className="btn-gold" disabled={pending}>{pending ? "Saving…" : "Save product"}</button>
+        <SubmitButton loading={pending}>Save product</SubmitButton>
       </div>
     </form>
   );

@@ -10,9 +10,9 @@ export default async function CheckoutPage() {
   // Only the public parts of the settings go to the browser.
   const pub = { whatsapp: settings.whatsapp, delivery: settings.delivery, payments: settings.payments };
   return (
-    <section className="leaf-pattern py-12">
+    <section className="py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h1 className="mb-6 font-display text-4xl font-black text-leaf-800">{t.checkout.title}</h1>
+        <h1 className="mb-6 font-display text-4xl sm:text-5xl text-leaf-800">{t.checkout.title}</h1>
         <CheckoutForm
           t={{ checkout: t.checkout, cart: t.cart }}
           locale={locale}
