@@ -15,7 +15,7 @@ export function Spinner({ className = "h-5 w-5" }) {
  * Submit button with a spinner. It knows by itself when its form is being sent (server actions);
  * pass `loading` for forms that do their work in the browser. The size never changes while loading.
  */
-export default function SubmitButton({ children, loading = false, disabled = false, className = "btn-gold", confirmMessage, ...rest }) {
+export default function SubmitButton({ children, loading = false, disabled = false, className = "btn-gold", confirmMessage, onClick, ...rest }) {
   const { pending } = useFormStatus();
   const busy = pending || loading;
   return (
@@ -24,7 +24,7 @@ export default function SubmitButton({ children, loading = false, disabled = fal
       {...rest}
       disabled={busy || disabled}
       aria-busy={busy}
-      onClick={confirmMessage ? (e) => { if (!window.confirm(confirmMessage)) e.preventDefault(); } : undefined}
+      onClick={confirmMessage ? (e) => { if (!window.confirm(confirmMessage)) e.preventDefault(); else onClick?.(e); } : onClick}
       className={`relative ${className}`}
     >
       <span className={`inline-flex items-center justify-center gap-2 transition-opacity ${busy ? "opacity-0" : ""}`}>{children}</span>

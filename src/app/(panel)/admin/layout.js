@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { requireAdmin } from "@/lib/auth";
+import { lockState } from "@/lib/admin-lock";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { logout } from "@/app/actions/auth";
+import AppLock from "@/components/admin/AppLock";
 import AdminNavLink from "@/components/admin/AdminNavLink";
 import Icon from "@/components/Icon";
 import SubmitButton from "@/components/SubmitButton";
@@ -28,6 +30,7 @@ export default async function AdminLayout({ children }) {
     );
   }
   const { user } = await requireAdmin();
+  const lock = await lockState(user.id);
 
   return (
     <div className="flex min-h-screen flex-col bg-kraft-100 lg:flex-row">
@@ -38,7 +41,7 @@ export default async function AdminLayout({ children }) {
           </Link>
           <p className="hidden truncate text-xs text-white/60 lg:mt-3 lg:block">{user.email}</p>
           <form action={logout} className="lg:hidden">
-            <SubmitButton className="rounded-md border border-white/20 px-3 py-2 text-sm text-white/80">Logout</SubmitButton>
+            <SubmitButton className="rounded-md bg-gold-400 px-4 py-2 text-sm font-bold text-gold-900">Logout</SubmitButton>
           </form>
         </div>
         <nav className="overflow-x-auto px-2 pb-2 lg:pb-0" aria-label="Admin">
@@ -55,6 +58,7 @@ export default async function AdminLayout({ children }) {
         </form>
       </aside>
       <main className="min-w-0 flex-1 p-4 sm:p-8 print:p-0">{children}</main>
+      {lock.on && <AppLock />}
     </div>
   );
 }

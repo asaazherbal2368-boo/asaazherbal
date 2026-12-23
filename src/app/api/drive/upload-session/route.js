@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
+import { lockState } from "@/lib/admin-lock";
 import { createUploadSession, getDriveStatus } from "@/lib/drive";
 import { rateLimit } from "@/lib/ratelimit";
 
@@ -15,8 +16,8 @@ const Body = z.object({
 });
 
 export async function POST(request) {
-  const { profile } = await getSession();
-  if (profile?.role !== "admin") return NextResponse.json({ error: "Not allowed" }, { status: 403 });
+  const { user, profile } = await getSession();
+  if (profile?.role !== "admin" || !(await lockState(user.id)).open) return NextResponse.json({ error: "Not allowed" }, { status: 403 });
   if (!(await rateLimit("upload", 60, 60_000))) return NextResponse.json({ error: "Too many uploads" }, { status: 429 });
 
   // Only accept requests made from our own pages.

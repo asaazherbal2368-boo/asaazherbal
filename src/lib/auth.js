@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { lockState } from "./admin-lock";
 import { createClient, isSupabaseConfigured } from "./supabase/server";
 
 /**
@@ -30,12 +31,14 @@ export async function requireUser(next = "/account") {
 export async function requireAdmin() {
   const s = await getSession();
   if (s.profile?.role !== "admin") redirect("/admin-login");
+  if (!(await lockState(s.user.id)).open) redirect("/admin-lock");
   return s;
 }
 
-/** For server actions: throws instead of redirecting. */
+/** For server actions: throws when not the admin; a locked phone goes to the lock page. */
 export async function assertAdmin() {
   const s = await getSession();
   if (!s.user || s.profile?.role !== "admin") throw new Error("Not allowed");
+  if (!(await lockState(s.user.id)).open) redirect("/admin-lock");
   return s;
 }

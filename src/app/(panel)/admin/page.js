@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { lockState } from "@/lib/admin-lock";
+import LockSwitch from "@/components/admin/LockSwitch";
 import { formatPrice } from "@/lib/format";
 import { orderStatRows, orderStats } from "@/lib/order-stats";
 
@@ -29,7 +31,8 @@ function Group({ title, children }) {
 const rs = (n) => formatPrice(n || 0);
 
 export default async function AdminDashboard() {
-  await requireAdmin();
+  const { user } = await requireAdmin();
+  const lock = await lockState(user.id);
   const supabase = await createClient();
   const count = async (q) => (await q).count ?? 0;
   const codes = (status) => {
@@ -54,6 +57,7 @@ export default async function AdminDashboard() {
   return (
     <div className="grid gap-8">
       <h1 className="text-3xl font-bold text-leaf-800">Dashboard</h1>
+      <LockSwitch on={lock.on} invite />
 
       <Group title="Money">
         <Stat label="Revenue received" value={rs(s.revenue)} hint="Cash orders delivered + online payments approved" />

@@ -2,12 +2,13 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { adminLogin } from "@/app/actions/auth";
+import { markSeen } from "@/lib/use-lock";
 import SubmitButton from "@/components/SubmitButton";
 
 export default function AdminLoginForm({ next }) {
   const [state, action] = useActionState(adminLogin, null);
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} onSubmit={markSeen} className="grid gap-4">
       <input type="hidden" name="next" value={next} />
       <label className="grid gap-1 text-sm font-semibold">
         Email

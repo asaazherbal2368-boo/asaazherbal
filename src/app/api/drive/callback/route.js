@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { getSession } from "@/lib/auth";
+import { lockState } from "@/lib/admin-lock";
 import { exchangeCodeAndSave, siteUrl } from "@/lib/drive";
 
 export async function GET(request) {
@@ -10,8 +11,8 @@ export async function GET(request) {
     return res;
   };
 
-  const { profile } = await getSession();
-  if (profile?.role !== "admin") return back("forbidden");
+  const { user, profile } = await getSession();
+  if (profile?.role !== "admin" || !(await lockState(user.id)).open) return back("forbidden");
 
   const url = new URL(request.url);
   const state = url.searchParams.get("state") || "";

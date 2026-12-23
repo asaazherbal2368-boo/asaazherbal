@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/ratelimit";
 import { siteUrl } from "@/lib/drive";
+import { lockAgain, setUnlocked } from "@/lib/admin-lock";
 
 const Login = z.object({ email: z.string().trim().email().max(200), password: z.string().min(8).max(200) });
 const Email = z.string().trim().email().max(200);
@@ -49,6 +50,7 @@ export async function adminLogin(_prev, formData) {
     await supabase.auth.signOut({ scope: "local" });
     return { error: "invalid" };
   }
+  await setUnlocked(data.user.id); // the password also opens a locked phone
   const next = String(formData.get("next") || "");
   redirect(/^\/admin(\/[\w/-]*)?$/.test(next) ? next : "/admin");
 }
@@ -99,6 +101,7 @@ export async function resendConfirmation(_prev, formData) {
 export async function logout() {
   const supabase = await createClient();
   await supabase.auth.signOut();
+  await lockAgain();
   redirect("/");
 }
 

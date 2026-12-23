@@ -32,6 +32,16 @@ export async function proxy(request) {
   }
 
   const path = request.nextUrl.pathname;
+  // The installed app always starts at /admin?source=pwa: ask for the fingerprint or face every time it opens.
+  if (loggedIn && path === "/admin" && request.nextUrl.searchParams.get("source") === "pwa") {
+    const to = request.nextUrl.clone();
+    to.pathname = request.cookies.has("asaaz-lock") ? "/admin-lock" : "/admin";
+    to.search = "";
+    const start = NextResponse.redirect(to);
+    response.cookies.getAll().forEach((c) => start.cookies.set(c));
+    start.cookies.delete("asaaz-unlock");
+    return start;
+  }
   const isPrivate = path === "/admin" || path.startsWith("/admin/") || path.startsWith("/account");
   if (isPrivate && !loggedIn) {
     const login = request.nextUrl.clone();
@@ -45,5 +55,5 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/admin-login", "/account/:path*", "/login", "/signup", "/reset-password", "/verify/:code+"],
+  matcher: ["/admin/:path*", "/admin-login", "/admin-lock", "/account/:path*", "/login", "/signup", "/reset-password", "/verify/:code+"],
 };

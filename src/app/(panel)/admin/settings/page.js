@@ -1,6 +1,8 @@
 import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { getDriveStatus, getDriveUsage } from "@/lib/drive";
+import { lockState } from "@/lib/admin-lock";
+import LockSwitch from "@/components/admin/LockSwitch";
 import SettingsForm from "@/components/admin/SettingsForm";
 
 export const metadata = { title: "Settings" };
@@ -16,7 +18,8 @@ const DRIVE_MSG = {
 const gb = (b) => (Number(b) / 1024 ** 3).toFixed(2);
 
 export default async function SettingsPage({ searchParams }) {
-  await requireAdmin();
+  const { user } = await requireAdmin();
+  const lock = await lockState(user.id);
   const { drive } = await searchParams;
   const [settings, status] = await Promise.all([getSettings(), getDriveStatus().catch(() => ({ configured: false, connected: false }))]);
   const usage = status.connected ? await getDriveUsage().catch(() => null) : null;
@@ -25,6 +28,8 @@ export default async function SettingsPage({ searchParams }) {
   return (
     <div className="grid max-w-4xl gap-6">
       <h1 className="text-3xl font-bold text-leaf-800">Settings</h1>
+
+      <LockSwitch on={lock.on} />
 
       <section className="card grid gap-3 p-5">
         <h2 className="text-xl font-bold text-leaf-800">Google Drive storage</h2>

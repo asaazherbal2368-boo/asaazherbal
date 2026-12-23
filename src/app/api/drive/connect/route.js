@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
-import { getSession } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { buildAuthUrl, isDriveAppConfigured, siteUrl } from "@/lib/drive";
 
 export async function GET() {
-  const { profile } = await getSession();
-  if (profile?.role !== "admin") return NextResponse.redirect(`${siteUrl()}/admin-login?next=/admin/settings`);
+  await requireAdmin();
   if (!isDriveAppConfigured()) return NextResponse.redirect(`${siteUrl()}/admin/settings?drive=not_configured`);
 
   const state = crypto.randomBytes(24).toString("hex");
