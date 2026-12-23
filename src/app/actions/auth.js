@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/ratelimit";
 import { siteUrl } from "@/lib/drive";
-import { setUnlocked } from "@/lib/admin-lock";
+import { deviceId, getKeys, saveKeys, setDevice, setUnlocked } from "@/lib/admin-lock";
 
 const Login = z.object({ email: z.string().trim().email().max(200), password: z.string().min(8).max(200) });
 const Email = z.string().trim().email().max(200);
@@ -51,6 +51,9 @@ export async function adminLogin(_prev, formData) {
     return { error: "invalid" };
   }
   await setUnlocked(data.user.id); // the password also opens a locked phone
+  // Fingerprint keys were cleared by a password change: the dashboard offers to turn it on again.
+  const device = await deviceId();
+  if (device && !Object.hasOwn(await getKeys(data.user.id), device)) await setDevice(null);
   const next = String(formData.get("next") || "");
   redirect(/^\/admin(\/[\w/-]*)?$/.test(next) ? next : "/admin");
 }
@@ -140,5 +143,7 @@ export async function setNewPassword(_prev, formData) {
   if (!u?.user) return { error: "expired" };
   const { error } = await supabase.auth.updateUser({ password: parsed.data });
   if (error) return { error: "error" };
+  // A new password also ends fingerprint login on every phone, in case someone else had the old one.
+  if ((await roleOf(supabase, u.user.id)) === "admin") await saveKeys(u.user.id, {});
   redirect("/account");
 }

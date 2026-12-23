@@ -46,7 +46,7 @@ const en = {
     logout: "Logout", noOrders: "No orders yet.", noVerified: "No verified products yet.",
   },
   auth: {
-    login: "Login", signup: "Create Account", email: "Email", password: "Password", name: "Full name",
+    login: "Login", signup: "Create Account", email: "Email", password: "Password", showPassword: "Show password", hidePassword: "Hide password", name: "Full name",
     haveAccount: "Already have an account?", noAccount: "New here?",
     error: "Email or password is incorrect.",
   },
@@ -102,7 +102,7 @@ const ur = {
     logout: "لاگ آؤٹ", noOrders: "ابھی کوئی آرڈر نہیں۔", noVerified: "ابھی کوئی تصدیق شدہ پروڈکٹ نہیں۔",
   },
   auth: {
-    login: "لاگ اِن", signup: "اکاؤنٹ بنائیں", email: "ای میل", password: "پاس ورڈ", name: "پورا نام",
+    login: "لاگ اِن", signup: "اکاؤنٹ بنائیں", email: "ای میل", password: "پاس ورڈ", showPassword: "پاس ورڈ دکھائیں", hidePassword: "پاس ورڈ چھپائیں", name: "پورا نام",
     haveAccount: "پہلے سے اکاؤنٹ ہے؟", noAccount: "نئے ہیں؟",
     error: "ای میل یا پاس ورڈ غلط ہے۔",
   },
@@ -158,7 +158,7 @@ const ar = {
     logout: "تسجيل الخروج", noOrders: "لا توجد طلبات بعد.", noVerified: "لا توجد منتجات مُتحقق منها بعد.",
   },
   auth: {
-    login: "تسجيل الدخول", signup: "إنشاء حساب", email: "البريد الإلكتروني", password: "كلمة المرور", name: "الاسم الكامل",
+    login: "تسجيل الدخول", signup: "إنشاء حساب", email: "البريد الإلكتروني", password: "كلمة المرور", showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور", name: "الاسم الكامل",
     haveAccount: "لديك حساب بالفعل؟", noAccount: "جديد هنا؟",
     error: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   },

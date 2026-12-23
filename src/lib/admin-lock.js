@@ -68,6 +68,14 @@ export async function getKeys(userId) {
   if (error) throw new Error(error.message);
   return data ? JSON.parse(data.value) : {};
 }
+/** Which admin a key belongs to, for the login page (nobody is logged in yet). */
+export async function ownerOf(id) {
+  if (!id) return null;
+  const { data, error } = await createAdminClient().from("app_secrets").select("key, value").like("key", "admin_lock_keys:%");
+  if (error) throw new Error(error.message);
+  const row = data.find((r) => Object.hasOwn(JSON.parse(r.value), id));
+  return row ? row.key.slice(keyName("").length) : null;
+}
 export async function saveKeys(userId, keys) {
   const { error } = await createAdminClient().from("app_secrets").upsert({ key: keyName(userId), value: JSON.stringify(keys), updated_at: new Date().toISOString() });
   if (error) throw new Error(error.message);

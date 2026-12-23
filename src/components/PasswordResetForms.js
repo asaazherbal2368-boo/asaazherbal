@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { getBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { requestPasswordReset, setNewPassword } from "@/app/actions/auth";
+import PasswordInput from "@/components/PasswordInput";
 import SubmitButton from "@/components/SubmitButton";
 
 export function ForgotForm({ t, emailLabel }) {
@@ -28,11 +29,11 @@ export function NewPasswordForm({ t }) {
     <form action={action} className="grid gap-4">
       <label className="grid gap-1 text-sm font-semibold">
         {t.newPassword}
-        <input className="input" type="password" name="password" required minLength={8} maxLength={200} autoComplete="new-password" dir="ltr" />
+        <PasswordInput show={t.showPassword} hide={t.hidePassword} name="password" required minLength={8} maxLength={200} autoComplete="new-password" />
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         {t.confirm}
-        <input className="input" type="password" name="confirm" required minLength={8} maxLength={200} autoComplete="new-password" dir="ltr" />
+        <PasswordInput show={t.showPassword} hide={t.hidePassword} name="confirm" required minLength={8} maxLength={200} autoComplete="new-password" />
       </label>
       {state?.error && (
         <p className="text-sm font-semibold text-red-700" role="alert">

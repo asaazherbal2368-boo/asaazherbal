@@ -18,6 +18,8 @@ const PATHS = {
   box: "M4 7l8-4l8 4v10l-8 4l-8-4zM4 7l8 4l8-4M12 11v10",
   cart: "M3 4h2l2.5 11h10L20 8H6.5M9 20a1 1 0 1 0 0 .01M17 20a1 1 0 1 0 0 .01",
   play: "M8 5v14l11-7z",
+  eye: "M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7s-10-7-10-7zM12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z",
+  eyeOff: "M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7s-10-7-10-7zM12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM4 3l16 18",
 };
 
 export default function Icon({ name, className = "h-6 w-6", strokeWidth = 2 }) {

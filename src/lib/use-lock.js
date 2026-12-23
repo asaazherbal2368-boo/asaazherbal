@@ -16,14 +16,14 @@ export async function phoneCanLock() {
   return Boolean(await window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.().catch(() => false));
 }
 
-/** Shows the phone's own fingerprint / face window. True when the server accepted it. */
-export async function unlock() {
+/** Shows the phone's own fingerprint / face window. True when the server accepted it. step "login": also logs in. */
+export async function unlock(step = "unlock") {
   try {
-    const start = await lockCall("unlock-start");
+    const start = await lockCall(`${step}-start`);
     if (!start.ok) return false;
     const { startAuthentication } = await import("@simplewebauthn/browser");
     const response = await startAuthentication({ optionsJSON: start.options });
-    const { ok } = await lockCall("unlock-finish", response);
+    const { ok } = await lockCall(`${step}-finish`, response);
     if (ok) markSeen();
     return Boolean(ok);
   } catch {

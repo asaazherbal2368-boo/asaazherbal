@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { adminLogin } from "@/app/actions/auth";
 import { markSeen } from "@/lib/use-lock";
+import PasswordInput from "@/components/PasswordInput";
 import SubmitButton from "@/components/SubmitButton";
 
 export default function AdminLoginForm({ next }) {
@@ -16,7 +17,7 @@ export default function AdminLoginForm({ next }) {
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         Password
-        <input className="input" type="password" name="password" required minLength={8} maxLength={200} autoComplete="current-password" />
+        <PasswordInput name="password" required minLength={8} maxLength={200} autoComplete="current-password" />
       </label>
       {state?.error && (
         <p className="text-sm font-semibold text-red-700" role="alert">

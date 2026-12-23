@@ -22,7 +22,7 @@ const HERO_ALT = "Asaaz Herbal, inspired from nature: Fast Smarting pouches, gol
 
 // The brand name is part of this photo, so it is always shown whole, with no text on top.
 function HeroPhoto() {
-  return <Image src="/photos/hero-nature.webp" alt={HERO_ALT} width={1344} height={756} sizes="(min-width: 1024px) 64vw, 100vw" loading="eager" decoding="sync" fetchPriority="high" className="block h-auto w-full" />;
+  return <Image src="/photos/hero-gold-frame.webp" alt={HERO_ALT} width={1344} height={756} sizes="(min-width: 1024px) 64vw, 100vw" loading="eager" decoding="sync" fetchPriority="high" className="block h-auto w-full" />;
 }
 
 export default async function HomePage() {

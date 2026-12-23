@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { login, resendConfirmation, signup } from "@/app/actions/auth";
+import PasswordInput from "@/components/PasswordInput";
 import SubmitButton from "@/components/SubmitButton";
 import Icon from "@/components/Icon";
 
@@ -62,15 +63,14 @@ export default function AuthForm({ mode, t, next = "/account" }) {
       </label>
       <label className="grid gap-1 text-sm font-semibold">
         {t.password}
-        <input
-          className="input"
-          type="password"
+        <PasswordInput
+          show={t.showPassword}
+          hide={t.hidePassword}
           name="password"
           required
           minLength={8}
           maxLength={200}
           autoComplete={mode === "login" ? "current-password" : "new-password"}
-          dir="ltr"
         />
       </label>
       {mode === "login" && t.forgot && (
