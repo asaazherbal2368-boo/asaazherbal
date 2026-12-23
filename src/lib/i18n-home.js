@@ -5,7 +5,7 @@ export const HOME = {
       brand: "Asaaz Herbal",
       bar: "Cash on delivery all over Pakistan",
       facts: [
-        ["Pay on delivery", "Pay in cash when your parcel arrives."],
+        ["Cash on delivery", "Pay in cash when your parcel arrives."],
         ["Sent all over Pakistan", "Or pick it up from our center: no delivery fee, pay only for the product."],
         ["Check every pack", "Scan the QR code to see if it is original."],
       ],
@@ -13,12 +13,12 @@ export const HOME = {
       howTo: "How to take it",
       questions: "Before you order",
       faq: [
-        ["How do I pay?", "Pay in cash on delivery, or online by Easypaisa, JazzCash or bank transfer."],
+        ["How do I pay?", "Cash on delivery, or online by Easypaisa, JazzCash or bank transfer."],
         ["Do I need an account to order?", "No. Add the product to your cart, write your name, phone number and address, and place the order. We call you to confirm it."],
         ["How do I know my pack is original?", "Scan the QR code on the pack, or type the code printed under it on our Verify Product page."],
         ["I take medicine or have an illness. Can I use it?", "Please ask your doctor and speak to us before you order. Do the same if you are pregnant or breastfeeding."],
       ],
-      talk: "Speak to us",
+      talk: "Contact us",
     },
     reviewX: {
       loginFirst: "Log in or create a free account to write a review.",
@@ -49,12 +49,12 @@ export const HOME = {
       howTo: "استعمال کا طریقہ",
       questions: "آرڈر سے پہلے",
       faq: [
-        ["ادائیگی کیسے کروں؟", "ڈیلیوری پر نقد، یا پہلے سے بینک ٹرانسفر، جاز کیش یا ایزی پیسہ کے ذریعے۔"],
+        ["ادائیگی کیسے کروں؟", "کیش آن ڈیلیوری، یا پہلے سے بینک ٹرانسفر، جاز کیش یا ایزی پیسہ کے ذریعے۔"],
         ["کیا آرڈر کے لیے اکاؤنٹ ضروری ہے؟", "نہیں۔ پروڈکٹ کارٹ میں ڈالیں، نام، فون نمبر اور پتہ لکھیں اور آرڈر کر دیں۔ ہم تصدیق کے لیے کال کریں گے۔"],
         ["اصلی پیک کی پہچان کیسے ہو؟", "پیک پر موجود کیو آر کوڈ اسکین کریں، یا اس کے نیچے لکھا کوڈ تصدیق والے صفحے پر درج کریں۔"],
         ["میں دوا لیتا/لیتی ہوں یا بیمار ہوں، کیا استعمال کر سکتا/سکتی ہوں؟", "آرڈر سے پہلے اپنے ڈاکٹر سے پوچھیں اور ہم سے بات کریں۔ حمل یا دودھ پلانے کے دوران بھی ایسا ہی کریں۔"],
       ],
-      talk: "ہم سے بات کریں",
+      talk: "ہم سے رابطہ کریں",
     },
     reviewX: {
       loginFirst: "رائے لکھنے کے لیے لاگ اِن کریں یا مفت اکاؤنٹ بنائیں۔",
@@ -85,12 +85,12 @@ export const HOME = {
       howTo: "طريقة الاستخدام",
       questions: "قبل أن تطلب",
       faq: [
-        ["كيف أدفع؟", "نقدًا عند الاستلام، أو مقدمًا عبر تحويل بنكي أو جاز كاش أو إيزي بيسة."],
+        ["كيف أدفع؟", "الدفع عند الاستلام، أو مقدمًا عبر تحويل بنكي أو جاز كاش أو إيزي بيسة."],
         ["هل أحتاج إلى حساب للطلب؟", "لا. أضف المنتج إلى السلة واكتب اسمك ورقم هاتفك وعنوانك ثم أرسل الطلب. سنتصل بك للتأكيد."],
         ["كيف أعرف أن العبوة أصلية؟", "امسح رمز QR الموجود على العبوة، أو اكتب الرمز المطبوع تحته في صفحة التحقق."],
         ["أتناول دواءً أو لدي مرض، هل يمكنني استخدامه؟", "اسأل طبيبك وتحدث معنا قبل الطلب. وكذلك أثناء الحمل أو الرضاعة."],
       ],
-      talk: "تحدث معنا",
+      talk: "تواصل معنا",
     },
     reviewX: {
       loginFirst: "سجّل الدخول أو أنشئ حسابًا مجانيًا لكتابة رأيك.",
