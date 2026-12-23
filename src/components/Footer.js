@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getI18n } from "@/lib/locale";
-import { tr } from "@/lib/tr";
 
 export default async function Footer({ settings, shopHref }) {
   const { t, locale } = await getI18n();
@@ -23,7 +22,7 @@ export default async function Footer({ settings, shopHref }) {
           </ul>
         </nav>
         <div>
-          <h2 className="font-semibold">{tr(settings.owner, locale)}</h2>
+          <h2 className="font-semibold">{settings.brand}</h2>
           <ul className="mt-2">
             {settings.phones?.map((p) => (
               <li key={p}><a href={`tel:${p.replace(/[^\d+]/g, "")}`} className={`${link} text-lg`} dir="ltr">{p}</a></li>

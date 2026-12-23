@@ -14,7 +14,7 @@ import { FallingLeaves, GrowingVine, LeafShadows } from "@/components/Nature";
 
 export const metadata = {
   title: { absolute: "Asaaz Herbal | Herbal Capsules & Slimming Qahwa in Pakistan" },
-  description: "Fast Smarting Capsules Plus Qahwa by Hakeem Saleem. A herbal formula made to support weight loss and digestion. Order online, cash on delivery all over Pakistan.",
+  description: "Fast Smarting Capsules Plus Qahwa by Asaaz Herbal. A herbal formula made to support weight loss and digestion. Order online, cash on delivery all over Pakistan.",
   alternates: { canonical: "/" },
 };
 
@@ -38,7 +38,7 @@ export default async function HomePage() {
       "@type": ["Store", "HealthAndBeautyBusiness"],
       "@id": `${SITE}/#store`,
       name: "Asaaz Herbal",
-      alternateName: "Hakeem Saleem Asaaz Herbal Weight Loss Center",
+      alternateName: "Asaaz Herbal Weight Loss Center",
       url: SITE,
       logo: `${SITE}/icons/icon-512.png`,
       image: `${SITE}/icons/og.jpg`,

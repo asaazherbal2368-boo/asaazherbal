@@ -94,7 +94,7 @@ export default async function OrderSlip({ params }) {
       </section>
 
       {o.note && <p className="mt-3"><span className="text-xs font-bold uppercase">Note: </span>{o.note}</p>}
-      <p className="mt-6 text-center text-sm">Thank you for choosing Asaaz Herbal — Hakeem Saleem</p>
+      <p className="mt-6 text-center text-sm">Thank you for choosing Asaaz Herbal</p>
     </div>
   );
 }

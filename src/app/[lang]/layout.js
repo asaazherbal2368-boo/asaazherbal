@@ -22,7 +22,7 @@ export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: { default: "Asaaz Herbal | Herbal Capsules & Slimming Qahwa in Pakistan", template: "%s | Asaaz Herbal" },
   description:
-    "Herbal capsules and slimming qahwa by Hakeem Saleem. Order online with cash on delivery all over Pakistan.",
+    "Herbal capsules and slimming qahwa by Asaaz Herbal. Order online with cash on delivery all over Pakistan.",
   applicationName: "Asaaz Herbal",
   icons: { apple: "/icons/apple-touch-icon.png" },
   openGraph: { type: "website", siteName: "Asaaz Herbal", locale: "en_PK", images: [{ url: "/icons/og.jpg", width: 1200, height: 630, alt: "Asaaz Herbal Fast Smarting Capsules Plus Qahwa" }] },

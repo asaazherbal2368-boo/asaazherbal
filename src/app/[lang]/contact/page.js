@@ -1,10 +1,9 @@
 import { getI18n } from "@/lib/locale";
 import { getSettings } from "@/lib/data";
-import { tr } from "@/lib/tr";
 import Icon from "@/components/Icon";
 import ContactForm from "@/components/shop/ContactForm";
 
-export const metadata = { title: "Contact & WhatsApp Orders", description: "Call, WhatsApp or message Hakeem Saleem at Asaaz Herbal to order or ask about Fast Smarting Capsules and Qahwa.", alternates: { canonical: "/contact" } };
+export const metadata = { title: "Contact & WhatsApp Orders", description: "Call, WhatsApp or message Asaaz Herbal to order or ask about Fast Smarting Capsules and Qahwa.", alternates: { canonical: "/contact" } };
 
 export default async function ContactPage() {
   const { t, locale } = await getI18n();
@@ -13,7 +12,7 @@ export default async function ContactPage() {
     <section className="py-14">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <h1 className="text-center font-display text-4xl sm:text-5xl text-leaf-800">{t.contact.title}</h1>
-        <p className="mt-2 text-center text-ink/70">{tr(settings.owner, locale)} · {settings.brand}. {t.footer.nationwide}.</p>
+        <p className="mt-2 text-center text-ink/70">{settings.brand}. {t.footer.nationwide}.</p>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="grid content-start gap-4">

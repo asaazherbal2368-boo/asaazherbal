@@ -8,7 +8,7 @@ const USES = {
       courseTitle: "Course",
       course: [["Morning, noon and evening", "1 month"], ["Morning and evening", "1.5 months"], ["Once a day, after lunch", "3 months"]],
       note: "Always take it after meals.",
-      care: "Results differ from person to person. This is a herbal product, not a treatment for a disease. If you have fatty liver, high cholesterol or take medicine, keep to your doctor's advice. Not for use in pregnancy or while breastfeeding.",
+      care: "Results differ from person to person. This is a herbal product. It supports healthy liver function and healthy cholesterol levels. Not for use in pregnancy or while breastfeeding.",
     },
     ur: {
       title: "کن چیزوں کے لیے استعمال ہوتا ہے",
@@ -16,7 +16,7 @@ const USES = {
       courseTitle: "کورس",
       course: [["صبح، دوپہر، شام", "1 مہینہ"], ["صبح، شام", "ڈیڑھ مہینہ"], ["روزانہ ایک بار، دوپہر کے کھانے کے بعد", "3 مہینے"]],
       note: "ہمیشہ کھانے کے بعد استعمال کریں۔",
-      care: "نتائج ہر شخص میں مختلف ہو سکتے ہیں۔ یہ ہربل پروڈکٹ ہے، کسی بیماری کا علاج نہیں۔ فیٹی لیور، ہائی کولیسٹرول یا کوئی دوا چل رہی ہو تو اپنے ڈاکٹر کے مشورے پر عمل کریں۔ حمل اور دودھ پلانے کے دوران استعمال نہ کریں۔",
+      care: "نتائج ہر شخص میں مختلف ہو سکتے ہیں۔ یہ ہربل پروڈکٹ ہے۔ جگر کی اچھی صحت اور کولیسٹرول کو متوازن رکھنے میں مددگار ہے۔ حمل اور دودھ پلانے کے دوران استعمال نہ کریں۔",
     },
   },
 };

@@ -3,7 +3,7 @@ import { getI18n } from "@/lib/locale";
 import { getProducts } from "@/lib/data";
 import ShopBrowser from "@/components/shop/ShopBrowser";
 
-export const metadata = { title: "Shop Herbal Capsules & Slimming Qahwa", description: "Buy herbal weight loss capsules and slimming qahwa by Hakeem Saleem. Cash on delivery all over Pakistan.", alternates: { canonical: "/products" } };
+export const metadata = { title: "Shop Herbal Capsules & Slimming Qahwa", description: "Buy herbal weight loss capsules and slimming qahwa by Asaaz Herbal. Cash on delivery all over Pakistan.", alternates: { canonical: "/products" } };
 
 export default async function ProductsPage() {
   const { t, locale } = await getI18n();

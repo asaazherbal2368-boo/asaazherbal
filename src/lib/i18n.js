@@ -8,7 +8,7 @@ const en = {
   hero: {
     badge: "100% Natural & Herbal",
     title: "Fast Smarting Capsules Plus Qahwa",
-    subtitle: "Your perfect weight loss partner — a natural herbal formula by Hakeem Saleem.",
+    subtitle: "Your perfect weight loss partner — a natural herbal formula by Asaaz Herbal.",
     shop: "Shop Now",
     verify: "Verify Your Pack",
   },
@@ -53,7 +53,7 @@ const en = {
   footer: { tagline: "Healthy Life… Slimmer You…", nationwide: "Available nationwide", rights: "All rights reserved." },
   about: {
     title: "About Asaaz Herbal",
-    body: "Asaaz Herbal is the weight loss center of Hakeem Saleem. Our Fast Smarting Capsules and Slimming Qahwa are made from natural herbs to support weight loss, boost metabolism and improve digestion.",
+    body: "Asaaz Herbal is a herbal weight loss center. Our Fast Smarting Capsules and Slimming Qahwa are made from natural herbs to support weight loss, boost metabolism and improve digestion.",
   },
   contact: { title: "Contact for Order & Inquiry", call: "Call", whatsapp: "WhatsApp" },
   status: { new: "New", confirmed: "Confirmed", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled" },
@@ -64,7 +64,7 @@ const ur = {
   hero: {
     badge: "100% قدرتی اور ہربل",
     title: "فاسٹ سمارٹنگ کیپسول ساتھ قہوہ",
-    subtitle: "وزن میں کمی کے لیے آپ کا بہترین ساتھی — حکیم سلیم کا قدرتی ہربل فارمولا۔",
+    subtitle: "وزن میں کمی کے لیے آپ کا بہترین ساتھی — آساز ہربل کا قدرتی ہربل فارمولا۔",
     shop: "ابھی خریدیں",
     verify: "اپنے پیک کی تصدیق کریں",
   },
@@ -109,7 +109,7 @@ const ur = {
   footer: { tagline: "صحت مند زندگی… سلم آپ…", nationwide: "پورے ملک میں دستیاب", rights: "جملہ حقوق محفوظ ہیں۔" },
   about: {
     title: "آساز ہربل کے بارے میں",
-    body: "آساز ہربل حکیم سلیم کا ویٹ لاس سینٹر ہے۔ ہمارے فاسٹ سمارٹنگ کیپسول اور سلمنگ قہوہ قدرتی جڑی بوٹیوں سے تیار کیے جاتے ہیں جو وزن کم کرنے، میٹابولزم بڑھانے اور ہاضمہ بہتر بنانے میں مدد دیتے ہیں۔",
+    body: "آساز ہربل ایک ہربل ویٹ لاس سینٹر ہے۔ ہمارے فاسٹ سمارٹنگ کیپسول اور سلمنگ قہوہ قدرتی جڑی بوٹیوں سے تیار کیے جاتے ہیں جو وزن کم کرنے، میٹابولزم بڑھانے اور ہاضمہ بہتر بنانے میں مدد دیتے ہیں۔",
   },
   contact: { title: "آرڈر اور معلومات کے لیے رابطہ کریں", call: "کال کریں", whatsapp: "واٹس ایپ" },
   status: { new: "نیا", confirmed: "تصدیق شدہ", shipped: "روانہ", delivered: "پہنچ گیا", cancelled: "منسوخ" },
@@ -120,7 +120,7 @@ const ar = {
   hero: {
     badge: "طبيعي وعشبي 100%",
     title: "كبسولات فاست سمارتنغ مع القهوة العشبية",
-    subtitle: "شريكك المثالي لإنقاص الوزن — تركيبة عشبية طبيعية من الحكيم سليم.",
+    subtitle: "شريكك المثالي لإنقاص الوزن — تركيبة عشبية طبيعية من أساز هيربل.",
     shop: "تسوق الآن",
     verify: "تحقق من عبوتك",
   },
@@ -165,7 +165,7 @@ const ar = {
   footer: { tagline: "حياة صحية… رشاقة أكثر…", nationwide: "متوفر في جميع أنحاء البلاد", rights: "جميع الحقوق محفوظة." },
   about: {
     title: "عن أساز هيربل",
-    body: "أساز هيربل هو مركز إنقاص الوزن التابع للحكيم سليم. تُصنع كبسولات فاست سمارتنغ والقهوة العشبية للتنحيف من أعشاب طبيعية تساعد على إنقاص الوزن وتعزيز الأيض وتحسين الهضم.",
+    body: "أساز هيربل هو مركز عشبي لإنقاص الوزن. تُصنع كبسولات فاست سمارتنغ والقهوة العشبية للتنحيف من أعشاب طبيعية تساعد على إنقاص الوزن وتعزيز الأيض وتحسين الهضم.",
   },
   contact: { title: "للطلب والاستفسار", call: "اتصال", whatsapp: "واتساب" },
   status: { new: "جديد", confirmed: "مؤكد", shipped: "تم الشحن", delivered: "تم التسليم", cancelled: "ملغي" },

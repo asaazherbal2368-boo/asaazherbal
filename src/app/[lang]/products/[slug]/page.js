@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   const name = product.name?.en;
   const price = formatPrice(product.price);
   const title = price ? `${name} Price in Pakistan: ${price}` : name;
-  const description = `${name} by Hakeem Saleem, Asaaz Herbal. ${price ? `${price}, cash` : "Cash"} on delivery all over Pakistan. See the ingredients and how to use it.`;
+  const description = `${name} by Asaaz Herbal. ${price ? `${price}, cash` : "Cash"} on delivery all over Pakistan. See the ingredients and how to use it.`;
   return {
     title,
     description,

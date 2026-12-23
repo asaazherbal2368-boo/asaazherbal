@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getI18n } from "@/lib/locale";
 import Icon from "@/components/Icon";
 
-export const metadata = { title: "About Hakeem Saleem", description: "Asaaz Herbal is the weight loss center of Hakeem Saleem, maker of Fast Smarting Capsules and Slimming Qahwa in Pakistan.", alternates: { canonical: "/about" } };
+export const metadata = { title: "About Us", description: "Asaaz Herbal is a herbal weight loss center in Pakistan, maker of Fast Smarting Capsules and Slimming Qahwa.", alternates: { canonical: "/about" } };
 
 export default async function AboutPage() {
   const { t } = await getI18n();

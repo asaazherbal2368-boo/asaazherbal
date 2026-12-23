@@ -3,7 +3,6 @@
 
 export const DEFAULT_SETTINGS = {
   brand: "Asaaz Herbal",
-  owner: { en: "Hakeem Saleem", ur: "حکیم سلیم", ar: "الحكيم سليم" },
   phones: ["0301-4765517", "0342-4297700"],
   whatsapp: "923424297700",
   logo: "/brand/logo.png",
@@ -38,9 +37,9 @@ export const SEED_PRODUCTS = [
       ar: "حياة صحية، اختيارك",
     },
     description: {
-      en: "Your perfect weight loss partner — 100% natural, 100% herbal, by Hakeem Saleem (Asaaz Herbal).\n✔ Reduces body fat  ✔ Supports weight loss  ✔ Keeps you slim & fit\n✔ Boosts metabolism  ✔ Increases energy  ✔ Improves digestion\nFast Smarting Capsule is a powerful blend of natural herbs designed to support weight loss, boost metabolism and improve overall well-being.\nSlimming Qahwa is a natural herbal drink that helps in weight management and supports healthy digestion.\nThe pack includes the golden heart-shaped capsule tin and the kraft qahwa pouch. Premium quality.",
-      ur: "وزن کم کرنے کا بہترین ساتھی — 100٪ قدرتی، 100٪ ہربل، حکیم سلیم (اساز ہربل) کی جانب سے۔\n✔ جسم کی چربی کم کرے  ✔ وزن کم کرنے میں مدد  ✔ آپ کو سلم اور فٹ رکھے\n✔ میٹابولزم تیز کرے  ✔ توانائی بڑھائے  ✔ ہاضمہ بہتر بنائے\nفاسٹ سمارٹنگ کیپسول قدرتی جڑی بوٹیوں کا ایک طاقتور مرکب ہے جو وزن کم کرنے، میٹابولزم بڑھانے اور مجموعی صحت بہتر بنانے میں مدد دیتا ہے۔\nسلمنگ قہوہ ایک قدرتی ہربل مشروب ہے جو وزن کو قابو میں رکھنے اور ہاضمہ بہتر بنانے میں مدد کرتا ہے۔\nپیک میں سنہری دل کی شکل کا کیپسول ڈبہ اور قہوے کا پاؤچ شامل ہے۔ پریمیم کوالٹی۔",
-      ar: "شريكك المثالي لإنقاص الوزن — طبيعي 100٪ وعشبي 100٪، من الحكيم سليم (أساز هربل).\n✔ يقلل دهون الجسم  ✔ يساعد على إنقاص الوزن  ✔ يحافظ على رشاقتك ولياقتك\n✔ يعزز الأيض  ✔ يزيد الطاقة  ✔ يحسن الهضم\nكبسولة فاست سمارتنغ مزيج قوي من الأعشاب الطبيعية يساعد على إنقاص الوزن وتعزيز الأيض وتحسين الصحة العامة.\nالقهوة العشبية للتنحيف مشروب عشبي طبيعي يساعد في التحكم بالوزن ويدعم الهضم الصحي.\nتحتوي العبوة على علبة الكبسولات الذهبية على شكل قلب وكيس القهوة. جودة ممتازة.",
+      en: "Your perfect weight loss partner — 100% natural, 100% herbal, by Asaaz Herbal.\n✔ Reduces body fat  ✔ Supports weight loss  ✔ Keeps you slim & fit\n✔ Boosts metabolism  ✔ Increases energy  ✔ Improves digestion\nFast Smarting Capsule is a powerful blend of natural herbs designed to support weight loss, boost metabolism and improve overall well-being.\nSlimming Qahwa is a natural herbal drink that helps in weight management and supports healthy digestion.\nThe pack includes the golden heart-shaped capsule tin and the kraft qahwa pouch. Premium quality.",
+      ur: "وزن کم کرنے کا بہترین ساتھی — 100٪ قدرتی، 100٪ ہربل، اساز ہربل کی جانب سے۔\n✔ جسم کی چربی کم کرے  ✔ وزن کم کرنے میں مدد  ✔ آپ کو سلم اور فٹ رکھے\n✔ میٹابولزم تیز کرے  ✔ توانائی بڑھائے  ✔ ہاضمہ بہتر بنائے\nفاسٹ سمارٹنگ کیپسول قدرتی جڑی بوٹیوں کا ایک طاقتور مرکب ہے جو وزن کم کرنے، میٹابولزم بڑھانے اور مجموعی صحت بہتر بنانے میں مدد دیتا ہے۔\nسلمنگ قہوہ ایک قدرتی ہربل مشروب ہے جو وزن کو قابو میں رکھنے اور ہاضمہ بہتر بنانے میں مدد کرتا ہے۔\nپیک میں سنہری دل کی شکل کا کیپسول ڈبہ اور قہوے کا پاؤچ شامل ہے۔ پریمیم کوالٹی۔",
+      ar: "شريكك المثالي لإنقاص الوزن — طبيعي 100٪ وعشبي 100٪، من أساز هربل.\n✔ يقلل دهون الجسم  ✔ يساعد على إنقاص الوزن  ✔ يحافظ على رشاقتك ولياقتك\n✔ يعزز الأيض  ✔ يزيد الطاقة  ✔ يحسن الهضم\nكبسولة فاست سمارتنغ مزيج قوي من الأعشاب الطبيعية يساعد على إنقاص الوزن وتعزيز الأيض وتحسين الصحة العامة.\nالقهوة العشبية للتنحيف مشروب عشبي طبيعي يساعد في التحكم بالوزن ويدعم الهضم الصحي.\nتحتوي العبوة على علبة الكبسولات الذهبية على شكل قلب وكيس القهوة. جودة ممتازة.",
     },
     ingredients: {
       en: "Capsule: Lac Grains, Bitter Apple, Red Mustard, Fava Bean, Carom Seeds, Lemon Grass, Moringa Drumsticks, Fennel Seed, Cinnamon, Herb of Grace, Mustard Seed.\nQahwa: Lemon Grass, Moringa Drumsticks, Fennel Seed, Cinnamon, Herb of Grace, Mustard Seed, Carom Seeds, Honey.",
