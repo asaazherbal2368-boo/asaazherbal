@@ -1,17 +1,23 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "./supabase/server";
 
-/** Returns { user, profile } for the current visitor, or nulls. Always verified with Supabase Auth. */
-export async function getSession() {
+/**
+ * Returns { user, profile } for the current visitor, or nulls. Asked once per request, however many
+ * parts of the page need it. The login token's signature is checked here with Supabase's public key,
+ * without a call to the login server; the role always comes fresh from the database.
+ */
+export const getSession = cache(async function getSession() {
   if (!isSupabaseConfigured()) return { user: null, profile: null };
   const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  const user = data?.user ?? null;
-  if (!user) return { user: null, profile: null };
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) return { user: null, profile: null };
+  const user = { id: claims.sub, email: claims.email };
   const { data: profile } = await supabase.from("profiles").select("id, full_name, phone, role").eq("id", user.id).single();
   return { user, profile: profile ?? null };
-}
+});
 
 export async function requireUser(next = "/account") {
   const s = await getSession();

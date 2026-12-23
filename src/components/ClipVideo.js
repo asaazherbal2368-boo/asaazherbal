@@ -32,7 +32,7 @@ export default function ClipVideo({ src, start, end, className = "" }) {
 
   const frag = `#t=${s}${e !== null ? `,${e}` : ""}`;
   return (
-    <video ref={ref} controls playsInline preload="metadata" poster={poster} className={className}>
+    <video ref={ref} controls playsInline preload={poster ? "none" : "metadata"} poster={poster} className={className}>
       <source src={`${src}${frag}`} />
     </video>
   );

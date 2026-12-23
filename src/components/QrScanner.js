@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import jsQR from "jsqr";
 
 /**
  * Camera QR scanner. Uses the built-in BarcodeDetector where available (fast on Android/Chrome)
@@ -33,6 +32,8 @@ export default function QrScanner({ onResult, labels }) {
       setOn(true);
 
       const detector = "BarcodeDetector" in window ? new window.BarcodeDetector({ formats: ["qr_code"] }) : null;
+      // Only phones without a built-in reader download this one.
+      const jsQR = detector ? null : (await import("jsqr")).default;
       const canvas = canvasRef.current;
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
 

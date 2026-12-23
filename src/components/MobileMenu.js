@@ -1,8 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { useSignedIn } from "@/lib/signed-in";
+import { LinkPending } from "./SubmitButton";
 
-export default function MobileMenu({ links }) {
+export default function MobileMenu({ links, account }) {
+  const signedIn = useSignedIn();
+  const all = [...links, signedIn ? { href: "/account", label: account.account } : { href: "/login", label: account.login }];
   const [open, setOpen] = useState(false);
   return (
     <div className="lg:hidden">
@@ -20,7 +24,7 @@ export default function MobileMenu({ links }) {
       {open && (
         <nav className="absolute inset-x-0 top-full z-40 border-t border-white/10 bg-leaf-900 px-4 pb-6 pt-2 shadow-xl">
           <ul className="grid gap-1">
-            {links.map((l) => (
+            {all.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -28,6 +32,7 @@ export default function MobileMenu({ links }) {
                   className="relative block border-b border-white/10 px-1 py-3.5 text-lg text-white hover:text-gold-300"
                 >
                   {l.label}
+                  <LinkPending />
                 </Link>
               </li>
             ))}

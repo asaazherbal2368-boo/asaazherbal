@@ -1,6 +1,6 @@
 import Link from "next/link";
 import MediaImage from "./MediaImage";
-import { tr } from "@/lib/i18n";
+import { tr } from "@/lib/tr";
 import { LinkPending } from "./SubmitButton";
 import { formatPrice } from "@/lib/format";
 

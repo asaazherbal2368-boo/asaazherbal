@@ -2,7 +2,8 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 
-// Deletes advance-payment orders (and their receipt images) 30 days after they were placed,
+// Deletes receipt images 30 days after their order was placed (the order itself stays, or the
+// admin totals would shrink every month),
 // plus any receipt file older than 30 days that no order points to.
 // Called daily by Vercel Cron (vercel.json) with "Authorization: Bearer <CRON_SECRET>".
 const DAYS = 30;
@@ -23,7 +24,7 @@ export async function GET(request) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   const files = old.map((o) => o.payment_proof_path);
   if (files.length) await db.storage.from("payment-proofs").remove(files);
-  if (old.length) await db.from("orders").delete().in("id", old.map((o) => o.id));
+  if (old.length) await db.from("orders").update({ payment_proof_path: null }).in("id", old.map((o) => o.id));
 
   // Orphan receipts (upload succeeded but the order was refused or deleted another way).
   const { data: keep } = await db.from("orders").select("payment_proof_path").not("payment_proof_path", "is", null);
@@ -40,5 +41,5 @@ export async function GET(request) {
   }
   if (orphans.length) await db.storage.from("payment-proofs").remove(orphans);
 
-  return NextResponse.json({ deletedOrders: old.length, deletedFiles: files.length + orphans.length });
+  return NextResponse.json({ clearedOrders: old.length, deletedFiles: files.length + orphans.length });
 }

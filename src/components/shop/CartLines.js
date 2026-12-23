@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import MediaImage from "../MediaImage";
-import { tr } from "@/lib/i18n";
+import { tr } from "@/lib/tr";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 

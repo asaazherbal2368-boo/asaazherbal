@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseHost = supabaseUrl ? new URL(supabaseUrl).host : "";
+const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : "";
 const isDev = process.env.NODE_ENV !== "production";
 
 // Content Security Policy: only our own origin, Supabase and Google fonts/APIs.
@@ -9,11 +9,11 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${supabaseHost ? ` https://${supabaseHost}` : ""}`,
-  `media-src 'self' blob:${supabaseHost ? ` https://${supabaseHost}` : ""}`,
+  `img-src 'self' data: blob:${supabaseOrigin ? ` ${supabaseOrigin}` : ""}`,
+  `media-src 'self' blob:${supabaseOrigin ? ` ${supabaseOrigin}` : ""}`,
   "font-src 'self' data:",
   // googleapis.com: admin uploads go straight from the browser to Google Drive.
-  `connect-src 'self' https://www.googleapis.com${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}`,
+  `connect-src 'self' https://www.googleapis.com${supabaseOrigin ? ` ${supabaseOrigin} ${supabaseOrigin.replace(/^http/, "ws")}` : ""}`,
   // Google Maps embed on the contact page.
   "frame-src https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
@@ -35,11 +35,15 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// Everything that is not a shop page keeps its own address.
+const SHOP_PAGE = "/:path((?!_next/|admin(?:/|$|-)|api/|auth/|brand/|icons/|photos/|(?:favicon\\.ico|icon\\.png|robots\\.txt|sitemap\\.xml|sw\\.js|offline\\.html)$).*)";
+
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   experimental: {
     serverActions: { bodySizeLimit: "6mb" },
@@ -63,6 +67,17 @@ const nextConfig = {
       },
     ];
   },
+  // Shop pages are ready-made once per language (app/[lang]). The visitor's "lang" cookie picks one.
+  async rewrites() {
+    const cookie = (value) => ({ type: "cookie", key: "lang", value });
+    return {
+      beforeFiles: [
+        { source: SHOP_PAGE, has: [cookie("ur")], destination: "/ur/:path" },
+        { source: SHOP_PAGE, has: [cookie("ar")], destination: "/ar/:path" },
+        { source: SHOP_PAGE, missing: [cookie("ur|ar")], destination: "/en/:path" },
+      ],
+    };
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
@@ -73,6 +88,8 @@ const nextConfig = {
           { key: "Service-Worker-Allowed", value: "/" },
         ],
       },
+      { source: "/admin-sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+      { source: "/:dir(photos|brand|icons)/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
     ];
   },
 };

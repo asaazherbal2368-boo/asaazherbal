@@ -77,9 +77,10 @@ Open http://localhost:3000. The admin panel is at http://localhost:3000/admin.
 3. Selling over the counter: **Admin → Scan Sale** on your phone. Each scan counts the pack as sold.
 4. **Admin → Dashboard** shows codes made, packs sold and stock left for each product.
 
-## 6. Install as apps (PWA)
+## 6. Install the admin app (PWA)
 
-- **Customer app:** open the site on a phone → browser menu → *Add to Home screen / Install app*.
+Only the admin panel can be installed. The shop is a normal website.
+
 - **Admin app:** open `/admin` → *Install*. It installs as a separate app named "Asaaz Admin" that opens straight into the admin panel.
 
 ## 7. Shop setup (do this before going live)
@@ -96,7 +97,7 @@ In **Admin → Settings**:
 
 - **Orders:** search by name, phone or order number, and filter by order status or payment. Open an order to see its items and totals, change its status, WhatsApp the customer, or delete it.
   Advance-payment orders show the customer's receipt: click **Approve payment** or **Reject payment** after checking your bank or wallet.
-  Orders with a receipt, and the receipt image, are **deleted automatically after 30 days**.
+  Receipt images are **deleted automatically after 30 days**. The orders stay, so the totals stay right.
 - **Reviews:** customers' reviews appear on the product page straight away. Delete any you don't want.
 - **Messages:** messages from the contact form. Reply by phone, WhatsApp or email.
 - **Products:** search, and quick buttons for **Sold out** and **Featured**.

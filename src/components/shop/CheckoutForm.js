@@ -1,15 +1,16 @@
 "use client";
 import Link from "next/link";
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { startTransition, useActionState, useEffect, useMemo, useState } from "react";
 import Icon from "../Icon";
 import CartLines from "./CartLines";
 import { syncCart } from "./CartDrawer";
 import { cartSubtotal, useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
-import { fill } from "@/lib/i18n-shop";
+import { fill } from "@/lib/tr";
 import { placeOrder } from "@/app/actions/orders";
 import { useHydrated } from "./useHydrated";
 import { shrink } from "@/lib/shrink-image";
+import { fetchViewer, useSignedIn } from "@/lib/signed-in";
 import SubmitButton from "@/components/SubmitButton";
 
 const MAX = 4 * 1024 * 1024;
@@ -51,12 +52,14 @@ export function hasTransferAccounts(p) {
   return Boolean(p?.bank?.number || p?.bank?.iban || p?.jazzcash?.number || p?.easypaisa?.number);
 }
 
-export default function CheckoutForm({ t, locale, settings, profile }) {
+export default function CheckoutForm({ t, locale, settings }) {
   const tc = t.checkout;
   const hydrated = useHydrated();
   const items = useCart((s) => s.items);
   const clear = useCart((s) => s.clear);
   const [state, action, pending] = useActionState(placeOrder, null);
+  const signedIn = useSignedIn();
+  const [buyer, setBuyer] = useState(null);
   const [zone, setZone] = useState("other");
   const [method, setMethod] = useState("cod");
   const [preview, setPreview] = useState(null);
@@ -78,6 +81,19 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
       syncCart();
     }
   }, [state, clear]);
+
+  // Logged-in buyers get their name and phone filled in (never over something already typed).
+  useEffect(() => {
+    if (signedIn) fetchViewer().then(setBuyer);
+  }, [signedIn]);
+
+  // Sent by hand, because React empties a form after its action: a refused order must keep what was typed.
+  function onSubmit(e) {
+    e.preventDefault();
+    if (pending) return;
+    const data = new FormData(e.currentTarget);
+    startTransition(() => action(data));
+  }
 
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview]);
 
@@ -148,7 +164,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
 
   const p = settings.payments || {};
   return (
-    <form action={action} className="grid gap-6 lg:grid-cols-[1fr_380px]">
+    <form onSubmit={onSubmit} className="grid gap-6 lg:grid-cols-[1fr_380px]">
       <input type="hidden" name="items" value={payload} />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
@@ -158,11 +174,11 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
           <h2 className="text-xl font-bold text-leaf-800 sm:col-span-2">{tc.details}</h2>
           <label className="grid gap-1 text-sm font-semibold">
             {tc.name} *
-            <input className="input" name="name" required minLength={2} maxLength={120} defaultValue={profile?.full_name || ""} autoComplete="name" />
+            <input className="input" name="name" required minLength={2} maxLength={120} defaultValue={buyer?.name || ""} autoComplete="name" />
           </label>
           <label className="grid gap-1 text-sm font-semibold">
             {tc.phone} *
-            <input className="input" name="phone" required inputMode="tel" pattern="[+\d][\d\s\-]{6,29}" defaultValue={profile?.phone || ""} autoComplete="tel" dir="ltr" placeholder="03xx-xxxxxxx" />
+            <input className="input" name="phone" required inputMode="tel" pattern="[+\d][\d\s\-]{6,29}" defaultValue={buyer?.phone || ""} autoComplete="tel" dir="ltr" placeholder="03xx-xxxxxxx" />
           </label>
         </fieldset>
 
@@ -256,7 +272,7 @@ export default function CheckoutForm({ t, locale, settings, profile }) {
           <div className="flex justify-between text-xl font-bold text-leaf-800"><dt>{tc.total}</dt><dd dir="ltr">{formatPrice(total)}</dd></div>
         </dl>
         {state?.error && <p className="mt-3 rounded-md bg-red-50 p-3 text-sm font-semibold text-red-700" role="alert">{tc.errors[state.error] || tc.errors.server}</p>}
-        <SubmitButton loading={shrinking} disabled={Boolean(fileError)} className="btn-gold mt-4 w-full justify-center text-lg">{tc.place}</SubmitButton>
+        <SubmitButton loading={shrinking || pending} disabled={Boolean(fileError)} className="btn-gold mt-4 w-full justify-center text-lg">{tc.place}</SubmitButton>
       </aside>
     </form>
   );

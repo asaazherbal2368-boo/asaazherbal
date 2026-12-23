@@ -32,6 +32,7 @@ function CheckEmail({ email, t }) {
       <Resend email={email} t={t} />
       <p className="text-sm text-ink/60">{t.sentHelp}</p>
       {/* A plain link: it reloads the page, so the form comes back empty */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/signup" className="text-sm font-semibold text-leaf-700 underline">{t.wrongEmail}</a>
     </div>
   );

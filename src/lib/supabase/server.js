@@ -7,6 +7,15 @@ export function isSupabaseConfigured() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 }
 
+let publicClient;
+/** Reads public shop data only (products, settings, reviews). Uses no cookies, so pages can be built ahead. */
+export function createPublicClient() {
+  publicClient ??= createPlainClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  return publicClient;
+}
+
 /** Supabase client that acts as the logged-in visitor (Row Level Security applies). */
 export async function createClient() {
   const store = await cookies();

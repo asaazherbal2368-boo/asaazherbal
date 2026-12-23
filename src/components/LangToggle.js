@@ -1,13 +1,20 @@
 "use client";
-import { useTransition } from "react";
-import { LOCALES, LOCALE_LABELS } from "@/lib/i18n";
-import { setLocale } from "@/app/actions/locale";
+import { useState } from "react";
+import { LOCALES, LOCALE_LABELS } from "@/lib/tr";
+
+function saveLocale(l) {
+  document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax${window.location.protocol === "https:" ? "; secure" : ""}`;
+  // Every page exists ready-made in each language, so a reload is the quickest full switch.
+  window.location.reload();
+}
 
 export default function LangToggle({ locale, className = "" }) {
-  const [pending, start] = useTransition();
+  const [pending, setPending] = useState(false);
 
   function choose(l) {
-    start(() => setLocale(l));
+    if (l === locale) return;
+    setPending(true);
+    saveLocale(l);
   }
 
   return (

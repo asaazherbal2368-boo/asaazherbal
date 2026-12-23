@@ -2,6 +2,8 @@ import { getProducts } from "@/lib/data";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
+export const revalidate = 3600;
+
 export default async function sitemap() {
   const products = await getProducts().catch(() => []);
   const pages = ["", ...(products.length === 1 ? [] : ["/products"]), "/verify", "/about", "/contact"].map((p) => ({

@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import CartLines from "./CartLines";
 import { cartSubtotal, useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
-import { refreshCart } from "@/app/actions/orders";
 import { useHydrated } from "./useHydrated";
 
 /** Re-checks the saved cart against the live catalogue: drops sold-out/deleted items, refreshes prices. */
 export async function syncCart() {
   const { items, replace } = useCart.getState();
   if (!items.length) return null;
-  const live = await refreshCart([...new Set(items.map((i) => i.productId))]);
+  const res = await fetch(`/api/cart?ids=${[...new Set(items.map((i) => i.productId))].join(",")}`).catch(() => null);
+  if (!res?.ok) return null; // no answer: keep the cart; the order itself is checked again anyway
+  const live = await res.json();
   const byId = new Map(live.map((p) => [p.id, p]));
   let removed = false;
   let updated = false;

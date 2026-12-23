@@ -221,8 +221,3 @@ export const SHOP = {
     },
   },
 };
-
-/** Replace {key} placeholders. */
-export function fill(text, vars) {
-  return String(text).replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
-}

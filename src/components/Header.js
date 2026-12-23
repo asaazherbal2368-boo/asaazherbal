@@ -1,24 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getI18n } from "@/lib/locale";
-import { getSession } from "@/lib/auth";
 import LangToggle from "./LangToggle";
 import MobileMenu from "./MobileMenu";
 import NavLink from "./NavLink";
+import AccountLink from "./AccountLink";
 import CartButton from "./shop/CartButton";
 
-export default async function Header({ settings }) {
+export default async function Header({ settings, shopHref }) {
   const { t, locale } = await getI18n();
-  const { user, profile } = await getSession();
   const links = [
     { href: "/", label: t.nav.home },
-    { href: "/products", label: t.nav.products },
+    { href: shopHref, label: t.nav.products },
     { href: "/verify", label: t.nav.verify },
     { href: "/about", label: t.nav.about },
     { href: "/contact", label: t.nav.contact },
   ];
   // The admin panel is never linked from the store; the admin types /admin.
-  const accountLink = user && profile?.role !== "admin" ? { href: "/account", label: t.nav.account } : { href: "/login", label: t.nav.login };
+  const account = { login: t.nav.login, account: t.nav.account };
+  const logo = settings.logo || "/brand/logo.png";
 
   return (
     <>
@@ -31,7 +31,7 @@ export default async function Header({ settings }) {
       <header className="sticky top-0 z-30 bg-leaf-900 text-white">
         <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:gap-4">
           <Link href="/" className="flex shrink-0 items-center" aria-label={settings.brand}>
-            <Image src={settings.logo || "/brand/logo.png"} alt={settings.brand} width={140} height={64} loading="eager" unoptimized className="h-12 w-auto sm:h-14" />
+            <Image src={logo} alt={settings.brand} width={140} height={64} loading="eager" unoptimized={logo.endsWith(".svg")} className="h-12 w-auto sm:h-14" />
           </Link>
           {/* Phones and tablets: brand name between the logo and the buttons */}
           <Link href="/" className="min-w-0 flex-1 text-center font-display text-[clamp(1rem,4.7vw,1.75rem)] leading-tight text-gold-300 rtl:leading-loose lg:hidden">{t.home.brand}</Link>
@@ -44,10 +44,10 @@ export default async function Header({ settings }) {
           </nav>
           <div className="flex items-center gap-2">
             <ul className="hidden items-center lg:flex">
-              <li><NavLink href={accountLink.href}>{accountLink.label}</NavLink></li>
+              <li><AccountLink labels={account} /></li>
             </ul>
             <CartButton label={t.cart.open} />
-            <MobileMenu links={[...links, accountLink]} />
+            <MobileMenu links={links} account={account} />
           </div>
         </div>
       </header>

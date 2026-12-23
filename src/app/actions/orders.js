@@ -1,26 +1,12 @@
 "use server";
 import crypto from "node:crypto";
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/auth";
-import { createAdminClient, createClient, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createAdminClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/ratelimit";
 
 const UUID = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
 const MAX_RECEIPT = 5 * 1024 * 1024;
-
-/** Latest catalogue data for the items in a cart (public fields only). */
-export async function refreshCart(ids) {
-  const list = z.array(UUID).max(20).safeParse(ids);
-  if (!list.success || !list.data.length || !isSupabaseConfigured()) return [];
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("products")
-    .select("id, slug, name, price, images, sold_out, options")
-    .in("id", list.data)
-    .eq("is_published", true);
-  return data || [];
-}
 
 const ItemSchema = z.object({ product_id: UUID, option: z.string().trim().max(60).nullable().optional(), quantity: z.number().int().min(1).max(20) });
 const OrderSchema = z
@@ -113,7 +99,6 @@ export async function placeOrder(_prev, formData) {
     console.error("placeOrder", msg);
     return { ok: false, error: "server" };
   }
-  revalidatePath("/admin", "layout");
   return { ok: true, id: data.id.slice(0, 8).toUpperCase(), total: Number(data.total), payment_method: data.payment_method };
 }
 

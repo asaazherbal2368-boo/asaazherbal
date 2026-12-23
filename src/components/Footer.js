@@ -1,21 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getI18n } from "@/lib/locale";
-import { tr } from "@/lib/i18n";
+import { tr } from "@/lib/tr";
 
-export default async function Footer({ settings }) {
+export default async function Footer({ settings, shopHref }) {
   const { t, locale } = await getI18n();
+  const logo = settings.logo || "/brand/logo.png";
   const link = "inline-block py-1.5 text-white/85 transition-colors hover:text-gold-300";
   return (
     <footer className="mt-auto bg-leaf-900 text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Image src={settings.logo || "/brand/logo.png"} alt={settings.brand} width={200} height={91} unoptimized className="h-20 w-auto" />
+          <Image src={logo} alt={settings.brand} width={200} height={91} unoptimized={logo.endsWith(".svg")} className="h-20 w-auto" />
           <p className="mt-5 max-w-sm text-white/75">{t.about.body}</p>
         </div>
         <nav aria-label="Footer">
           <ul>
-            <li><Link className={link} href="/products">{t.nav.products}</Link></li>
+            <li><Link className={link} href={shopHref}>{t.nav.products}</Link></li>
             <li><Link className={link} href="/verify">{t.nav.verify}</Link></li>
             <li><Link className={link} href="/about">{t.nav.about}</Link></li>
             <li><Link className={link} href="/contact">{t.nav.contact}</Link></li>

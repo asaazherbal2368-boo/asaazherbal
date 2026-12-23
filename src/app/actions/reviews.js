@@ -89,8 +89,6 @@ export async function addReview(input) {
     console.error("addReview", error.message);
     return { ok: false, error: "error" };
   }
-  revalidatePath(`/products/${d.slug}`);
-  revalidatePath("/");
-  revalidatePath("/admin/reviews");
+  revalidatePath("/[lang]/products/[slug]", "page");
   return { ok: true };
 }

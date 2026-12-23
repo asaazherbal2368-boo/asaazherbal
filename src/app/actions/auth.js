@@ -29,7 +29,6 @@ export async function login(_prev, formData) {
     await supabase.auth.signOut({ scope: "local" });
     return { error: "invalid" };
   }
-  revalidatePath("/", "layout");
   redirect(safeNext(formData.get("next")));
 }
 
@@ -50,7 +49,6 @@ export async function adminLogin(_prev, formData) {
     await supabase.auth.signOut({ scope: "local" });
     return { error: "invalid" };
   }
-  revalidatePath("/", "layout");
   const next = String(formData.get("next") || "");
   redirect(/^\/admin(\/[\w/-]*)?$/.test(next) ? next : "/admin");
 }
@@ -83,7 +81,6 @@ export async function signup(_prev, formData) {
   });
   if (error) return { error: error.status === 429 ? "too_many" : "signup_failed" };
   if (!data.session) return { checkEmail: parsed.data.email };
-  revalidatePath("/", "layout");
   redirect("/account");
 }
 
@@ -102,7 +99,6 @@ export async function resendConfirmation(_prev, formData) {
 export async function logout() {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  revalidatePath("/", "layout");
   redirect("/");
 }
 
@@ -148,6 +144,5 @@ export async function setNewPassword(_prev, formData) {
   if (!u?.user) return { error: "expired" };
   const { error } = await supabase.auth.updateUser({ password: parsed.data });
   if (error) return { error: "error" };
-  revalidatePath("/", "layout");
   redirect("/account");
 }

@@ -1,14 +1,11 @@
 import "server-only";
-import { cookies } from "next/headers";
-import { DEFAULT_LOCALE, getDict, isLocale, RTL } from "./i18n";
+import { lang } from "next/root-params";
+import { getDict } from "./i18n";
+import { DEFAULT_LOCALE, isLocale, RTL } from "./tr";
 
-export async function getLocale() {
-  const store = await cookies();
-  const v = store.get("lang")?.value;
-  return isLocale(v) ? v : DEFAULT_LOCALE;
-}
-
+/** Language of the shop page being built: the hidden first part of its path, app/[lang]. */
 export async function getI18n() {
-  const locale = await getLocale();
+  const v = await lang();
+  const locale = isLocale(v) ? v : DEFAULT_LOCALE;
   return { locale, t: getDict(locale), dir: RTL.has(locale) ? "rtl" : "ltr" };
 }

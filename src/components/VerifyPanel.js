@@ -6,11 +6,10 @@ import QrScanner from "./QrScanner";
 import Icon from "./Icon";
 import { verifyCode } from "@/app/actions/verify";
 import { extractCode } from "@/lib/codes";
-import { getDict } from "@/lib/i18n";
+import { fill } from "@/lib/tr";
 import SubmitButton from "@/components/SubmitButton";
 
-export default function VerifyPanel({ locale, initialCode = "", initialResult = null }) {
-  const labels = getDict(locale).verify;
+export default function VerifyPanel({ locale, labels, initialCode = "", initialResult = null }) {
   const [code, setCode] = useState(initialCode);
   const [result, setResult] = useState(initialResult);
   const [pending, start] = useTransition();
@@ -75,7 +74,7 @@ export default function VerifyPanel({ locale, initialCode = "", initialResult = 
                   <Icon name={repeated ? "alert" : "check"} /> {labels.genuine}
                 </p>
                 <p className="mt-1 text-lg font-bold text-ink">{name}</p>
-                <p className="mt-2 text-ink/80">{repeated ? labels.repeated(result.verify_count) : labels.firstTime}</p>
+                <p className="mt-2 text-ink/80">{repeated ? fill(labels.repeated, { n: result.verify_count }) : labels.firstTime}</p>
                 <p className="mt-2 font-mono text-sm text-ink/50" dir="ltr">{result.code}</p>
                 {result.product?.slug && (
                   <Link href={`/products/${result.product.slug}`} className="mt-3 inline-block font-semibold text-leaf-700 underline">

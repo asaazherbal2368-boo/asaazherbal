@@ -1,21 +1,7 @@
 import { SHOP } from "./i18n-shop";
 import { HOME } from "./i18n-home";
 
-export const LOCALES = ["en", "ur", "ar"];
-export const DEFAULT_LOCALE = "en";
-export const RTL = new Set(["ur", "ar"]);
-export const LOCALE_LABELS = { en: "English", ur: "اردو", ar: "العربية" };
-
-export function isLocale(v) {
-  return LOCALES.includes(v);
-}
-
-/** Pick the right language from a {en, ur, ar} object, falling back to English. */
-export function tr(field, locale) {
-  if (!field) return "";
-  if (typeof field === "string") return field;
-  return field[locale] || field.en || "";
-}
+export * from "./tr";
 
 const en = {
   nav: { home: "Home", products: "Shop", verify: "Verify Product", about: "About", contact: "Contact", account: "My Account", login: "Login", admin: "Admin" },
@@ -50,7 +36,7 @@ const en = {
     scan: "Scan QR Code", stop: "Stop Camera", placeholder: "Enter code, e.g. AZ7K2M9Q4T", check: "Check",
     genuine: "Genuine Asaaz Herbal product",
     firstTime: "This pack is verified for the first time. Thank you for buying an original product!",
-    repeated: (n) => `Warning: this code has been checked ${n} times. If you just bought this pack, it may be a copy — please contact us.`,
+    repeated: "Warning: this code has been checked {n} times. If you just bought this pack, it may be a copy — please contact us.",
     notFound: "This code was not found. The product may not be original. Please contact us.",
     invalid: "Please enter a valid code.",
     cameraError: "Could not open the camera. You can type the code instead.",
@@ -106,7 +92,7 @@ const ur = {
     scan: "کیو آر کوڈ اسکین کریں", stop: "کیمرہ بند کریں", placeholder: "کوڈ درج کریں، مثلاً AZ7K2M9Q4T", check: "چیک کریں",
     genuine: "اصلی آساز ہربل پروڈکٹ",
     firstTime: "اس پیک کی پہلی بار تصدیق ہوئی ہے۔ اصلی پروڈکٹ خریدنے کا شکریہ!",
-    repeated: (n) => `خبردار: یہ کوڈ ${n} بار چیک ہو چکا ہے۔ اگر آپ نے یہ پیک ابھی خریدا ہے تو یہ نقلی ہو سکتا ہے — براہ کرم ہم سے رابطہ کریں۔`,
+    repeated: "خبردار: یہ کوڈ {n} بار چیک ہو چکا ہے۔ اگر آپ نے یہ پیک ابھی خریدا ہے تو یہ نقلی ہو سکتا ہے — براہ کرم ہم سے رابطہ کریں۔",
     notFound: "یہ کوڈ نہیں ملا۔ ممکن ہے پروڈکٹ اصلی نہ ہو۔ براہ کرم ہم سے رابطہ کریں۔",
     invalid: "براہ کرم درست کوڈ درج کریں۔",
     cameraError: "کیمرہ نہیں کھل سکا۔ آپ کوڈ لکھ کر بھی چیک کر سکتے ہیں۔",
@@ -162,7 +148,7 @@ const ar = {
     scan: "مسح رمز QR", stop: "إيقاف الكاميرا", placeholder: "أدخل الرمز، مثل AZ7K2M9Q4T", check: "تحقق",
     genuine: "منتج أصلي من أساز هيربل",
     firstTime: "تم التحقق من هذه العبوة لأول مرة. شكرًا لشرائك منتجًا أصليًا!",
-    repeated: (n) => `تحذير: تم فحص هذا الرمز ${n} مرات. إذا اشتريت هذه العبوة للتو فقد تكون مقلدة — يرجى التواصل معنا.`,
+    repeated: "تحذير: تم فحص هذا الرمز {n} مرات. إذا اشتريت هذه العبوة للتو فقد تكون مقلدة — يرجى التواصل معنا.",
     notFound: "لم يتم العثور على هذا الرمز. قد لا يكون المنتج أصليًا. يرجى التواصل معنا.",
     invalid: "يرجى إدخال رمز صحيح.",
     cameraError: "تعذر فتح الكاميرا. يمكنك كتابة الرمز بدلاً من ذلك.",
