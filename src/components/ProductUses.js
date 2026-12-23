@@ -7,8 +7,8 @@ const USES = {
       list: ["Weight loss", "Belly and hip fat", "Constipation and gas", "Supports healthy liver function", "Supports healthy cholesterol levels"],
       courseTitle: "Course",
       course: [["Morning, noon and evening", "1 month"], ["Morning and evening", "1.5 months"], ["Once a day, after lunch", "3 months"]],
-      note: "Always take it after meals.",
-      care: "Results differ from person to person. This is a herbal product. It helps control fatty liver and control cholesterol, along with your doctor's medicine. Not for use in pregnancy or while breastfeeding.",
+      note: "Always use after the meal.",
+      care: "Results differ from person to person. This is a herbal product. It helps control fatty liver and control cholesterol. This is not an alternative to doctor's recommended medicine. Not for use in pregnancy or while breastfeeding.",
     },
     ur: {
       title: "کن چیزوں کے لیے استعمال ہوتا ہے",
@@ -16,7 +16,7 @@ const USES = {
       courseTitle: "کورس",
       course: [["صبح، دوپہر، شام", "1 مہینہ"], ["صبح، شام", "ڈیڑھ مہینہ"], ["روزانہ ایک بار، دوپہر کے کھانے کے بعد", "3 مہینے"]],
       note: "ہمیشہ کھانے کے بعد استعمال کریں۔",
-      care: "نتائج ہر شخص میں مختلف ہو سکتے ہیں۔ یہ ہربل پروڈکٹ ہے۔ ڈاکٹر کی دوا کے ساتھ، فیٹی لیور اور کولیسٹرول کو کنٹرول کرنے میں مددگار ہے۔ حمل اور دودھ پلانے کے دوران استعمال نہ کریں۔",
+      care: "نتائج ہر شخص میں مختلف ہو سکتے ہیں۔ یہ ہربل پروڈکٹ ہے۔ یہ فیٹی لیور اور کولیسٹرول کو کنٹرول کرنے میں مدد دیتا ہے۔ یہ ڈاکٹر کی تجویز کردہ دوا کا متبادل نہیں ہے۔ حمل اور دودھ پلانے کے دوران استعمال نہ کریں۔",
     },
   },
 };
