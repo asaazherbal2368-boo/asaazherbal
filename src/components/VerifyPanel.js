@@ -6,6 +6,7 @@ import QrScanner from "./QrScanner";
 import Icon from "./Icon";
 import { verifyCode } from "@/app/actions/verify";
 import { extractCode } from "@/lib/codes";
+import { formatPrice } from "@/lib/format";
 import { fill } from "@/lib/tr";
 import SubmitButton from "@/components/SubmitButton";
 
@@ -74,6 +75,7 @@ export default function VerifyPanel({ locale, labels, initialCode = "", initialR
                   <Icon name={repeated ? "alert" : "check"} /> {labels.genuine}
                 </p>
                 <p className="mt-1 text-lg font-bold text-ink">{name}</p>
+                {result.product?.price != null && <p className="mt-1 text-xl font-bold text-leaf-800" dir="ltr">{formatPrice(result.product.price)}</p>}
                 <p className="mt-2 text-ink/80">{repeated ? fill(labels.repeated, { n: result.verify_count }) : labels.firstTime}</p>
                 <p className="mt-2 font-mono text-sm text-ink/50" dir="ltr">{result.code}</p>
                 {result.product?.slug && (
