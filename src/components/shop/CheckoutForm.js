@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useMemo, useState } from "react";
 import Icon from "../Icon";
@@ -28,12 +29,17 @@ function CopyButton({ value, t }) {
   );
 }
 
-function Account({ title, rows, t }) {
+/** Small sign of the bank or wallet; its name is always written beside it. */
+function PayLogo({ name, className = "h-10 w-10" }) {
+  return <Image src={`/brand/pay/${name}.webp`} alt="" width={80} height={80} className={`shrink-0 rounded-md border border-kraft-200 bg-white object-contain ${className}`} />;
+}
+
+function Account({ title, rows, t, logo }) {
   const shown = rows.filter((r) => r.value);
   if (!shown.length) return null;
   return (
     <div className="rounded-lg border border-kraft-200 bg-white p-4">
-      <p className="font-bold text-leaf-800">{title}</p>
+      <p className="flex items-center gap-3 font-bold text-leaf-800">{logo && <PayLogo name={logo} />} {title}</p>
       <dl className="mt-2 grid gap-1 text-sm">
         {shown.map((r) => (
           <div key={r.label} className="flex flex-wrap items-center justify-between gap-2">
@@ -69,6 +75,8 @@ export default function CheckoutForm({ t, locale, settings }) {
   const fees = { pickup: 0, local: Number(settings.delivery?.local ?? 200), other: Number(settings.delivery?.other ?? 300) };
   const subtotal = cartSubtotal(items);
   const total = subtotal + fees[zone];
+  // Only for Askari Bank, so another bank typed in Admin → Settings never gets the wrong sign.
+  const bankLogo = /askari/i.test(settings.payments?.bank?.name || "") ? "askari" : undefined;
   const canTransfer = hasTransferAccounts(settings.payments);
   const payload = useMemo(() => JSON.stringify(items.map((i) => ({ product_id: i.productId, option: i.option, quantity: i.quantity }))), [items]);
 
@@ -228,6 +236,11 @@ export default function CheckoutForm({ t, locale, settings }) {
               <span>
                 <span className="block font-semibold">{tc.transfer}</span>
                 <span className="text-sm text-ink/65">{tc.transferHint}</span>
+                <span className="mt-2 flex gap-2">
+                  {p.easypaisa?.number && <PayLogo name="easypaisa" className="h-8 w-8" />}
+                  {p.jazzcash?.number && <PayLogo name="jazzcash" className="h-8 w-8" />}
+                  {bankLogo && <PayLogo name={bankLogo} className="h-8 w-8" />}
+                </span>
               </span>
             </label>
           )}
@@ -239,9 +252,10 @@ export default function CheckoutForm({ t, locale, settings }) {
                   {formatPrice(total)} <CopyButton value={String(total)} t={tc} />
                 </span>
               </p>
-              <Account title={tc.easypaisa} t={tc} rows={[{ label: tc.accountTitle, value: p.easypaisa?.title }, { label: tc.accountNumber, value: p.easypaisa?.number, copy: true }]} />
-              <Account title={tc.jazzcash} t={tc} rows={[{ label: tc.accountTitle, value: p.jazzcash?.title }, { label: tc.accountNumber, value: p.jazzcash?.number, copy: true }]} />
+              <Account logo="easypaisa" title={tc.easypaisa} t={tc} rows={[{ label: tc.accountTitle, value: p.easypaisa?.title }, { label: tc.accountNumber, value: p.easypaisa?.number, copy: true }]} />
+              <Account logo="jazzcash" title={tc.jazzcash} t={tc} rows={[{ label: tc.accountTitle, value: p.jazzcash?.title }, { label: tc.accountNumber, value: p.jazzcash?.number, copy: true }]} />
               <Account
+                logo={bankLogo}
                 title={p.bank?.name ? `${tc.bank}: ${p.bank.name}` : tc.bank}
                 t={tc}
                 rows={[
