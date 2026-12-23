@@ -4,10 +4,9 @@ import { getI18n } from "@/lib/locale";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { tr } from "@/lib/tr";
-import { logout } from "@/app/actions/auth";
+import LogoutForm from "@/components/LogoutForm";
 import ProfileForm from "@/components/ProfileForm";
 import Icon from "@/components/Icon";
-import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "My Account", robots: { index: false } };
 
@@ -37,9 +36,7 @@ export default async function AccountPage() {
             <h1 className="font-display text-4xl sm:text-5xl text-leaf-800">{t.account.title}</h1>
             <p className="text-ink/60" dir="ltr">{user.email}</p>
           </div>
-          <form action={logout}>
-            <SubmitButton className="btn-ghost text-leaf-800">{t.account.logout}</SubmitButton>
-          </form>
+          <LogoutForm buttonClassName="btn-ghost text-leaf-800">{t.account.logout}</LogoutForm>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-3">

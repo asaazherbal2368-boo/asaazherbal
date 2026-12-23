@@ -3,11 +3,10 @@ import Image from "next/image";
 import { requireAdmin } from "@/lib/auth";
 import { lockState } from "@/lib/admin-lock";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
-import { logout } from "@/app/actions/auth";
 import AppLock from "@/components/admin/AppLock";
 import AdminNavLink from "@/components/admin/AdminNavLink";
 import Icon from "@/components/Icon";
-import SubmitButton from "@/components/SubmitButton";
+import LogoutForm from "@/components/LogoutForm";
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: "star" },
@@ -40,9 +39,7 @@ export default async function AdminLayout({ children }) {
             <Image src="/brand/logo.png" alt="Asaaz Herbal" width={120} height={55} className="h-12 w-auto" />
           </Link>
           <p className="hidden truncate text-xs text-white/60 lg:mt-3 lg:block">{user.email}</p>
-          <form action={logout} className="lg:hidden">
-            <SubmitButton className="rounded-md bg-gold-400 px-4 py-2 text-sm font-bold text-gold-900">Logout</SubmitButton>
-          </form>
+          <LogoutForm className="lg:hidden" buttonClassName="rounded-md bg-gold-400 px-4 py-2 text-sm font-bold text-gold-900">Logout</LogoutForm>
         </div>
         <nav className="overflow-x-auto px-2 pb-2 lg:pb-0" aria-label="Admin">
           <ul className="flex gap-1 lg:flex-col">
@@ -53,9 +50,7 @@ export default async function AdminLayout({ children }) {
             ))}
           </ul>
         </nav>
-        <form action={logout} className="hidden p-4 lg:block">
-          <SubmitButton className="w-full rounded-md border border-white/20 px-3 py-2 text-sm text-white/80 hover:bg-white/10">Logout</SubmitButton>
-        </form>
+        <LogoutForm className="hidden p-4 lg:block" buttonClassName="w-full rounded-md border border-white/20 px-3 py-2 text-sm text-white/80 hover:bg-white/10">Logout</LogoutForm>
       </aside>
       <main className="min-w-0 flex-1 p-4 sm:p-8 print:p-0">{children}</main>
       {lock.on && <AppLock />}

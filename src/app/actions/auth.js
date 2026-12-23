@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/ratelimit";
 import { siteUrl } from "@/lib/drive";
-import { lockAgain, setUnlocked } from "@/lib/admin-lock";
+import { setUnlocked } from "@/lib/admin-lock";
 
 const Login = z.object({ email: z.string().trim().email().max(200), password: z.string().min(8).max(200) });
 const Email = z.string().trim().email().max(200);
@@ -96,13 +96,6 @@ export async function resendConfirmation(_prev, formData) {
   const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data, options: { emailRedirectTo: `${siteUrl()}/auth/callback` } });
   if (error) console.error("resendConfirmation", error.status, error.code);
   return error ? { error: true } : { sent: true };
-}
-
-export async function logout() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
-  await lockAgain();
-  redirect("/");
 }
 
 const Profile = z.object({
